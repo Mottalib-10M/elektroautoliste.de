@@ -150,3 +150,7 @@ main td[data-long] { text-align: left; }
   [data-fond] > summary, [data-sources] > summary { color: var(--color-navy-900); }
   .bloc-teinte { background-color: var(--color-navy-50); border: 1px solid var(--color-navy-200); border-radius: .75rem; padding: 1rem 1.25rem; }
 }
+
+/* Steckbrief : lignes séparées et espacées, sinon libellé et valeur se collent sur mobile */
+.steckbrief :is(td, th) { padding: .5em .75em; border-bottom: 1px solid var(--color-navy-100); vertical-align: top; text-align: left; }
+.steckbrief td:first-child { width: 55%; }

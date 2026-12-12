@@ -37,7 +37,7 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
         <img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[lang]} class="w-full rounded-xl border border-navy-200 object-cover" loading="eager" />
         <figcaption class="mt-2 text-xs text-navy-600">{de ? 'Foto' : 'Photo'}: <a href={m.foto.quelle} target="_blank" rel="nofollow noopener" class="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" class="underline">{m.foto.lizenz}</a>, Wikimedia Commons ({m.foto.jahr}){de ? '; Bildausschnitt und Format angepasst' : '; cropped and resized'}.</figcaption>
       </figure>
-      <div>
+      <div class="steckbrief">
         <h2 class="text-xl font-bold text-navy-900">{de ? `${name(m)}: Steckbrief der Einstiegsversion` : `${name(m)}: key data of the entry version`}</h2>
         <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Wert' : 'Value'], sb)} />
       </div>
