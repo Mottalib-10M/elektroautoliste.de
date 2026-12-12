@@ -3,7 +3,7 @@
 Websites der Hersteller), Fotos (photos/meta-*.json, Wikimedia Commons, Lizenz gelesen) und Neuzulassungen 2026
 (KBA FZ10, Datenlizenz Deutschland – Namensnennung 2.0). Ein Modell ohne Preis, WLTP oder Foto wird nicht aufgenommen.
 Usage : python3 scripts/de/build-modelle.py <dossier-travail>"""
-import json, sys, os, glob, shutil, re
+import json, sys, os, glob, shutil, re, subprocess
 TEST = '--test' in sys.argv  # Probebau ohne Fotos : nie veröffentlichen
 sys.argv = [a for a in sys.argv if a != '--test']
 W = sys.argv[1] if len(sys.argv) > 1 else '/Users/mottalib/Documents/GitHub/reports/etude-ve-velo-pays-2026-12-12/construction/de-eauto-travail'
@@ -28,7 +28,11 @@ for f in sorted(glob.glob(os.path.join(W, 'specs', '*.json'))):
         fehlt.append((i, 'preis' if not e.get('preis') else 'wltp' if not e.get('wltp_km') else 'foto' if not fo else 'kba')); continue
     src = os.path.join(W, 'photos', f'{i}.webp'); dst = os.path.join(SITE, 'public', 'images', 'modelle', f'{i}.webp')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    if os.path.exists(src): shutil.copyfile(src, dst)
+    if os.path.exists(src):
+        shutil.copyfile(src, dst)
+        # Vorschaubild 480 px für die Karten (Startseite, Listen) : ein Viertel des Gewichts, darf ohne lazy laden.
+        klein = os.path.join(os.path.dirname(dst), 'klein', f'{i}.webp'); os.makedirs(os.path.dirname(klein), exist_ok=True)
+        subprocess.run(['cwebp', '-quiet', '-q', '75', '-resize', '480', '0', src, '-o', klein], check=True)
     out.append({'id': i, 'marke': s['marke'], 'name': NAMEN.get(i, s['name']), 'segment': seg(i), 'kba': k, 'rang': 0,
         'version': e['version'], 'preis': e['preis'], 'wltp': e['wltp_km'], 'akku': e.get('batterie_kwh'), 'akku_art': e.get('batterie_art'),
         'verbrauch': e.get('verbrauch_kwh_100'), 'dc_kw': e.get('dc_kw') if isinstance(e.get('dc_kw'), (int, float)) else None,

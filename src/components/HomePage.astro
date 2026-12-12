@@ -21,9 +21,10 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={bronnen(HOME_SOURCES, lang)} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <Kop lang={lang} kind="liste" resume={x.resume(H)} id="home" />
+  <p class="mt-4 text-sm font-medium text-navy-900">{de ? 'Schon ein Modell im Kopf?' : 'Already have a model in mind?'} <a href="#alle-modelle" class="text-accent-700 underline">{de ? 'Zu allen Modellen mit Foto' : 'Go to all models with photos'}</a></p>
   <section class="mt-8" aria-labelledby="alle-modelle">
     <h2 id="alle-modelle" class="text-2xl font-bold text-navy-900">{de ? `Die ${MODELLE.length} meistzugelassenen Elektroautos, mit Foto` : `The ${MODELLE.length} most registered electric cars, with photos`}</h2>
-    <p class="mt-1 text-sm text-navy-700">{de ? 'Sortiert nach Neuzulassungen 2026 beim Kraftfahrt-Bundesamt. Preis: Einstiegsversion laut deutscher Preisliste oder Website des Herstellers (Tesla: ADAC-Autokatalog).' : 'Sorted by 2026 registrations at the Federal Motor Transport Authority. Price: entry version from the manufacturer’s German price list or website (Tesla: ADAC car catalogue).'}</p>
+    <p class="mt-1 text-sm text-navy-700">{de ? 'Alle Modelle, unabhängig von Ihren Angaben oben, sortiert nach Neuzulassungen 2026 beim Kraftfahrt-Bundesamt. Preis: Einstiegsversion laut deutscher Preisliste oder Website des Herstellers (Tesla: ADAC-Autokatalog).' : 'All models, regardless of what you entered above, sorted by 2026 registrations at the Federal Motor Transport Authority. Price: entry version from the manufacturer’s German price list or website (Tesla: ADAC car catalogue).'}</p>
     <Fragment set:html={H.karten(MODELLE)} />
   </section>
   <nav class="bloc-teinte mt-6" aria-label={de ? 'Rechner nach Situation' : 'Calculators by situation'}>

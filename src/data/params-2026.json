@@ -139,8 +139,8 @@
    107
   ],
   "quelle": {
-   "de": "mild = WLTP-Wert; Winter um 0 °C: bis 30 % Mehrverbrauch, Kurzstrecke bei −7 °C: rund 70 % (ADAC, 20.11.2024), als Reichweitenverlust umgerechnet",
-   "en": "mild = WLTP figure; winter around 0 °C: up to 30% more consumption, short trips at −7 °C: about 70% (ADAC, 20 Nov 2024), converted into lost range"
+   "de": "WLTP ist der Normwert des Herstellers, gemessen auf dem Prüfstand. Bei 0 °C braucht ein E-Auto laut ADAC bis zu 30 % mehr Strom und kommt dadurch rund 23 % weniger weit; auf Kurzstrecken bei −7 °C sind es rund 70 % mehr Strom, also rund 41 % weniger Reichweite (ADAC, 20.11.2024)",
+   "en": "WLTP is the maker’s standard test figure, measured on a test bench. At 0 °C an EV uses up to 30% more electricity according to ADAC and so goes about 23% less far; on short trips at −7 °C it is about 70% more electricity, so about 41% less range (ADAC, 20 Nov 2024)"
   }
  },
  "wallbox": {

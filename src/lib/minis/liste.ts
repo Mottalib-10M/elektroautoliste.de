@@ -1,9 +1,9 @@
 /** Startseite : welche Modelle passen zu Budget, Mindestreichweite und Karosserie ? */
 import type { MiniSpec } from '../mini-types';
-import { auswahl } from '../engine/ea';
+import { auswahl, PRAEMIE } from '../engine/ea';
 import type { Modell } from '../engine/params';
 import type { Segment } from '../engine/params';
-import { T, X, fBudget, num, MEME, type L } from './_kit';
+import { T, X, fBudget, num, eur, MEME, type L } from './_kit';
 import { zeile, anzahl, keins, NOTE, seite } from './_liste';
 const SEG: Array<Segment[] | undefined> = [undefined, ['klein'], ['kompakt', 'limousine'], ['suv']];
 export default (l: L): MiniSpec => ({
@@ -13,7 +13,7 @@ export default (l: L): MiniSpec => ({
   memeEnsuite: MEME, lignesLibres: 'Liste de modèles : chaque ligne porte le prix et l’autonomie du modèle, pas un montant payé.',
   ensuite: { texte: T(l, 'Öffnen Sie das Modell, das Sie interessiert: Steckbrief, Foto und Reichweite im Alltag.', 'Open the model you like: key data, photo and real-world range.') },
   inputs: [fBudget(l),
-    { id: 'minwltp', label: T(l, 'Mindestreichweite (WLTP)', 'Minimum range (WLTP)'), def: X.minwltp, unit: 'km', max: 1500, remember: 'eal-minwltp' },
+    { id: 'minwltp', label: T(l, 'Mindestreichweite (WLTP)', 'Minimum range (WLTP)'), def: X.minwltp, unit: 'km', max: 1500, remember: 'eal-minwltp', help: T(l, 'WLTP = Normwert des Herstellers. Im Winter bleiben rund drei Viertel davon.', 'WLTP = the maker’s standard test figure. In winter about three quarters of it remain.') },
     { id: 'karosserie', label: T(l, 'Bauform', 'Body type'), def: X.karosserie, liste: true, options: [{ value: '0', label: T(l, 'Alle', 'All') }, { value: '1', label: T(l, 'Kleinwagen', 'Small car') }, { value: '2', label: T(l, 'Kompakt und Limousine', 'Hatchback and saloon') }, { value: '3', label: 'SUV' }] }],
   run: (v) => {
     const liste: Modell[] = auswahl({ budget: v.budget, minWltp: v.minwltp, segment: SEG[Math.round(v.karosserie)] });
@@ -25,6 +25,8 @@ export default (l: L): MiniSpec => ({
       const rows: Array<[string, string]> = [];
       if (mitReichweite) rows.push([T(l, `Günstigstes mit ${num(v.minwltp, l)} km: ${zeile(mitReichweite, l)[0]}`, `Cheapest with ${num(v.minwltp, l)} km: ${zeile(mitReichweite, l)[0]}`), zeile(mitReichweite, l)[1]]);
       if (imBudget) rows.push([T(l, `Weiteste Reichweite im Budget: ${zeile(imBudget, l)[0]}`, `Longest range within budget: ${zeile(imBudget, l)[0]}`), zeile(imBudget, l)[1]]);
+      const mitPraemie = auswahl({ budget: v.budget + PRAEMIE.max, minWltp: v.minwltp, segment: seg });
+      if (mitPraemie.length) rows.push([T(l, `Mit E-Auto-Prämie bis ${eur(PRAEMIE.max, l)}, falls Ihr Haushalt sie bekommt`, `With the EV grant of up to ${eur(PRAEMIE.max, l)}, if your household qualifies`), anzahl(mitPraemie.length, l)]);
       return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows, alert: keins(l), go: mitReichweite ? seite(mitReichweite, l) : imBudget ? seite(imBudget, l) : undefined, note: NOTE(l) };
     }
     return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(liste.length, l)], reponse: T(l, `Günstigstes passendes Modell: ${zeile(liste[0], l)[0]}`, `Cheapest match: ${zeile(liste[0], l)[0]}`),
