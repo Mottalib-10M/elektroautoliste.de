@@ -1,0 +1,20 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /de/tesla-model-y-vs-skoda-elroq/
+03 même page, replis ouverts (« 03-de-tesla-model-y-vs-skoda-elroq-replis-… »)
+04 /de/eigener-vergleich/
+04 même page, replis ouverts (« 04-de-eigener-vergleich-replis-… »)
+05 /de/praemie-rechner/
+05 même page, replis ouverts (« 05-de-praemie-rechner-replis-… »)
+06 /de/skoda-elektroautos/
+06 même page, replis ouverts (« 06-de-skoda-elektroautos-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /de/familien-elektroauto/ (gestes : cliquer=[data-sort="winter"])
+07 même page, replis ouverts (« 07-de-familien-elektroauto-winter-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /de/elektroauto-unter-30000-euro/ (gestes : cliquer=[data-sort="wltp"])
+08 même page, replis ouverts (« 08-de-elektroauto-unter-30000-euro-wltp-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /de/dacia-spring/
+09 même page, replis ouverts (« 09-de-dacia-spring-replis-… »)
