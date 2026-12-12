@@ -15,7 +15,10 @@ export default (l: L): MiniSpec => ({
     { id: 'praemie', label: T(l, 'Prämie, mit der Sie rechnen', 'Grant you expect'), def: X.praemie, liste: true, options: STUFEN.map((s) => ({ value: String(s), label: s === 0 ? T(l, 'Keine Prämie', 'No grant') : eur(s, l) })), help: T(l, `Reine E-Autos: ${eur(PRAEMIE.min, l)} bis ${eur(PRAEMIE.max, l)} je nach Haushaltseinkommen und Kindern.`, `Pure electric cars: ${eur(PRAEMIE.min, l)} to ${eur(PRAEMIE.max, l)} depending on household income and children.`) }],
   run: (v) => {
     const liste = auswahl({ budget: v.budget + v.praemie });
-    if (!liste.length) return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows: [], alert: keins(l) };
+    if (!liste.length) {
+      const b = auswahl()[0]; // günstigstes Modell der Liste : der nächste Ausweg (§17.2, nie leer)
+      return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows: b ? [[T(l, `Günstigstes der Liste: ${b.marke} ${b.name}`, `Cheapest on the list: ${b.marke} ${b.name}`), `${eur(b.preis, l)} → ${T(l, 'mit Höchstprämie', 'with the top grant')} ${eur(nachPraemie(b.preis, PRAEMIE.max), l)}`]] : [], alert: keins(l), go: b ? seite(b, l) : undefined, note: NOTE(l) };
+    }
     return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(liste.length, l)],
       reponse: T(l, `Ab ${eur(nachPraemie(liste[0].preis, v.praemie), l)}: ${liste[0].marke} ${liste[0].name}`, `From ${eur(nachPraemie(liste[0].preis, v.praemie), l)}: ${liste[0].marke} ${liste[0].name}`),
       rows: liste.slice(0, 4).map((m) => [`${m.marke} ${m.name}`, v.praemie > 0 ? `${eur(m.preis, l)} → ${eur(nachPraemie(m.preis, v.praemie), l)}` : eur(m.preis, l)] as [string, string]),

@@ -12,7 +12,14 @@ export default (l: L): MiniSpec => ({
   inputs: [{ id: 'laenge', label: T(l, 'Höchstens so lang', 'At most this long'), def: X.laenge, unit: 'cm', max: 600, remember: 'eal-laenge' }, fBudget(l)],
   run: (v) => {
     const liste = auswahl({ budget: v.budget, maxLaenge: v.laenge * 10 });
-    if (!liste.length) return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows: [], alert: keins(l) };
+    if (!liste.length) {
+      const kurz = [...auswahl({ budget: v.budget })].filter((m) => m.laenge !== null).sort((a, b) => (a.laenge ?? 0) - (b.laenge ?? 0))[0];
+      const billig = auswahl({ maxLaenge: v.laenge * 10 })[0];
+      const rows: Array<[string, string]> = [];
+      if (kurz) rows.push([T(l, `Kürzestes im Budget: ${kurz.marke} ${kurz.name} (${num((kurz.laenge ?? 0) / 1000, l, 2)} m)`, `Shortest within budget: ${kurz.marke} ${kurz.name} (${num((kurz.laenge ?? 0) / 1000, l, 2)} m)`), zeile(kurz, l)[1]]);
+      if (billig) rows.push([T(l, `Günstigstes mit dieser Länge: ${billig.marke} ${billig.name}`, `Cheapest at this length: ${billig.marke} ${billig.name}`), zeile(billig, l)[1]]);
+      return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows, alert: keins(l), go: billig ? seite(billig, l) : kurz ? seite(kurz, l) : undefined, note: NOTE(l) };
+    }
     return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(liste.length, l)], reponse: T(l, `Günstigstes: ${zeile(liste[0], l)[0]}`, `Cheapest: ${zeile(liste[0], l)[0]}`),
       rows: liste.slice(0, 4).map((m) => [`${m.marke} ${m.name} (${num((m.laenge ?? 0) / 1000, l, 2)} m)`, zeile(m, l)[1]] as [string, string]), go: seite(liste[0], l),
       note: `${T(l, `Länge laut Hersteller; Modelle ohne veröffentlichte Länge fehlen. Geprüft: ${MODELLE.length} Modelle. `, `Length as published by the maker; models without a published length are left out. Checked: ${MODELLE.length} models. `)}${NOTE(l)}` };

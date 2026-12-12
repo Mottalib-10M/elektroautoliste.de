@@ -1,5 +1,6 @@
 /** Kosten : E-Auto gegen Benziner im Jahr, mit Strom, Sprit, Kfz-Steuer und THG-Prämie. */
 import type { MiniSpec } from '../mini-types';
+import { displayDate } from '../format';
 import { P } from '../engine/params';
 import { modell, name, mixPreis, stromJe100, benzinJe100, kfzVerbrenner, PREIS } from '../engine/ea';
 import { T, X, eur, num, km, fModell, fKm, fZuhause, fBenzin, fStrom, type L } from './_kit';
@@ -37,7 +38,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Benzin E10 je Liter', 'E10 petrol per litre'), eur(PREIS.benzin, l, 2)],
         [T(l, 'Kfz-Steuer: Hubraum und CO₂ über 95 g/km', 'Vehicle tax: engine size and CO₂ above 95 g/km'), `${num(v.ccm, l)} cm³ · ${num(v.co2, l)} g/km`],
       ],
-      note: T(l, `Strom: ${P.preise.quelle_strom.de}. Benzin: ${P.preise.quelle_benzin.de}. THG-Prämie: Marktpreis ohne Bonus laut Finanztip, Stand ${P.thg.markt_stand}. Elektroautos zahlen bis zu zehn Jahre keine Kfz-Steuer.`, `Electricity: ${P.preise.quelle_strom.en}. Petrol: ${P.preise.quelle_benzin.en}. GHG quota: market price without bonus according to Finanztip, as of ${P.thg.markt_stand}. Electric cars pay no vehicle tax for up to ten years.`),
+      note: T(l, `Strom: ${P.preise.quelle_strom.de}. Benzin: ${P.preise.quelle_benzin.de}. THG-Prämie: Marktpreis ohne Bonus laut Finanztip, Stand ${displayDate(P.thg.markt_stand, 'de-DE')}. Elektroautos zahlen bis zu zehn Jahre keine Kfz-Steuer.`, `Electricity: ${P.preise.quelle_strom.en}. Petrol: ${P.preise.quelle_benzin.en}. GHG quota: market price without bonus according to Finanztip, as of ${displayDate(P.thg.markt_stand, 'en-GB')}. Electric cars pay no vehicle tax for up to ten years.`),
       sources: T(l, 'Kfz-Steuer des Benziners: § 9 Abs. 1 Nr. 2 KraftStG; Befreiung der Elektroautos: § 3d KraftStG.', 'Petrol car tax: section 9(1) no. 2 of the Vehicle Tax Act (KraftStG); exemption of electric cars: section 3d KraftStG.') };
   },
 });

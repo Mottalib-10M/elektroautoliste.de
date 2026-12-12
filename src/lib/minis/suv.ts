@@ -12,7 +12,14 @@ export default (l: L): MiniSpec => ({
   inputs: [{ id: 'kofferraum', label: T(l, 'Kofferraum mindestens', 'Boot space at least'), def: X.kofferraum, unit: 'l', max: 2000, remember: 'eal-kofferraum' }, fBudget(l)],
   run: (v) => {
     const liste = auswahl({ budget: v.budget, minKofferraum: v.kofferraum, segment: 'suv' });
-    if (!liste.length) return { head: [T(l, 'Passende SUV', 'Matching SUVs'), anzahl(0, l)], rows: [], alert: keins(l) };
+    if (!liste.length) {
+      const gross = auswahl({ minKofferraum: v.kofferraum, segment: 'suv' })[0];
+      const imBudget = auswahl({ budget: v.budget, segment: 'suv' }).sort((a, b) => (b.kofferraum ?? 0) - (a.kofferraum ?? 0))[0];
+      const rows: Array<[string, string]> = [];
+      if (gross) rows.push([T(l, `Günstigster mit ${num(v.kofferraum, l)} l: ${gross.marke} ${gross.name}`, `Cheapest with ${num(v.kofferraum, l)} l: ${gross.marke} ${gross.name}`), zeile(gross, l)[1]]);
+      if (imBudget) rows.push([T(l, `Größter Kofferraum im Budget: ${imBudget.marke} ${imBudget.name} (${num(imBudget.kofferraum ?? 0, l)} l)`, `Biggest boot within budget: ${imBudget.marke} ${imBudget.name} (${num(imBudget.kofferraum ?? 0, l)} l)`), zeile(imBudget, l)[1]]);
+      return { head: [T(l, 'Passende SUV', 'Matching SUVs'), anzahl(0, l)], rows, alert: keins(l), go: gross ? seite(gross, l) : imBudget ? seite(imBudget, l) : undefined, note: NOTE(l) };
+    }
     return { head: [T(l, 'Passende SUV', 'Matching SUVs'), anzahl(liste.length, l)], reponse: T(l, `Günstigster: ${zeile(liste[0], l)[0]}`, `Cheapest: ${zeile(liste[0], l)[0]}`),
       rows: liste.slice(0, 4).map((m) => [`${m.marke} ${m.name} (${num(m.kofferraum ?? 0, l)} l)`, zeile(m, l)[1]] as [string, string]), go: seite(liste[0], l),
       note: `${T(l, 'Kofferraum: Herstellerangabe bei aufrechter Rückbank. ', 'Boot: maker’s figure with the rear seats up. ')}${NOTE(l)}` };

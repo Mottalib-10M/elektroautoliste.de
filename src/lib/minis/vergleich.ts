@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
     const billig = [...ms].sort((a, b) => a.preis - b.preis)[0];
     return { head: [T(l, 'Günstigster Listenpreis', 'Lowest list price'), `${name(billig)}, ${eur(billig.preis, l)}`],
       rows: ms.map((m) => [name(m), `${eur(m.preis, l)} · ${km(m.wltp, l)} WLTP · ${T(l, 'Winter', 'winter')} ${km(Math.round(alltagsReichweite(m.wltp, 'winter') / 5) * 5, l)}${Number.isFinite(jahr(m)) ? ` · ${T(l, 'Strom', 'electricity')} ${eur(jahr(m), l)}/${T(l, 'Jahr', 'yr')}` : ''}`] as [string, string]),
-      note: T(l, 'Preise: Einstiegsversion laut deutscher Preisliste des Herstellers, ohne Prämie. Winter: Abschlag für etwa 0 °C (ADAC).', 'Prices: entry version from the maker’s German price list, without the grant. Winter: deduction for about 0 °C (ADAC).') };
+      note: T(l, 'Preise: Einstiegsversion laut Preisliste oder Website des Herstellers (Tesla: ADAC), ohne Prämie. Winter: Abschlag für etwa 0 °C (ADAC).', 'Prices: entry version from the maker’s price list or website (Tesla: ADAC), without the grant. Winter: deduction for about 0 °C (ADAC).') };
   },
 });
 function P_EX(l: L) { return T(l, `Beispiel: ${X.km.toLocaleString('de-DE')} km im Jahr, 70 % zu Hause geladen`, `Example: ${X.km.toLocaleString('en')} km a year, 70% charged at home`); }

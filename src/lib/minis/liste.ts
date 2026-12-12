@@ -17,7 +17,16 @@ export default (l: L): MiniSpec => ({
     { id: 'karosserie', label: T(l, 'Bauform', 'Body type'), def: X.karosserie, liste: true, options: [{ value: '0', label: T(l, 'Alle', 'All') }, { value: '1', label: T(l, 'Kleinwagen', 'Small car') }, { value: '2', label: T(l, 'Kompakt und Limousine', 'Hatchback and saloon') }, { value: '3', label: 'SUV' }] }],
   run: (v) => {
     const liste: Modell[] = auswahl({ budget: v.budget, minWltp: v.minwltp, segment: SEG[Math.round(v.karosserie)] });
-    if (!liste.length) return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows: [], alert: keins(l) };
+    if (!liste.length) {
+      // Nie ein leeres Ergebnis (§17.2) : die zwei nächsten Auswege zeigen, mehr Budget oder weniger Reichweite.
+      const seg = SEG[Math.round(v.karosserie)];
+      const mitReichweite = auswahl({ minWltp: v.minwltp, segment: seg })[0];
+      const imBudget = auswahl({ budget: v.budget, segment: seg }).sort((a, b) => b.wltp - a.wltp)[0];
+      const rows: Array<[string, string]> = [];
+      if (mitReichweite) rows.push([T(l, `Günstigstes mit ${num(v.minwltp, l)} km: ${zeile(mitReichweite, l)[0]}`, `Cheapest with ${num(v.minwltp, l)} km: ${zeile(mitReichweite, l)[0]}`), zeile(mitReichweite, l)[1]]);
+      if (imBudget) rows.push([T(l, `Weiteste Reichweite im Budget: ${zeile(imBudget, l)[0]}`, `Longest range within budget: ${zeile(imBudget, l)[0]}`), zeile(imBudget, l)[1]]);
+      return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows, alert: keins(l), go: mitReichweite ? seite(mitReichweite, l) : imBudget ? seite(imBudget, l) : undefined, note: NOTE(l) };
+    }
     return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(liste.length, l)], reponse: T(l, `Günstigstes passendes Modell: ${zeile(liste[0], l)[0]}`, `Cheapest match: ${zeile(liste[0], l)[0]}`),
       rows: liste.slice(0, 4).map((m) => zeile(m, l)), go: seite(liste[0], l),
       note: `${liste.length > 4 ? T(l, `Die vier günstigsten von ${num(liste.length, l)} passenden Modellen. `, `The four cheapest of ${num(liste.length, l)} matching models. `) : ''}${NOTE(l)}` };

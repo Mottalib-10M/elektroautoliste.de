@@ -23,7 +23,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
   <Kop lang={lang} kind="liste" resume={x.resume(H)} id="home" />
   <section class="mt-8" aria-labelledby="alle-modelle">
     <h2 id="alle-modelle" class="text-2xl font-bold text-navy-900">{de ? `Die ${MODELLE.length} meistzugelassenen Elektroautos, mit Foto` : `The ${MODELLE.length} most registered electric cars, with photos`}</h2>
-    <p class="mt-1 text-sm text-navy-700">{de ? 'Sortiert nach Neuzulassungen 2026 beim Kraftfahrt-Bundesamt. Preis: Einstiegsversion laut deutscher Preisliste des Herstellers.' : 'Sorted by 2026 registrations at the Federal Motor Transport Authority. Price: entry version from the manufacturer’s German price list.'}</p>
+    <p class="mt-1 text-sm text-navy-700">{de ? 'Sortiert nach Neuzulassungen 2026 beim Kraftfahrt-Bundesamt. Preis: Einstiegsversion laut deutscher Preisliste oder Website des Herstellers (Tesla: ADAC-Autokatalog).' : 'Sorted by 2026 registrations at the Federal Motor Transport Authority. Price: entry version from the manufacturer’s German price list or website (Tesla: ADAC car catalogue).'}</p>
     <Fragment set:html={H.karten(MODELLE)} />
   </section>
   <nav class="bloc-teinte mt-6" aria-label={de ? 'Rechner nach Situation' : 'Calculators by situation'}>
