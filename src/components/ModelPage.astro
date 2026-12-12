@@ -13,7 +13,7 @@ import { bronnen } from '../lib/bronnen';
 import { steckbrief } from '../lib/steckbrief';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 import type { ModelDef } from '../lib/guide-types';
-import { modellById, name, MODELLE, nachPraemie, BEISPIEL_PRAEMIE, BEISPIEL_HAUSHALT, stromJahr, KM_STANDARD, ZUHAUSE_STANDARD, PREIS } from '../lib/engine/ea';
+import { modellById, name, MODELLE, PRAEMIE, nachPraemie, BEISPIEL_PRAEMIE, BEISPIEL_HAUSHALT, stromJahr, KM_STANDARD, ZUHAUSE_STANDARD, PREIS } from '../lib/engine/ea';
 import { winterKm, frostKm } from '../lib/vergleich';
 import { vergleicheMit } from '../lib/vergleiche-index';
 import { staerken } from '../lib/staerken';
@@ -36,7 +36,7 @@ const vorschlag = MODELLE.find((o) => o.id !== m.id && o.segment === m.segment) 
 const strom = m.verbrauch ? [stromJahr(m.verbrauch, KM_STANDARD, 'mild', ZUHAUSE_STANDARD), stromJahr(m.verbrauch, KM_STANDARD, 'winter', ZUHAUSE_STANDARD)] : null;
 const vergleiche = vergleicheMit(m.id);
 const st = staerken(m);
-const versionen: Array<[string, string, string]> = m.max_version && m.max_version !== m.version ? [
+const versionen: Array<[string, string, string]> = m.max_version && m.max_wltp && m.max_wltp > m.wltp ? [
   ['Version', m.version, m.max_version],
   ['Listenpreis ab', H.eur(m.preis), m.max_preis ? H.eur(m.max_preis) : 'nicht veröffentlicht'],
   ['Reichweite WLTP', `${H.num(m.wltp)} km`, m.max_wltp ? `${H.num(m.max_wltp)} km` : 'nicht veröffentlicht'],
@@ -49,7 +49,7 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
       <form action={route('eigener-vergleich', 'de')} method="get" class="m-0 flex flex-wrap items-end gap-2" data-vergleich-form>
         <input type="hidden" name="a" value={m.id} />
         <label class="block w-full min-w-0 text-sm font-medium text-navy-900 sm:w-auto sm:flex-1">Mit einem anderen Modell vergleichen
-          <select name="b" class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{andere.map((o) => <option value={o.id} selected={o.id === vorschlag.id}>{name(o)}</option>)}</select>
+          <select name="b" required class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="" selected disabled>Modell zum Vergleich wählen</option>{andere.map((o) => <option value={o.id}>{name(o)}</option>)}</select>
         </label>
         <button type="submit" class="rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white">Vergleichen</button>
       </form>
@@ -57,9 +57,9 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
         <p class="text-base font-bold text-navy-900">{name(m)} auf einen Blick, vorgerechnet</p>
         <dl class="mt-2 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
           <div><dt class="text-navy-600">Listenpreis ab</dt><dd class="m-0 text-lg font-bold tabular-nums text-navy-900">{H.eur(m.preis)}</dd></div>
-          <div><dt class="text-navy-600">Nach Prämie, Beispielhaushalt ({H.eur(BEISPIEL_PRAEMIE)})</dt><dd class="m-0 text-lg font-bold tabular-nums text-navy-900">{H.eur(nachPraemie(m.preis, BEISPIEL_PRAEMIE))}</dd></div>
-          <div><dt class="text-navy-600">Reichweite: WLTP / Winter um 0 °C / Kurzstrecke bei −7 °C</dt><dd class="m-0 font-semibold tabular-nums text-navy-900">{H.num(m.wltp)} / {H.num(winterKm(m))} / {H.num(frostKm(m))} km</dd></div>
-          <div><dt class="text-navy-600">Strom im Jahr bei {H.num(KM_STANDARD)} km: mildes Wetter / Winter um 0 °C</dt><dd class="m-0 font-semibold tabular-nums text-navy-900">{strom ? `${H.eur(strom[0])} / ${H.eur(strom[1])}` : 'nicht berechnet: Verbrauch nicht veröffentlicht'}</dd></div>
+          <div><dt class="text-navy-600">Nach E-Auto-Prämie, je nach Einkommen und Kindern</dt><dd class="m-0 text-lg font-bold tabular-nums text-navy-900">{H.eur(nachPraemie(m.preis, PRAEMIE.max))} bis {H.eur(nachPraemie(m.preis, PRAEMIE.min))}</dd><dd class="m-0 text-xs text-navy-700">Beispielhaushalt ohne Kinder: {H.eur(nachPraemie(m.preis, BEISPIEL_PRAEMIE))}</dd></div>
+          <div><dt class="text-navy-600">Reichweite</dt><dd class="m-0 tabular-nums text-navy-900">Laut Hersteller (WLTP): <strong>{H.num(m.wltp)} km</strong></dd><dd class="m-0 tabular-nums text-navy-900">Winter um 0 °C: <strong>rund {H.num(winterKm(m))} km</strong></dd><dd class="m-0 tabular-nums text-navy-900">Kurzstrecke bei −7 °C: <strong>rund {H.num(frostKm(m))} km</strong></dd></div>
+          <div><dt class="text-navy-600">Strom im Jahr bei {H.num(KM_STANDARD)} km</dt>{strom ? <><dd class="m-0 tabular-nums text-navy-900">Mildes Wetter: <strong>{H.eur(strom[0])}</strong></dd><dd class="m-0 tabular-nums text-navy-900">Winter um 0 °C: <strong>{H.eur(strom[1])}</strong></dd><dd class="m-0 text-xs text-navy-700">Je 1.000 km: {H.eur(strom[0] / KM_STANDARD * 1000)} bis {H.eur(strom[1] / KM_STANDARD * 1000)}</dd></> : <dd class="m-0 text-navy-900">nicht berechnet: Verbrauch nicht veröffentlicht</dd>}</div>
         </dl>
         <p class="mt-2 text-xs text-navy-600">Beispielhaushalt: ohne Kinder, {H.eur(BEISPIEL_HAUSHALT.von)} bis {H.eur(BEISPIEL_HAUSHALT.bis)} zu versteuerndes Einkommen. Strom: {H.pct(ZUHAUSE_STANDARD)} zu Hause zu {H.num(PREIS.zuhause * 100, 1)} ct/kWh, der Rest an öffentlichen Säulen. Winter mit dem ADAC-Abschlag gerechnet.</p>
         <p class="mt-2 text-sm"><a href={route('praemie-rechner', lang)} class="font-medium text-accent-700 underline">Ihre Prämie ausrechnen</a> · <a href={route('elektroauto-kosten', lang)} class="font-medium text-accent-700 underline">Kosten gegen einen Benziner</a></p>

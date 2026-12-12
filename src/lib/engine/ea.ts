@@ -67,7 +67,7 @@ export const BEISPIEL_HAUSHALT = { zve: P.praemie.grenzen[1], kinder: 0, von: P.
 export const BEISPIEL_PRAEMIE = praemieBetrag(BEISPIEL_HAUSHALT.zve, BEISPIEL_HAUSHALT.kinder);
 /** Strom im Jahr für eine Fahrleistung, bei einem Wetter, mit einem Anteil zu Hause (Preise aus params). */
 export const stromJahr = (verbrauch: number, kmJahr: number, p: Profil, zuhausePct: number) => (alltagsVerbrauch(verbrauch, p) * mixPreis(zuhausePct) * kmJahr) / 100;
-export const KM_STANDARD = 12000, ZUHAUSE_STANDARD = 70;
+export const KM_STANDARD = P.exemple.valeurs.km, ZUHAUSE_STANDARD = P.exemple.valeurs.zuhause;
 
 // ---------- Kfz-Steuer ----------
 /** Steuerfrei bis : 10 Jahre ab Erstzulassung, längstens bis Ende 2035, nur bei Erstzulassung bis Ende 2030 (§ 3d KraftStG). */

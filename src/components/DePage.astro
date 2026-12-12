@@ -27,7 +27,7 @@ const path = route(page.id, lang);
 const faqs = x.faqs(H, ms).map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') }));
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
 const card = (id: string) => pageById(id)?.de.card ?? dePageById(id)?.de.card ?? (() => { const o = modellById(id); return o ? `ab ${H.eur(o.preis)} · ${H.num(o.wltp)} km WLTP` : ''; })();
-const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: card(id) }));
+const related = [...(page.kind === 'vergleich' ? [] : ['praemie-rechner']), ...page.related].filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: card(id) }));
 const extra = page.kind === 'vergleich' ? ms.flatMap((m) => m.quellen).filter((q, i, a) => a.findIndex((z) => z.url === q.url) === i).map((q) => ({ name: `${q.titel} (${q.stand ? `Stand ${q.stand}` : 'ohne Datum'}, gelesen am ${displayDate(q.gelesen, LANG_TAGS[lang])})`, url: q.url })) : [];
 const andere = MODELLE.filter((m) => !page.modelle.includes(m.id)).sort((a, b) => name(a).localeCompare(name(b), 'de'));
 const vorschlag = MODELLE.find((m) => !page.modelle.includes(m.id) && m.segment === ms[0].segment) ?? andere[0];
@@ -42,7 +42,7 @@ const eigen = `${route('eigener-vergleich', lang)}?${ms.slice(0, 3).map((m, i) =
           <form action={route('eigener-vergleich', lang)} method="get" class="m-0 flex flex-wrap items-end gap-2" data-vergleich-form>
             <input type="hidden" name="a" value={ms[0].id} />
             <label class="block w-full min-w-0 text-sm font-medium text-navy-900 sm:w-auto sm:flex-1">{`${name(ms[0])} mit einem anderen Modell vergleichen`}
-              <select name="b" class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{andere.map((m) => <option value={m.id} selected={m.id === vorschlag.id}>{name(m)}</option>)}</select>
+              <select name="b" required class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="" selected disabled>Modell zum Vergleich wählen</option>{andere.map((m) => <option value={m.id}>{name(m)}</option>)}</select>
             </label>
             <button type="submit" class="rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white">Vergleichen</button>
           </form>

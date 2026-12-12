@@ -351,14 +351,14 @@
   }
  },
  "exemple": {
-  "_regle": "Ein einziges Beispiel für die ganze Seite (MASTERFACTORY §9.3) : 13.000 km im Jahr im meistzugelassenen Elektroauto 2026 (Rang 1 in modelle.json), 70 % zu Hause geladen. Diese Werte sind Beispielwerte, keine Durchschnitte.",
+  "_regle": "Ein einziges Beispiel für die ganze Seite (MASTERFACTORY §9.3) : 12.000 km im Jahr im meistzugelassenen Elektroauto 2026 (Rang 1 in modelle.json), 70 % zu Hause geladen. Diese Werte sind Beispielwerte, keine Durchschnitte.",
   "description": {
-   "de": "Beispiel: 13.000 km im Jahr, 70 % zu Hause geladen",
-   "en": "Example: 13,000 km a year, 70% charged at home"
+   "de": "Beispiel: 12.000 km im Jahr, 70 % zu Hause geladen",
+   "en": "Example: 12,000 km a year, 70% charged at home"
   },
   "valeurs": {
    "m": 1,
-   "km": 13000,
+   "km": 12000,
    "zuhause": 70,
    "benzin": 6.5,
    "budget": 35000,

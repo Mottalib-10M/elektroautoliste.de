@@ -9,6 +9,7 @@ import { label, BELIEBT } from '../i18n/nav';
 import { DE_PAGES } from '../lib/guides';
 import { VERGLEICHE } from '../lib/vergleiche-index';
 import { name, modellById } from '../lib/engine/ea';
+import { winterKm } from '../lib/vergleich';
 import { helpers } from '../lib/helpers';
 import { bronnen } from '../lib/bronnen';
 import { MODELLE } from '../lib/engine/ea';
@@ -34,7 +35,11 @@ const bedarf: Array<[string, string]> = [
 ];
 const alle = [...MODELLE].sort((a, b) => name(a).localeCompare(name(b), 'de'));
 const beliebt = [...BELIEBT.map((id) => VERGLEICHE.find((v) => v.id === id)!), ...VERGLEICHE.filter((v) => !BELIEBT.includes(v.id))];
-const marken = DE_PAGES.filter((p) => p.kind === 'marke');
+const marken: Array<[string, string]> = [...new Set(MODELLE.map((m) => m.marke))].sort((a, b) => a.localeCompare(b, 'de')).map((mk) => {
+  const seite = DE_PAGES.find((p) => p.kind === 'marke' && p.modelle.every((id) => modellById(id)!.marke === mk));
+  const ms = MODELLE.filter((m) => m.marke === mk);
+  return [mk, seite ? route(seite.id, lang) : route(ms[0].id, lang)];
+});
 const chip = 'inline-block rounded-full border border-accent-300 bg-white px-3 py-1.5 text-sm font-medium text-accent-700 hover:border-accent-600';
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={bronnen(HOME_SOURCES, lang)} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
@@ -65,23 +70,21 @@ const chip = 'inline-block rounded-full border border-accent-300 bg-white px-3 p
   <section class="mt-8" aria-labelledby="gesucht">
     <h2 id="gesucht" class="text-2xl font-bold text-navy-900">{de ? 'Die meistgesuchten Elektroautos' : 'The most searched electric cars'}</h2>
     <p class="mt-1 text-sm text-navy-700">{de ? 'Nach Suchanfragen in Deutschland, dann nach Neuzulassungen beim Kraftfahrt-Bundesamt.' : 'By searches in Germany, then by registrations at the Federal Motor Transport Authority.'}</p>
-    <Fragment set:html={H.karten(GESUCHT)} />
+    <ul class="mt-3 divide-y divide-navy-200">{GESUCHT.map((m) => <li class="flex items-center gap-3 py-2"><img src={m.foto.datei.replace('/modelle/', '/modelle/klein/')} width="96" height={Math.round(96 * m.foto.hoehe / m.foto.breite)} alt="" class="h-auto w-24 shrink-0 rounded-md object-cover" loading="lazy" /><div class="min-w-0 text-sm"><a href={route(m.id, lang)} class="font-semibold text-accent-700 underline">{name(m)}</a><p class="text-navy-800"><span class="font-semibold tabular-nums">{de ? 'ab' : 'from'} {H.eur(m.preis)}</span> · {H.num(m.wltp)} km WLTP · {de ? 'Winter' : 'winter'} {H.num(winterKm(m))} km</p></div></li>)}</ul>
   </section>
   <section class="mt-8" aria-labelledby="billig">
     <h2 id="billig" class="text-2xl font-bold text-navy-900">{de ? 'Die günstigsten Elektroautos' : 'The cheapest electric cars'}</h2>
-    <Fragment set:html={H.karten(BILLIG)} />
+    <ul class="mt-3 divide-y divide-navy-200">{BILLIG.map((m) => <li class="flex items-center gap-3 py-2"><img src={m.foto.datei.replace('/modelle/', '/modelle/klein/')} width="96" height={Math.round(96 * m.foto.hoehe / m.foto.breite)} alt="" class="h-auto w-24 shrink-0 rounded-md object-cover" loading="lazy" /><div class="min-w-0 text-sm"><a href={route(m.id, lang)} class="font-semibold text-accent-700 underline">{name(m)}</a><p class="text-navy-800"><span class="font-semibold tabular-nums">{de ? 'ab' : 'from'} {H.eur(m.preis)}</span> · {H.num(m.wltp)} km WLTP · {de ? 'Winter' : 'winter'} {H.num(winterKm(m))} km</p></div></li>)}</ul>
   </section>
   <section class="mt-8" aria-labelledby="vergleiche">
     <h2 id="vergleiche" class="text-2xl font-bold text-navy-900">{de ? 'Beliebte Vergleiche' : 'Popular comparisons (in German)'}</h2>
     <ul class="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">{beliebt.map((v) => <li><a href={v.href} class="text-accent-700 underline">{v.modelle.map((id) => name(modellById(id)!)).join(' gegen ')}</a></li>)}</ul>
     <p class="mt-2 text-sm"><a href={route('eigener-vergleich', lang)} class="font-medium text-accent-700 underline">{de ? 'Ihr eigener Vergleich: beliebige Modelle wählen' : 'Your own comparison: pick any models (German)'}</a></p>
   </section>
-  {marken.length > 0 && (
-    <section class="mt-8" aria-labelledby="marken">
-      <h2 id="marken" class="text-2xl font-bold text-navy-900">{de ? 'Elektroautos nach Marke' : 'Electric cars by brand (in German)'}</h2>
-      <p class="mt-2 flex flex-wrap gap-2">{marken.map((p) => <a href={route(p.id, lang)} class={chip}>{p.de.nav}</a>)}</p>
-    </section>
-  )}
+  <section class="mt-8" aria-labelledby="marken">
+    <h2 id="marken" class="text-2xl font-bold text-navy-900">{de ? 'Elektroautos nach Marke' : 'Electric cars by brand (in German)'}</h2>
+    <p class="mt-2 flex flex-wrap gap-2">{marken.map(([mk, h]) => <a href={h} class={chip}>{mk}</a>)}</p>
+  </section>
   <section class="mt-8" aria-labelledby="alle-modelle">
     <h2 id="alle-modelle" class="text-2xl font-bold text-navy-900">{de ? `Alle ${MODELLE.length} meistzugelassenen Elektroautos, mit Foto` : `All ${MODELLE.length} most registered electric cars, with photos`}</h2>
     <p class="mt-1 text-sm text-navy-700">{de ? 'Sortiert nach Neuzulassungen 2026 beim Kraftfahrt-Bundesamt. Preis: Einstiegsversion laut deutscher Preisliste oder Website des Herstellers (Tesla Model Y, Model 3 und Mercedes GLC: ADAC-Autokatalog).' : 'Sorted by 2026 registrations at the Federal Motor Transport Authority. Price: entry version from the manufacturer’s German price list or website (Tesla Model Y, Model 3 and Mercedes GLC: ADAC car catalogue).'}</p>

@@ -6,7 +6,7 @@ import { T, X, eur, num, fModell, fKm, fZuhause, fStrom, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wallbox: wann hat sie sich bezahlt gemacht?', 'Wallbox: when has it paid for itself?'),
   cta: T(l, 'Ladekosten je 100 km', 'Charging cost per 100 km'),
-  exemple: T(l, 'Beispiel: 1.800 € mit Installation, 13.000 km im Jahr, 70 % zu Hause', 'Example: €1,800 installed, 13,000 km a year, 70% at home'),
+  exemple: T(l, 'Beispiel: 1.800 € mit Installation, 12.000 km im Jahr, 70 % zu Hause', 'Example: €1,800 installed, 12,000 km a year, 70% at home'),
   memeEnsuite: 'Que la wallbox se rembourse vite ou lentement, l’étape suivante est la même : un devis d’électricien.',
   ensuite: { texte: T(l, 'Holen Sie ein Angebot eines Elektrikers ein und melden Sie die Wallbox vor der Inbetriebnahme beim Netzbetreiber an.', 'Get a quote from an electrician and notify the grid operator before you start using the wallbox.') },
   inputs: [{ id: 'wallbox', label: T(l, 'Wallbox mit Installation', 'Wallbox including installation'), def: X.wallbox, unit: '€', max: 20000 }, fModell(l), fKm(l), fZuhause(l), fStrom(l)],
