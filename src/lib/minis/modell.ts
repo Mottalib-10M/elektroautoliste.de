@@ -5,6 +5,7 @@ import { P } from '../engine/params';
 import { modell, name, alltagsReichweite, alltagsVerbrauch, mixPreis, ladung1080, PREIS, abschlag, type Profil } from '../engine/ea';
 import { T, X, eur, num, km, fModell, fKm, fZuhause, fStrom, MEME, type L } from './_kit';
 const PROFILE: Profil[] = ['mild', 'winter', 'kurz'];
+const WETTER = { de: { mild: 'mildem Wetter', winter: 'Winter um 0 °C', kurz: 'Kurzstrecke bei −7 °C' }, en: { mild: 'mild weather', winter: 'winter around 0 °C', kurz: 'short trips at −7 °C' } } as const;
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wie weit komme ich, und was kostet der Strom?', 'How far will I get, and what does the electricity cost?'),
   cta: T(l, 'Ladekosten im Detail', 'Charging costs in detail'),
@@ -23,7 +24,7 @@ export default (l: L): MiniSpec => ({
     // Tage bis zur nächsten Ladung bei gleichmäßiger Fahrleistung : übersetzt die Reichweite in den Alltag (Testeur 3, 2026-12-12).
     const tage = v.km > 0 ? Math.floor(r / (v.km / 365)) : 0;
     if (v.km > 0) rows.push([T(l, `Bei ${km(v.km, l)} im Jahr reicht eine volle Ladung für`, `At ${km(v.km, l)} a year, a full charge lasts`), tage === 1 ? T(l, '1 Tag', '1 day') : T(l, `${num(tage, l)} Tage`, `${num(tage, l)} days`)]);
-    if (m.verbrauch) rows.push([T(l, 'Strom je 100 km bei diesem Wetter', 'Electricity per 100 km in this weather'), eur(je100, l, 2)], [T(l, `Strom im Jahr (${km(v.km, l)}): mildes Wetter bis Winter um 0 °C`, `Electricity a year (${km(v.km, l)}): mild weather to winter around 0 °C`), `${eur((alltagsVerbrauch(m.verbrauch, 'mild') * preis * v.km) / 100, l)} – ${eur((alltagsVerbrauch(m.verbrauch, 'winter') * preis * v.km) / 100, l)}`]);
+    if (m.verbrauch) rows.push([T(l, 'Strom je 100 km bei diesem Wetter', 'Electricity per 100 km in this weather'), eur(je100, l, 2)], [T(l, `Strom im Jahr (${km(v.km, l)}), immer bei ${WETTER.de[p]}`, `Electricity a year (${km(v.km, l)}), always in ${WETTER.en[p]}`), eur((je100 * v.km) / 100, l)]);
     return {
       head: [p === 'mild' ? T(l, `Reichweite bei mildem Wetter (wie im Prospekt), ${name(m)}`, `Range in mild weather (as in the brochure), ${name(m)}`) : T(l, `Reichweite bei diesem Wetter, ${name(m)}`, `Range in this weather, ${name(m)}`), km(Math.round(r), l)],
       rows,

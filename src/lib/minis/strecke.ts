@@ -2,7 +2,7 @@
 import type { MiniSpec } from '../mini-types';
 import { MODELLE, alltagsReichweite, type Profil } from '../engine/ea';
 import { T, X, km, MEME, type L } from './_kit';
-import { anzahl, NOTE, seite } from './_liste';
+import { anzahl, NOTE, seite, links, vier } from './_liste';
 const PROFILE: Profil[] = ['mild', 'winter', 'kurz'];
 /** Nutzbar ohne Ladestopp : von 100 % bis 10 % Akku (Reserve). */
 const NUTZBAR = 0.9;
@@ -19,9 +19,9 @@ export default (l: L): MiniSpec => ({
     const r = (wltp: number) => alltagsReichweite(wltp, p) * NUTZBAR;
     const ok = MODELLE.filter((m) => r(m.wltp) >= v.strecke).sort((a, b) => a.preis - b.preis);
     const weit = [...MODELLE].sort((a, b) => b.wltp - a.wltp)[0];
-    if (!ok.length) return { head: [T(l, 'Ohne Ladestopp', 'Without a stop'), anzahl(0, l)], rows: [[T(l, `Weiteste Reichweite: ${weit.marke} ${weit.name}`, `Longest range: ${weit.marke} ${weit.name}`), km(Math.round(r(weit.wltp) / 5) * 5, l)]], alert: T(l, 'Kein Modell der Liste schafft diese Strecke bei diesem Wetter ohne Ladestopp.', 'No model in the list covers this distance in this weather without a stop.') };
+    if (!ok.length) return { liens: links([weit], l), head: [T(l, 'Ohne Ladestopp', 'Without a stop'), anzahl(0, l)], rows: [[T(l, `Weiteste Reichweite: ${weit.marke} ${weit.name}`, `Longest range: ${weit.marke} ${weit.name}`), km(Math.round(r(weit.wltp) / 5) * 5, l)]], alert: T(l, 'Kein Modell der Liste schafft diese Strecke bei diesem Wetter ohne Ladestopp.', 'No model in the list covers this distance in this weather without a stop.') };
     return { head: [T(l, 'Ohne Ladestopp', 'Without a stop'), anzahl(ok.length, l)], reponse: T(l, `Günstigstes: ${ok[0].marke} ${ok[0].name}`, `Cheapest: ${ok[0].marke} ${ok[0].name}`),
-      rows: ok.slice(0, 4).map((m) => [`${m.marke} ${m.name}`, T(l, `schafft ${km(Math.round(r(m.wltp) / 5) * 5, l)}`, `covers ${km(Math.round(r(m.wltp) / 5) * 5, l)}`)] as [string, string]), go: seite(ok[0], l),
-      note: `${T(l, 'Gerechnet von 100 % bis 10 % Akku, mit dem Abschlag für das gewählte Wetter. ', 'Counted from 100% down to 10% battery, with the deduction for the chosen weather. ')}${NOTE(l)}` };
+      rows: ok.slice(0, 4).map((m) => [`${m.marke} ${m.name}`, T(l, `schafft ${km(Math.round(r(m.wltp) / 5) * 5, l)}`, `covers ${km(Math.round(r(m.wltp) / 5) * 5, l)}`)] as [string, string]), go: seite(ok[0], l), liens: links(ok.slice(0, 4), l),
+      note: `${vier(ok.length, l)}${T(l, 'Gerechnet von 100 % bis 10 % Akku, mit dem Abschlag für das gewählte Wetter. ', 'Counted from 100% down to 10% battery, with the deduction for the chosen weather. ')}${NOTE(l)}` };
   },
 });

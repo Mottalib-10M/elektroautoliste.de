@@ -45,6 +45,8 @@ export interface MiniOut { head: [string, string];
    *  payez 428 € »), pas en pourcentage. Vérifié par tests/trame-2026-11-27d.test.ts ; outil qui ne rend pas d'argent :
    *  `lignesLibres` dans la spec. */
   rows: Array<[string, string]>; note?: string;
+  /** Liens vers chaque élément nommé dans `rows` (testeurs elektroautoliste.de, 2026-12-12 : un seul modèle cliquable). */
+  liens?: { titre: string; items: Array<[string, string]> };
   /** Ligne d'alerte en gras juste sous le gros chiffre : ce que le chiffre laisse de côté, ou ce qui le rend
    *  inapplicable pour cette réponse (financecertcost.com, 2026-11-09 : « la préparation, la plus grosse ligne, est cachée »). */
   alert?: string;

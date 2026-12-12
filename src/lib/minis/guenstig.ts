@@ -2,7 +2,7 @@
 import type { MiniSpec } from '../mini-types';
 import { auswahl, nachPraemie, PRAEMIE, MODELLE } from '../engine/ea';
 import { T, X, eur, num, fBudget, MEME, type L } from './_kit';
-import { anzahl, keins, NOTE, seite } from './_liste';
+import { anzahl, keins, NOTE, seite, links, vier } from './_liste';
 import { P } from '../engine/params';
 // Spanne ohne Kinder : erste Spalte der Tabelle (Einkommensstufen × Kinderzahl) der Richtlinie.
 const OHNE = [Math.min(...P.praemie.bev.map((z) => z[0])), Math.max(...P.praemie.bev.map((z) => z[0]))];
@@ -19,12 +19,12 @@ export default (l: L): MiniSpec => ({
     const liste = auswahl({ budget: v.budget + v.praemie });
     if (!liste.length) {
       const b = auswahl()[0]; // günstigstes Modell der Liste : der nächste Ausweg (§17.2, nie leer)
-      return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows: b ? [[T(l, `Günstigstes der Liste: ${b.marke} ${b.name}`, `Cheapest on the list: ${b.marke} ${b.name}`), `${eur(b.preis, l)} → ${T(l, 'mit Höchstprämie', 'with the top grant')} ${eur(nachPraemie(b.preis, PRAEMIE.max), l)}`]] : [], alert: keins(l), go: b ? seite(b, l) : undefined, note: NOTE(l) };
+      return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows: b ? [[T(l, `Günstigstes der Liste: ${b.marke} ${b.name}`, `Cheapest on the list: ${b.marke} ${b.name}`), `${eur(b.preis, l)} → ${T(l, 'mit Höchstprämie', 'with the top grant')} ${eur(nachPraemie(b.preis, PRAEMIE.max), l)}`]] : [], alert: keins(l), go: b ? seite(b, l) : undefined, note: NOTE(l), liens: b ? links([b], l) : undefined };
     }
     return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(liste.length, l)],
       reponse: T(l, `Ab ${eur(nachPraemie(liste[0].preis, v.praemie), l)}: ${liste[0].marke} ${liste[0].name}`, `From ${eur(nachPraemie(liste[0].preis, v.praemie), l)}: ${liste[0].marke} ${liste[0].name}`),
       rows: liste.slice(0, 4).map((m) => [`${m.marke} ${m.name} · ${num(m.wltp, l)} km WLTP`, v.praemie > 0 ? `${eur(m.preis, l)} → ${eur(nachPraemie(m.preis, v.praemie), l)}` : eur(m.preis, l)] as [string, string]),
-      go: seite(liste[0], l),
-      note: `${T(l, `Geprüft: ${MODELLE.length} meistzugelassene Elektroautos. `, `Checked: the ${MODELLE.length} most registered electric cars. `)}${NOTE(l)}` };
+      go: seite(liste[0], l), liens: links(liste.slice(0, 4), l),
+      note: `${vier(liste.length, l)}${T(l, `Geprüft: ${MODELLE.length} meistzugelassene Elektroautos. `, `Checked: the ${MODELLE.length} most registered electric cars. `)}${NOTE(l)}` };
   },
 });

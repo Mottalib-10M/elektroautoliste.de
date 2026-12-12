@@ -1,0 +1,19 @@
+
+> elektroautoliste.de@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs . && node scripts/check-rendu.mjs .'
+
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright : toujours en attente (20 min)
+verrou Playwright : toujours en attente (25 min)
+verrou Playwright : toujours en attente (30 min)
+verrou Playwright pris : départ
+check-layout: 84 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 84 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 80 page(s) à simulateur (84 pages lues)
+  40 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 84 page(s), 0 texte(s) sous le seuil
+check-saisie: 20 page(s) à calculateur, 0 défaut(s)
+check-rendu : 84 page(s) lues pour les mots internes, 10 page(s) × 4 largeurs regardées, 0 défaut(s)
