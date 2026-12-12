@@ -157,7 +157,6 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </>)}
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             {!masque && <Lignes rows={out.rows} fort />}
-            {out.liens && !masque && out.liens.items.length > 0 && <p data-liens className="mt-2 text-sm text-navy-700">{out.liens.titre} {out.liens.items.map(([t, h], n) => <span key={h}>{n > 0 && ' · '}<a href={h} className="font-medium text-accent-700 underline">{t}</a></span>)}</p>}
             {out.note && !masque && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
             {ensuite && !masque && (
               <p data-ensuite className="mt-3 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">

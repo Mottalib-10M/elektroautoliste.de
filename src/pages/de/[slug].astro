@@ -1,10 +1,11 @@
 ---
-/** Ratgeber- und Modellseiten : eine Datei in src/content/seiten oder src/content/modelle = eine Seite. */
+/** Ratgeber-, Modell- und deutsche Einzelseiten (Vergleich, Marke, Liste) : eine Datei in src/content = eine Seite. */
 import ContentPage from '../../components/ContentPage.astro';
 import ModelPage from '../../components/ModelPage.astro';
-import { PAGES, MODEL_PAGES } from '../../lib/guides';
-import type { PageDef, ModelDef } from '../../lib/guide-types';
-export function getStaticPaths() { return [...PAGES.map((page) => ({ params: { slug: page.de.slug }, props: { page, modell: false } })), ...MODEL_PAGES.map((page) => ({ params: { slug: page.id }, props: { page, modell: true } }))]; }
-const { page, modell } = Astro.props as { page: PageDef | ModelDef; modell: boolean };
+import DePage from '../../components/DePage.astro';
+import { PAGES, MODEL_PAGES, DE_PAGES } from '../../lib/guides';
+import type { PageDef, ModelDef, DeSeiteDef } from '../../lib/guide-types';
+export function getStaticPaths() { return [...PAGES.map((page) => ({ params: { slug: page.de.slug }, props: { page, art: 'seite' } })), ...MODEL_PAGES.map((page) => ({ params: { slug: page.id }, props: { page, art: 'modell' } })), ...DE_PAGES.map((page) => ({ params: { slug: page.id }, props: { page, art: 'de' } }))]; }
+const { page, art } = Astro.props as { page: PageDef | ModelDef | DeSeiteDef; art: 'seite' | 'modell' | 'de' };
 ---
-{modell ? <ModelPage page={page as ModelDef} lang="de" /> : <ContentPage page={page as PageDef} lang="de" />}
+{art === 'modell' ? <ModelPage page={page as ModelDef} lang="de" /> : art === 'de' ? <DePage page={page as DeSeiteDef} /> : <ContentPage page={page as PageDef} lang="de" />}

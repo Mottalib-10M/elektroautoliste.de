@@ -4,6 +4,9 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Kop from './Kop.astro';
+import SortListe from './SortListe.astro';
+import { Urteil } from './calc/VergleichTabelle';
+import { modellById, name, MODELLE } from '../lib/engine/ea';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -20,12 +23,30 @@ const path = route(page.id, lang);
 const H = helpers(lang);
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H).map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') })); // FAQ en texte seul : le balisage FAQPage reprend la réponse visible mot pour mot (§7)
-const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
+const ms = (page.liste ?? []).map((id) => modellById(id)!);
+const vergleichDe = !page.mini && page.group === 'vergleich' && lang === 'de';
+const andere = MODELLE.filter((m) => !(page.liste ?? []).includes(m.id)).sort((a, b) => name(a).localeCompare(name(b), 'de'));
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), ...(page.mini ? [webApplicationSchema({ name: x.h1, description: x.description, path, lang })] : []), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? (lang === 'de' ? 'Preis, Reichweite, Akku und Laden des Modells, mit Quelle.' : 'Price, range, battery and charging of the model, with sources.') }));
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang)} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <article>
-    <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id} defaults={page.defaults} locked={page.locked} />
+    {page.mini ? <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id} defaults={page.defaults} locked={page.locked} /> : (
+      <Kop lang={lang} resume={x.resume(H)} id={page.id}>
+        {vergleichDe ? (
+          <>
+            <form action={route('eigener-vergleich', 'de')} method="get" class="m-0 flex flex-wrap items-end gap-2" data-vergleich-form>
+              <input type="hidden" name="a" value={ms[0].id} /><input type="hidden" name="b" value={ms[1].id} />
+              <label class="block w-full min-w-0 text-sm font-medium text-navy-900 sm:w-auto sm:flex-1">Drittes Modell austauschen gegen
+                <select name="c" class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{andere.map((m) => <option value={m.id}>{name(m)}</option>)}</select>
+              </label>
+              <button type="submit" class="rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white">Vergleichen</button>
+            </form>
+            <div data-resultat class="mt-4 rounded-lg bg-accent-50 p-3"><p class="mb-2 text-base font-bold text-navy-900">Was die Zahlen sagen</p><Urteil ms={ms} /></div>
+          </>
+        ) : <SortListe ms={ms} lang={lang} sortiere={page.sortiere ?? 'preis'} />}
+      </Kop>
+    )}
   </article>
   <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="not-prose"><MiniSim client:load kind={p} lang={lang} /></div>)}</Fragment>
 </PageLayout>

@@ -34,8 +34,8 @@ const tabelle = (h: Helpers, de: boolean) => { const x = c(h); const T = (a: str
   return h.table(['', ...x.drei.map((m) => h.name(m))], zeilen.map(([l, f]) => [l, ...x.drei.map(f)]), T('Herstellerangaben der günstigsten Version laut deutscher Preisliste', 'Makers’ figures for the cheapest version from the German price lists'));
 };
 export default definePage({
-  id: 'vergleich-spring-t03-ec3', group: 'vergleich', order: 3, mini: 'vergleich', related: ['dacia-spring', 'leapmotor-t03', 'citroen-e-c3', 'guenstige-elektroautos'], sources: ['kba', 'adacWinter', 'bdew', 'bafaVoraussetzungen'],
-  defaults: { a: rangVon('dacia-spring'), b: rangVon('leapmotor-t03'), c: rangVon('citroen-e-c3') }, 
+  id: 'vergleich-spring-t03-ec3', group: 'vergleich', order: 3, liste: ['dacia-spring', 'leapmotor-t03', 'citroen-e-c3'], related: ['dacia-spring', 'leapmotor-t03', 'citroen-e-c3', 'guenstige-elektroautos'], sources: ['kba', 'adacWinter', 'bdew', 'bafaVoraussetzungen'],
+  
   de: {
     slug: 'vergleich-spring-t03-ec3', nav: 'Spring, T03, ë-C3', menu: 'Spring, T03 oder ë-C3?', card: 'Drei der günstigsten Elektroautos nebeneinander: Preis, Akku, Laden und Platz.',
     title: 'Dacia Spring vs Leapmotor T03 vs ë-C3 2026: Preis, Akku',

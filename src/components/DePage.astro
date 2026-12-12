@@ -1,0 +1,77 @@
+---
+/** Seiten nur auf Deutsch (Umbau 2026-12-12) : Vergleich « A vs B » (Urteil aus den Zahlen, Fotos, Tabelle, für wen),
+ *  Marke und Liste nach Bedarf (sortierbare Liste). Der eigene Text der Seite steht danach, eingeklappt. */
+import PageLayout from '../layouts/PageLayout.astro';
+import Kop from './Kop.astro';
+import SortListe from './SortListe.astro';
+import { Fotos, Tabelle, Urteil, FuerWen } from './calc/VergleichTabelle';
+import { route, ROUTES } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById, dePageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { bronnen } from '../lib/bronnen';
+import { vergleicheMit } from '../lib/vergleiche-index';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema } from '../lib/seo';
+import type { DeSeiteDef } from '../lib/guide-types';
+import { modellById, name, MODELLE, BEISPIEL_HAUSHALT } from '../lib/engine/ea';
+import { displayDate } from '../lib/format';
+import { LANG_TAGS } from '../data/site-config';
+interface Props { page: DeSeiteDef }
+const { page } = Astro.props;
+const lang = 'de' as const;
+const x = page.de;
+const H = helpers(lang);
+const ms = page.modelle.map((id) => modellById(id)!);
+const path = route(page.id, lang);
+const faqs = x.faqs(H, ms).map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') }));
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
+const card = (id: string) => pageById(id)?.de.card ?? dePageById(id)?.de.card ?? (() => { const o = modellById(id); return o ? `ab ${H.eur(o.preis)} · ${H.num(o.wltp)} km WLTP` : ''; })();
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: card(id) }));
+const extra = page.kind === 'vergleich' ? ms.flatMap((m) => m.quellen).filter((q, i, a) => a.findIndex((z) => z.url === q.url) === i).map((q) => ({ name: `${q.titel} (${q.stand ? `Stand ${q.stand}` : 'ohne Datum'}, gelesen am ${displayDate(q.gelesen, LANG_TAGS[lang])})`, url: q.url })) : [];
+const andere = MODELLE.filter((m) => !page.modelle.includes(m.id)).sort((a, b) => name(a).localeCompare(name(b), 'de'));
+const vorschlag = MODELLE.find((m) => !page.modelle.includes(m.id) && m.segment === ms[0].segment) ?? andere[0];
+const vergleiche = page.kind === 'marke' ? [...new Map(ms.flatMap((m) => vergleicheMit(m.id)).map((v) => [v.id, v])).values()] : [];
+const eigen = `${route('eigener-vergleich', lang)}?${ms.slice(0, 3).map((m, i) => `${'abc'[i]}=${m.id}`).join('&')}`;
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang, extra)} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+  <article>
+    <Kop lang={lang} resume={x.resume(H, ms)} id={page.id}>
+      {page.kind === 'vergleich' ? (
+        <>
+          <form action={route('eigener-vergleich', lang)} method="get" class="m-0 flex flex-wrap items-end gap-2" data-vergleich-form>
+            <input type="hidden" name="a" value={ms[0].id} />
+            <label class="block w-full min-w-0 text-sm font-medium text-navy-900 sm:w-auto sm:flex-1">{`${name(ms[0])} mit einem anderen Modell vergleichen`}
+              <select name="b" class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{andere.map((m) => <option value={m.id} selected={m.id === vorschlag.id}>{name(m)}</option>)}</select>
+            </label>
+            <button type="submit" class="rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white">Vergleichen</button>
+          </form>
+          <div data-resultat class="mt-4 rounded-lg bg-accent-50 p-3">
+            <p class="mb-2 text-base font-bold text-navy-900">Was die Zahlen sagen</p>
+            <Urteil ms={ms} />
+          </div>
+        </>
+      ) : (
+        <SortListe ms={ms} lang={lang} sortiere={page.sortiere ?? 'preis'} />
+      )}
+    </Kop>
+    {page.kind === 'vergleich' && (
+      <section class="mt-8" aria-labelledby="tabelle">
+        <Fotos ms={ms} />
+        <h2 id="tabelle" class="mt-6 text-xl font-bold text-navy-900">{ms.map(name).join(' und ')}: alle Angaben nebeneinander</h2>
+        <div class="mt-2"><Tabelle ms={ms} /></div>
+        <p data-chrome class="mt-2 text-xs text-navy-600">Quellen der Werte: Preislisten und Websites der Hersteller (Tesla, Mercedes GLC: ADAC-Autokatalog), Neuzulassungen Januar bis November 2026 beim Kraftfahrt-Bundesamt; Winter um 0 °C gerechnet mit dem ADAC-Abschlag; Strom mit 70 % Laden zu Hause. Beispielhaushalt der Prämie: ohne Kinder, {H.eur(BEISPIEL_HAUSHALT.von)} bis {H.eur(BEISPIEL_HAUSHALT.bis)} zu versteuerndes Einkommen.</p>
+        <h2 class="mt-6 text-xl font-bold text-navy-900">Für wen welches Modell</h2>
+        <div class="mt-2"><FuerWen ms={ms} /></div>
+        <p class="mt-4 text-sm"><a href={eigen} class="font-medium text-accent-700 underline">Diesen Vergleich anpassen oder ein drittes Modell dazunehmen</a></p>
+      </section>
+    )}
+    {vergleiche.length > 0 && (
+      <section class="mt-8" aria-labelledby="vergleiche">
+        <h2 id="vergleiche" class="text-xl font-bold text-navy-900">Vergleiche mit {ms.map((m) => m.name).join(' und ')}</h2>
+        <ul class="mt-2 space-y-1 text-sm">{vergleiche.map((v) => <li><a href={v.href} class="text-accent-700 underline">{v.titel}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+  <Fragment slot="fond"><Fragment set:html={x.body(H, ms)} /></Fragment>
+</PageLayout>

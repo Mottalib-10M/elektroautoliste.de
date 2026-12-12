@@ -142,7 +142,7 @@ main td[data-long] { text-align: left; }
 /* Charte §10.5 : rouge et or du drapeau allemand, teinte sombre navy. En-tête, bandeau et pied pleins (BaseLayout,
    PageLayout) ; ici la carte de l'outil posée sur le bandeau, les chiffres-résultats et les titres de section. */
 @layer components {
-  .carte-outil > [data-mini] { margin-top: 0; margin-bottom: 0; border: 1px solid var(--color-navy-200); border-top: 6px solid var(--color-degold); }
+  .carte-outil > [data-mini], .carte-outil > [data-karte] { margin-top: 0; margin-bottom: 0; border: 1px solid var(--color-navy-200); border-top: 6px solid var(--color-degold); }
   [data-resultat-mini] { background-color: var(--color-accent-50); }
   [data-resultat-mini] [data-fort] { color: var(--color-accent-600); }
   .prose h2 { border-top: 0; padding-top: 0; padding-left: .65rem; border-left: 6px solid var(--color-accent-500); }
@@ -154,3 +154,6 @@ main td[data-long] { text-align: left; }
 /* Steckbrief : lignes séparées et espacées, sinon libellé et valeur se collent sur mobile */
 .steckbrief :is(td, th) { padding: .5em .75em; border-bottom: 1px solid var(--color-navy-100); vertical-align: top; text-align: left; }
 .steckbrief td:first-child { width: 55%; }
+
+/* Listes de choix des formulaires sans rechner (comparer, chercher) : flèche dessinée, marge droite (check-layout). */
+.champ-liste { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23334155' stroke-width='1.8'%3E%3Cpath d='M5 7.5l5 5 5-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .75rem center; background-size: 1.1rem; padding-right: 2.5rem; }

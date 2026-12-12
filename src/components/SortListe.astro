@@ -1,0 +1,48 @@
+---
+/** Kurze Liste von Modellen, sortierbar ohne Rechner (Umbau 2026-12-12) : Knöpfe Preis, Reichweite, Winter, Kofferraum.
+ *  Ohne JavaScript bleibt die Reihenfolge der Seite ; mit JavaScript sortiert ein Knopf die Liste um. */
+import type { Modell } from '../lib/engine/params';
+import { name } from '../lib/engine/ea';
+import { winterKm } from '../lib/vergleich';
+import { route, type Locale } from '../i18n/routes';
+import { formatMoney, formatNumber } from '../lib/format';
+interface Props { ms: Modell[]; lang: Locale; sortiere?: 'preis' | 'wltp' | 'winter' | 'kofferraum'; titel?: string }
+const { ms, lang, sortiere = 'preis', titel } = Astro.props;
+const de = lang === 'de';
+const eur = (n: number) => formatMoney(n, 0, lang), num = (n: number) => formatNumber(n, 0, lang);
+const KEYS = [
+  { k: 'preis', l: de ? 'Preis' : 'Price', auf: true, v: (m: Modell) => m.preis },
+  { k: 'wltp', l: de ? 'Reichweite' : 'Range', auf: false, v: (m: Modell) => m.wltp },
+  { k: 'winter', l: de ? 'Winter' : 'Winter', auf: false, v: (m: Modell) => winterKm(m) },
+  { k: 'kofferraum', l: de ? 'Kofferraum' : 'Boot', auf: false, v: (m: Modell) => m.kofferraum ?? -1 },
+] as const;
+const start = KEYS.find((x) => x.k === sortiere)!;
+const liste = [...ms].sort((a, b) => (start.auf ? start.v(a) - start.v(b) : start.v(b) - start.v(a)));
+---
+<form data-sortliste class="m-0" onsubmit="return false" aria-label={de ? 'Liste sortieren' : 'Sort the list'}>
+  {titel && <p class="text-base font-bold text-navy-900">{titel}</p>}
+  <p class="mt-1 text-sm text-navy-700">{de ? `${liste.length} Modelle. Sortieren nach:` : `${liste.length} models. Sort by:`}</p>
+  <div class="mt-2 flex flex-wrap gap-2">{KEYS.map((x) => <button type="button" data-sort={x.k} data-auf={x.auf ? '1' : '0'} aria-pressed={x.k === sortiere ? 'true' : 'false'} class="rounded-lg border border-navy-300 px-3 py-2 text-sm font-medium text-navy-900 aria-pressed:border-accent-700 aria-pressed:bg-accent-700 aria-pressed:text-white">{x.l}</button>)}</div>
+</form>
+<ol data-resultat aria-live="polite" class="mt-3 divide-y divide-navy-200">
+  {liste.map((m) => (
+    <li data-preis={m.preis} data-wltp={m.wltp} data-winter={winterKm(m)} data-kofferraum={m.kofferraum ?? -1} class="flex items-center gap-3 py-2">
+      <img src={m.foto.datei.replace('/modelle/', '/modelle/klein/')} width="96" height={Math.round(96 * m.foto.hoehe / m.foto.breite)} alt="" class="h-auto w-24 shrink-0 rounded-md object-cover" loading="lazy" />
+      <div class="min-w-0 text-sm">
+        <a href={route(m.id, lang)} class="font-semibold text-accent-700 underline">{name(m)}</a>
+        <p class="text-navy-800"><span class="tabular-nums font-semibold">{de ? 'ab' : 'from'} {eur(m.preis)}</span> · {num(m.wltp)} km WLTP · {de ? 'Winter' : 'winter'} {num(winterKm(m))} km · {m.kofferraum ? `${num(m.kofferraum)} l` : (de ? 'Kofferraum nicht veröffentlicht' : 'boot not published')}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+<p class="mt-2 text-xs text-navy-600">{de ? 'Listenpreis der Einstiegsversion laut Hersteller (Tesla, Mercedes GLC: ADAC), WLTP laut Hersteller, Winter um 0 °C gerechnet mit dem ADAC-Abschlag.' : 'Entry-version list price from the maker (Tesla, Mercedes GLC: ADAC), WLTP from the maker, winter around 0 °C calculated with the ADAC deduction.'}</p>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-sortliste]').forEach((f) => {
+    const ol = f.nextElementSibling as HTMLOListElement;
+    f.querySelectorAll<HTMLButtonElement>('button[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.sort!, auf = b.dataset.auf === '1';
+      [...ol.children].sort((x, y) => { const a = Number((x as HTMLElement).dataset[k]), z = Number((y as HTMLElement).dataset[k]); return auf ? a - z : z - a; }).forEach((li) => ol.appendChild(li));
+      f.querySelectorAll('button[data-sort]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    }));
+  });
+</script>

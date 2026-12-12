@@ -54,7 +54,7 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
     {BING_VERIFY_CODE && <meta name="msvalidate.01" content={BING_VERIFY_CODE} />}
     {GOOGLE_VERIFY_CODE && <meta name="google-site-verification" content={GOOGLE_VERIFY_CODE} />}
     {alts && LOCALES.length > 1 && (<>
-      {LOCALES.map((l) => <link rel="alternate" hreflang={LANG_TAGS[l]} href={`${SITE_URL}${alts[l]}`} />)}
+      {LOCALES.filter((l) => alts[l]).map((l) => <link rel="alternate" hreflang={LANG_TAGS[l]} href={`${SITE_URL}${alts[l]}`} />)}
       <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${alts[DEFAULT_LOCALE]}`} />
     </>)}
     <meta property="og:type" content="website" />
@@ -148,7 +148,7 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
           {direct.map((l) => <a href={l.href} class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium hover:bg-accent-700 hover:text-white">{l.label}</a>)}
           {choix && <label class="ml-2"><span class="sr-only">{choix.label}</span><select data-choix-nav class="max-w-[19rem] cursor-pointer rounded-full border border-navy-300 bg-white py-1.5 pl-3 pr-7 text-sm font-medium text-navy-800 hover:border-accent-500">
             <option value="">{choix.choisir}</option>{choix.options.map((o) => <option value={o.href} selected={o.href === pathname}>{o.label}</option>)}</select></label>}
-          {otherLocales.map((l) => <a href={alts ? alts[l] : route('home', l)} hreflang={l} class="whitespace-nowrap ml-2 rounded-lg border border-white px-2.5 py-1.5 text-xs font-semibold uppercase text-white hover:bg-accent-700">{l}</a>)}
+          {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} hreflang={l} class="whitespace-nowrap ml-2 rounded-lg border border-white px-2.5 py-1.5 text-xs font-semibold uppercase text-white hover:bg-accent-700">{l}</a>)}
         </div>
         <div class="flex items-center gap-2 lg:hidden">
           {otherLocales.map((l) => <a href={alts ? alts[l] : route('home', l)} class="rounded-lg border border-white px-2 py-1 text-xs font-semibold uppercase text-white">{l}</a>)}

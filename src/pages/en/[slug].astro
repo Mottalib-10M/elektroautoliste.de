@@ -1,10 +1,9 @@
 ---
-/** Ratgeber- und Modellseiten : eine Datei in src/content/seiten oder src/content/modelle = eine Seite. */
+/** Guide pages in English. Model sheets, comparisons, brand and list pages exist in German only (rebuild of 2026-12-12, 100-page limit). */
 import ContentPage from '../../components/ContentPage.astro';
-import ModelPage from '../../components/ModelPage.astro';
-import { PAGES, MODEL_PAGES } from '../../lib/guides';
-import type { PageDef, ModelDef } from '../../lib/guide-types';
-export function getStaticPaths() { return [...PAGES.map((page) => ({ params: { slug: page.en.slug }, props: { page, modell: false } })), ...MODEL_PAGES.map((page) => ({ params: { slug: page.id }, props: { page, modell: true } }))]; }
-const { page, modell } = Astro.props as { page: PageDef | ModelDef; modell: boolean };
+import { PAGES } from '../../lib/guides';
+import type { PageDef } from '../../lib/guide-types';
+export function getStaticPaths() { return PAGES.map((page) => ({ params: { slug: page.en.slug }, props: { page } })); }
+const { page } = Astro.props as { page: PageDef };
 ---
-{modell ? <ModelPage page={page as ModelDef} lang="en" /> : <ContentPage page={page as PageDef} lang="en" />}
+<ContentPage page={page} lang="en" />

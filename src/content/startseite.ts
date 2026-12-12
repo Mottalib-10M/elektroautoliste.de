@@ -70,7 +70,7 @@ export const HOME: Record<'de' | 'en', HomeText> = {
     title: 'Elektroauto Liste 2026: Preise, Reichweite, Akku je Modell',
     description: 'Elektroauto 2026 in Deutschland: Listenpreis, WLTP-Reichweite, Akku und Ladeleistung der meistzugelassenen Modelle, mit Foto, Winterreichweite und Prämie.',
     h1: 'Elektroauto Liste 2026: Preis, Reichweite und Akku',
-    intro: 'Welches Elektroauto passt zu Budget und Strecke? Geben Sie beides ein und sehen Sie die passenden Modelle mit Preis aus der Herstellerliste.',
+    intro: 'Welches Elektroauto passt zu Budget und Strecke? Suchen Sie ein Modell, wählen Sie ein Budget oder vergleichen Sie zwei Autos, mit Preis aus der Herstellerliste.',
     resume: (h) => {
       const s = S(h);
       const t = s.treffer[0];
@@ -136,7 +136,7 @@ ${preisTabelle(h, true)}
 <p>Weicht eine Zahl auf der Website von der Preisliste ab, gilt bei uns die Preisliste, und wir notieren den Widerspruch in unseren Quellen.</p>
 
 <h2>So wählen Sie das passende Elektroauto</h2>
-<p>Fangen Sie mit dem Budget und der längsten Strecke an, die Sie regelmäßig ohne Laden fahren; genau das fragt das Werkzeug oben ab. Danach entscheiden Größe und Nutzung. Für die Stadt und als Zweitwagen genügen die ${h.a('elektroauto-kleinwagen', 'Elektro-Kleinwagen')}, etwa der ${h.a(s.billig.id, h.name(s.billig))}. Familien mit Gepäck landen meist bei einem ${h.a('elektro-suv', 'Elektro-SUV')}; ${h.num(s.suv)} Modelle der Liste gehören dazu. Wer wenig ausgeben will, sieht sich zuerst die ${h.a('guenstige-elektroautos', 'günstigen Elektroautos')} an, wer gebraucht kaufen möchte, die Hinweise unter ${h.a('elektroauto-gebraucht', 'Elektroauto gebraucht')}.</p>
+<p>Fangen Sie mit dem Budget und der längsten Strecke an, die Sie regelmäßig ohne Laden fahren; danach sortieren die Listen nach Bedarf auf dieser Seite. Danach entscheiden Größe und Nutzung. Für die Stadt und als Zweitwagen genügen die ${h.a('elektroauto-kleinwagen', 'Elektro-Kleinwagen')}, etwa der ${h.a(s.billig.id, h.name(s.billig))}. Familien mit Gepäck landen meist bei einem ${h.a('elektro-suv', 'Elektro-SUV')}; ${h.num(s.suv)} Modelle der Liste gehören dazu. Wer wenig ausgeben will, sieht sich zuerst die ${h.a('guenstige-elektroautos', 'günstigen Elektroautos')} an, wer gebraucht kaufen möchte, die Hinweise unter ${h.a('elektroauto-gebraucht', 'Elektroauto gebraucht')}.</p>
 <p>Für Dienstwagen und Privatleasing zählt die Monatsrate mehr als der Kaufpreis; wie Sie ein Angebot einordnen, erklärt ${h.a('elektroauto-leasing', 'Elektroauto-Leasing')}. Und wenn zwei oder drei Modelle übrig sind, helfen die direkten Vergleiche: ${h.a('vergleich-elroq-id3-born', 'Elroq, ID.3 und Born')}, ${h.a('vergleich-model-y-enyaq-ix1', 'Model Y, Enyaq und iX1')} sowie ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 und ë-C3')}. Jedes Modell hat zudem eine eigene Seite, zum Beispiel ${h.a(s.L[0].id, h.name(s.L[0]))}, ${h.a(s.L[1].id, h.name(s.L[1]))} oder ${h.a(s.L[2].id, h.name(s.L[2]))}.</p>
 
 <h2>Methode und Grenzen dieser Liste</h2>
@@ -148,7 +148,7 @@ ${preisTabelle(h, true)}
     title: 'Electric Car List Germany 2026: Price, Range, Battery',
     description: 'Electric cars in Germany 2026: list price, WLTP range, battery and charging power of the most registered models, with photos, winter range and the EV grant.',
     h1: 'Electric cars in Germany 2026: price, range and battery',
-    intro: 'Which electric car fits your budget and your trips? Enter both and see the matching models, priced from the makers’ German price lists.',
+    intro: 'Which electric car fits your budget and your trips? Find a model, pick a budget or compare two cars, priced from the makers’ German price lists.',
     resume: (h) => {
       const s = S(h);
       const t = s.treffer[0];

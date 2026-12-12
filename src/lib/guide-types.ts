@@ -35,7 +35,10 @@ export interface PageText {
   faqs: (h: Helpers) => FAQ[];
   body: (h: Helpers) => string;
 }
-export interface PageDef { id: string; group: Group; order: number; mini: string; related: string[]; sources: SourceKey[];
+export interface PageDef { id: string; group: Group; order: number;
+  /** Rechner der Seite ; fehlt er, zeigt die Seite die Modelle in `liste` als sortierbare Liste (Umbau 2026-12-12). */
+  mini?: string; liste?: string[]; sortiere?: 'preis' | 'wltp' | 'winter' | 'kofferraum';
+  /** Seite nicht indexieren (Prämie-Rechner : gleiche Suchanfrage wie stromerpraemie.de, IV.8.4). */ noindex?: boolean; related: string[]; sources: SourceKey[];
   /** Valeurs données par la page à l'outil (comparatif : les modèles comparés). */
   defaults?: Record<string, number>; locked?: string[]; de: PageText; en: PageText }
 export const definePage = (g: PageDef): PageDef => g;
@@ -44,3 +47,13 @@ export interface ModelText { title: string; description: string; h1: string; int
   resume: (h: Helpers, m: Modell) => string; faqs: (h: Helpers, m: Modell) => FAQ[]; body: (h: Helpers, m: Modell) => string }
 export interface ModelDef { id: string; related: string[]; sources: SourceKey[]; de: ModelText; en: ModelText }
 export const defineModel = (g: ModelDef): ModelDef => g;
+/** Seiten nur auf Deutsch (Umbau 2026-12-12) : Vergleich « A vs B », Marke, Liste nach Bedarf. Die Modelle der Seite
+ *  stehen in `modelle` (Ids) ; der Text bekommt sie als Liste in derselben Reihenfolge. */
+export type DeKind = 'vergleich' | 'marke' | 'liste';
+export interface DeText { title: string; description: string; h1: string; intro: string;
+  /** Bloc citable : UN paragraphe d'au moins 120 mots (§21). */
+  resume: (h: Helpers, ms: Modell[]) => string; faqs: (h: Helpers, ms: Modell[]) => FAQ[]; body: (h: Helpers, ms: Modell[]) => string;
+  /** Menü und Karten. */ nav: string; card: string }
+export interface DeSeiteDef { id: string; kind: DeKind; modelle: string[]; related: string[]; sources: SourceKey[];
+  /** Liste : Sortierung beim Öffnen. */ sortiere?: 'preis' | 'wltp' | 'winter' | 'kofferraum'; de: DeText }
+export const defineDe = (g: DeSeiteDef): DeSeiteDef => g;

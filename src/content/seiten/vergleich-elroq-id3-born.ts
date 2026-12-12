@@ -33,8 +33,8 @@ const tabelle = (h: Helpers, de: boolean) => { const x = c(h); const T = (a: str
   return h.table(['', ...x.drei.map((m) => h.name(m))], zeilen.map(([l, f]) => [l, ...x.drei.map(f)]), T('Herstellerangaben der Einstiegsversion; Winter nach ADAC-Mehrverbrauch umgerechnet', 'Maker’s figures for the entry version; winter converted from ADAC extra-consumption data'));
 };
 export default definePage({
-  id: 'vergleich-elroq-id3-born', group: 'vergleich', order: 1, mini: 'vergleich', related: ['skoda-elroq', 'vw-id3', 'cupra-born', 'elektroauto-reichweite'], sources: ['kba', 'adacWinter', 'bdew', 'bafaVoraussetzungen'],
-  defaults: { a: rangVon('skoda-elroq'), b: rangVon('vw-id3'), c: rangVon('cupra-born') }, 
+  id: 'vergleich-elroq-id3-born', group: 'vergleich', order: 1, liste: ['skoda-elroq', 'vw-id3', 'cupra-born'], related: ['skoda-elroq', 'vw-id3', 'cupra-born', 'elektroauto-reichweite'], sources: ['kba', 'adacWinter', 'bdew', 'bafaVoraussetzungen'],
+  
   de: {
     slug: 'vergleich-elroq-id3-born', nav: 'Elroq, ID.3, Born', menu: 'Elroq, ID.3 oder Born?', card: 'Drei kompakte Elektroautos mit Preis, Reichweite, Laden und Kofferraum nebeneinander.',
     title: 'Elroq vs ID.3 vs Born 2026: Preis, Reichweite, Laden',

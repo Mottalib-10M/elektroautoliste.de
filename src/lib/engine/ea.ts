@@ -53,6 +53,21 @@ export const ladung1080 = (akku: number, preisKwh: number) => akku * 0.7 * preis
 /** Spanne der Förderung für ein reines E-Auto nach der Richtlinie vom 19.05.2026 : kleinster und größter Betrag. */
 export const PRAEMIE = { min: Math.min(...P.praemie.bev.flat()), max: Math.max(...P.praemie.bev.flat()) };
 export const nachPraemie = (preis: number, praemie: number) => Math.max(0, preis - praemie);
+/** Prämie eines Haushalts (Richtlinie vom 19.05.2026) : Stufen bis 45 000, 60 000, 80 000 € zu versteuerndes Einkommen
+ *  (Grenzen eingeschlossen) ; Obergrenze 80 000 € + 5 000 € je Kind, höchstens zwei Kinder ; darüber keine Prämie. */
+export const kinderGezaehlt = (k: number) => Math.max(0, Math.min(Math.floor(k), P.praemie.max_kinder));
+export const obergrenze = (kinder: number) => Math.min(P.praemie.obergrenze_basis + P.praemie.obergrenze_je_kind * kinderGezaehlt(kinder), P.praemie.obergrenze_max);
+export function praemieBetrag(zve: number, kinder: number): number {
+  if (zve > obergrenze(kinder)) return 0;
+  const i = P.praemie.grenzen.findIndex((g) => zve <= g);
+  return P.praemie.bev[i === -1 ? 2 : i][kinderGezaehlt(kinder)];
+}
+/** Beispielhaushalt der Modellseiten und Vergleiche : ohne Kinder, zu versteuerndes Einkommen in der mittleren Stufe. */
+export const BEISPIEL_HAUSHALT = { zve: P.praemie.grenzen[1], kinder: 0, von: P.praemie.grenzen[0] + 1, bis: P.praemie.grenzen[1] };
+export const BEISPIEL_PRAEMIE = praemieBetrag(BEISPIEL_HAUSHALT.zve, BEISPIEL_HAUSHALT.kinder);
+/** Strom im Jahr für eine Fahrleistung, bei einem Wetter, mit einem Anteil zu Hause (Preise aus params). */
+export const stromJahr = (verbrauch: number, kmJahr: number, p: Profil, zuhausePct: number) => (alltagsVerbrauch(verbrauch, p) * mixPreis(zuhausePct) * kmJahr) / 100;
+export const KM_STANDARD = 12000, ZUHAUSE_STANDARD = 70;
 
 // ---------- Kfz-Steuer ----------
 /** Steuerfrei bis : 10 Jahre ab Erstzulassung, längstens bis Ende 2035, nur bei Erstzulassung bis Ende 2030 (§ 3d KraftStG). */

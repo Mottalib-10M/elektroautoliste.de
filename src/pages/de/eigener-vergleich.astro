@@ -1,0 +1,49 @@
+---
+/** Rechner « Eigener Vergleich » (eine einzige Seite, nur Deutsch) : zwei oder drei Modelle, Zustand in der Adresse.
+ *  canonical = diese Seite ohne Parameter : keine Seite je Paar. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import Kop from '../../components/Kop.astro';
+import Vergleicher from '../../components/calc/Vergleicher';
+import { route } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import { helpers } from '../../lib/helpers';
+import { bronnen } from '../../lib/bronnen';
+import { geschrieben, VERGLEICHE } from '../../lib/vergleiche-index';
+import { MODELLE, modellById, name, BEISPIEL_PRAEMIE } from '../../lib/engine/ea';
+import { winterKm } from '../../lib/vergleich';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../../lib/seo';
+const lang = 'de' as const;
+const H = helpers(lang);
+const path = route('eigener-vergleich', lang);
+const y = modellById('tesla-model-y')!, e = modellById('skoda-elroq')!;
+const billig = [...MODELLE].sort((a, b) => a.preis - b.preis)[0], weit = [...MODELLE].sort((a, b) => b.wltp - a.wltp)[0];
+const title = 'Elektroauto Vergleich 2026: zwei Modelle selbst vergleichen';
+const description = `Elektroauto Vergleich selbst zusammenstellen: zwei oder drei der ${MODELLE.length} meistzugelassenen E-Autos wählen, Preis, Reichweite, Laden und Platz direkt sehen.`;
+const h1 = 'Elektroauto Vergleich: Ihre Modelle nebeneinander';
+const intro = 'Für Ihren Elektroauto Vergleich wählen Sie zwei oder drei Modelle; Tabelle und Urteil entstehen aus denselben Herstellerangaben wie in unseren ausführlichen Vergleichen.';
+const resume = `Ein Elektroauto Vergleich zeigt hier jedes der ${MODELLE.length} Modelle unserer Liste neben jedem anderen: Sie wählen zwei Autos, auf Wunsch ein drittes, und sehen sofort den Listenpreis der Einstiegsversion, den Preis nach der Prämie eines Beispielhaushalts (${H.eur(BEISPIEL_PRAEMIE)}), die WLTP-Reichweite, die mit dem ADAC-Abschlag gerechnete Reichweite im Winter um 0 °C, Akku, Verbrauch, Schnellladen, Kofferraum, Länge, Sitzplätze und die Stromkosten bei 12.000 km im Jahr. Zum Beispiel kostet das ${name(y)} ab ${H.eur(y.preis)} und kommt im Winter rechnerisch rund ${H.num(winterKm(y))} km weit, der ${name(e)} ab ${H.eur(e.preis)} rund ${H.num(winterKm(e))} km. Das günstigste Modell der Liste ist der ${name(billig)} ab ${H.eur(billig.preis)}, die größte WLTP-Reichweite in der Einstiegsversion hat der ${name(weit)} mit ${H.num(weit.wltp)} km. Das Urteil über der Tabelle nennt nur, was die Zahlen hergeben: wer günstiger ist, wer weiter kommt, wer schneller lädt und mehr Platz bietet. Fehlt eine Herstellerangabe, steht „nicht veröffentlicht“ in der Zelle und das Kriterium bleibt ohne Urteil. Ihre Auswahl steht in der Adresse der Seite, sodass Sie den Link weitergeben können; zu ${H.num(VERGLEICHE.length)} Paaren und Dreiergruppen gibt es zusätzlich eine ausführliche Seite mit Text.`;
+const faqs = [
+  { q: 'Woher stammen die Zahlen im Elektroauto Vergleich?', a: `Preise, Reichweite, Akku und Ladeleistung kommen aus den deutschen Preislisten und Websites der Hersteller, beim Tesla Model Y, Tesla Model 3 und Mercedes GLC aus dem ADAC-Autokatalog. Die Neuzulassungen stammen vom Kraftfahrt-Bundesamt. Die Winterreichweite rechnen wir mit dem Abschlag, den der ADAC bei rund 0 °C gemessen hat.` },
+  { q: 'Kann ich drei Elektroautos gleichzeitig vergleichen?', a: 'Ja. Wählen Sie im dritten Feld ein weiteres Modell; die Tabelle bekommt dann eine dritte Spalte, und das Urteil nennt für jedes Kriterium das beste der drei. Mit „Kein drittes Modell“ kehren Sie zum Paarvergleich zurück. Auf dem Telefon stehen die drei Werte unter jeder Angabe nebeneinander.' },
+  { q: 'Warum gibt der Vergleich keinen Gesamtsieger an?', a: 'Weil ein Gesamtsieger eine Gewichtung voraussetzt, die nur Sie kennen: Für eine Familie zählt der Kofferraum mehr als die Ladezeit, für Pendler mit Wallbox der Verbrauch mehr als der Schnelllader. Deshalb nennt das Urteil jedes Kriterium einzeln, und der Abschnitt „Für wen welches Modell“ ordnet die Vorsprünge typischen Situationen zu.' },
+];
+const jsonLd = [articleSchema({ title: h1, description, path, lang }), webPageSchema({ name: h1, description, path, lang }), webApplicationSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: 'Eigener Vergleich', path }]), faqSchema(faqs, lang)];
+const related = ['tesla-model-y-vs-skoda-elroq', 'skoda-elroq-vs-skoda-enyaq', 'renault-5-vs-dacia-spring'].filter((id) => VERGLEICHE.some((v) => v.id === id)).map((id) => { const v = VERGLEICHE.find((x) => x.id === id)!; return { href: v.href, name: v.titel, description: 'Ausführlicher Vergleich mit Text, Tabelle und Urteil.' }; });
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(['kba', 'adacWinter', 'bdew', 'bafaVoraussetzungen'], lang)} breadcrumbs={[{ label: 'Eigener Vergleich' }]} hero={{ h1, intro, outil: true }}>
+  <article>
+    <Kop lang={lang} resume={resume} id="eigener-vergleich">
+      <Vergleicher client:load start={['tesla-model-y', 'skoda-elroq']} geschrieben={geschrieben()} />
+    </Kop>
+  </article>
+  <Fragment slot="fond">
+    <h2>Elektroauto Vergleich: so lesen Sie die Tabelle</h2>
+    <p>Jede Zeile gilt für die Einstiegsversion, also die günstigste Version, die der Hersteller in Deutschland anbietet. Größere Akkus und stärkere Motoren kosten mehr und kommen weiter; die Seite jedes Modells nennt die Version mit der größten Reichweite und ihren Preis. Die Reichweite im Winter ist keine Messung des einzelnen Autos, sondern der WLTP-Wert abzüglich des Anteils, den der ADAC bei rund 0 °C im Mittel gemessen hat.</p>
+    <h2>Was der Preis nach Prämie bedeutet</h2>
+    <p>Die Zeile „Nach Prämie“ zieht den Betrag ab, den ein Haushalt ohne Kinder in der mittleren Einkommensstufe bekommt. Ihr eigener Betrag kann höher oder niedriger sein oder ganz entfallen; den rechnen Sie mit dem <a href={route('praemie-rechner', lang)}>Prämie-Rechner</a> aus.</p>
+    <h2>Stromkosten im Vergleich</h2>
+    <p>Die Stromkosten im Jahr gelten für 12.000 km bei mildem Wetter, mit 70 Prozent Laden zu Hause und dem Rest an öffentlichen Säulen. Wer fast nur zu Hause lädt, zahlt weniger, wer nur am Schnelllader lädt, deutlich mehr. Einen Vergleich mit einem Benziner, mit Kfz-Steuer und THG-Quote, finden Sie unter <a href={route('elektroauto-kosten', lang)}>Elektroauto Kosten</a>.</p>
+    <h2>Wenn ein Wert fehlt</h2>
+    <p>Nicht jeder Hersteller veröffentlicht jede Angabe für jede Version. Wo ein Wert fehlt, schreiben wir „nicht veröffentlicht“ und entscheiden das Kriterium nicht, statt eine Zahl zu schätzen. Das betrifft zum Beispiel Sitzplätze oder die Ladezeit einzelner Modelle.</p>
+  </Fragment>
+</PageLayout>
