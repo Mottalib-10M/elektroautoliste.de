@@ -1,0 +1,47 @@
+---
+/** Modellseite : Name und Antwort auf dem Band, Rechner für genau dieses Modell, Foto mit Bildnachweis und Steckbrief
+ *  (jeder Wert mit Quelle und Lesedatum), zitierfähiger Block, danach der eigene Text des Modells eingeklappt. */
+import PageLayout from '../layouts/PageLayout.astro';
+import Kop from './Kop.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { bronnen } from '../lib/bronnen';
+import { steckbrief } from '../lib/steckbrief';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import type { ModelDef } from '../lib/guide-types';
+import { modellById, name } from '../lib/engine/ea';
+import { displayDate } from '../lib/format';
+import { LANG_TAGS } from '../data/site-config';
+interface Props { page: ModelDef; lang: Locale }
+const { page, lang } = Astro.props;
+const de = lang === 'de';
+const m = modellById(page.id)!;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+const faqs = x.faqs(H, m).map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') })); // FAQ en texte seul : le balisage FAQPage reprend la réponse visible mot pour mot (§7)
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: name(m), path }]), faqSchema(faqs, lang)];
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => { const o = modellById(id); return { href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? (o ? `${de ? 'ab' : 'from'} ${H.eur(o.preis)} · ${H.num(o.wltp)} km WLTP` : '') }; });
+const sb = steckbrief(m, lang);
+const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) === i).map((q) => ({ name: `${q.titel} (${q.stand ? (de ? `Stand ${q.stand}` : `as of ${q.stand}`) : (de ? 'ohne Datum' : 'undated')}, ${de ? 'gelesen am' : 'read on'} ${displayDate(q.gelesen, LANG_TAGS[lang])})`, url: q.url }));
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang, extra)} breadcrumbs={[{ label: name(m) }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+  <article>
+    <Kop lang={lang} kind="modell" resume={x.resume(H, m)} id={page.id} defaults={{ m: m.rang }} locked={['m']} />
+    <section class="mt-8 grid gap-6 lg:grid-cols-2" data-steckbrief>
+      <figure class="m-0">
+        <img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[lang]} class="w-full rounded-xl border border-navy-200 object-cover" loading="eager" />
+        <figcaption class="mt-2 text-xs text-navy-600">{de ? 'Foto' : 'Photo'}: <a href={m.foto.quelle} target="_blank" rel="nofollow noopener" class="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" class="underline">{m.foto.lizenz}</a>, Wikimedia Commons ({m.foto.jahr}){de ? '; Bildausschnitt und Format angepasst' : '; cropped and resized'}.</figcaption>
+      </figure>
+      <div>
+        <h2 class="text-xl font-bold text-navy-900">{de ? `${name(m)}: Steckbrief der Einstiegsversion` : `${name(m)}: key data of the entry version`}</h2>
+        <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Wert' : 'Value'], sb)} />
+      </div>
+    </section>
+  </article>
+  <Fragment slot="fond"><Fragment set:html={x.body(H, m)} /></Fragment>
+</PageLayout>

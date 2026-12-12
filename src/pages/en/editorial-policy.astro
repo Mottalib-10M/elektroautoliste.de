@@ -1,0 +1,26 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+const lang = 'en';
+---
+<ServicePage lang={lang} id="editorial" title="Editorial Policy Elektroauto Liste: Sources and Corrections" description="Where the prices and ranges on Elektroauto Liste come from, how we check them, how often we re-read the German price lists and what happens when we get a figure wrong." h1="Editorial policy and corrections" intro="Which sources we use, what counts as an estimate and how an error is put right.">
+  <p>A list price shown too low or a range that is too optimistic can lead to a purchase that does not fit later. That is why this page says where every figure comes from and what we do when it is wrong.</p>
+  <h2>Responsibility</h2>
+  <p>Radif Partners stands behind every price, technical figure and summarised rule on this site. If a figure differs from its source, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li><strong>Prices and specifications</strong>: the manufacturer’s current German price list or German website, with its date and the date we read it. Only when a maker blocks automated reading do we use the ADAC car catalogue, and we say so.</li>
+    <li><strong>Which models</strong>: new-registration statistics of the Federal Motor Transport Authority (KBA, table FZ10).</li>
+    <li><strong>Rules</strong>: the text of the law (Vehicle Tax Act, the GHG quota ordinance, the low-voltage connection ordinance) and BAFA’s pages on the EV grant.</li>
+    <li><strong>Electricity, charging, petrol</strong>: BDEW and the Federal Statistical Office, the charging providers’ own price pages, ADAC’s monthly fuel average.</li>
+    <li><strong>Photos</strong>: only freely licensed images from Wikimedia Commons, with licence and author under each picture.</li>
+  </ul>
+  <h2>Estimates</h2>
+  <p>Winter range, yearly electricity cost and the payback time of a wallbox are estimates. They are labelled as such, state their assumptions and can be changed in the calculators. We do not know dealers’ discounts; the grant is shown as a range because only BAFA decides an individual case.</p>
+  <h2>Updates</h2>
+  <p>We re-read price lists by hand at least every three months, and straight away when we learn that a maker has changed prices. Electricity and fuel prices are renewed as soon as BDEW or ADAC publish new figures. Every page shows the date it was read.</p>
+  <h2>Errors</h2>
+  <ol><li>Check at the source.</li><li>Correction of the data and a new test of the calculators.</li><li>New date on the pages concerned.</li></ol>
+  <h2>Independence</h2>
+  <p>There is no business link with any carmaker, dealer, leasing company, energy supplier or wallbox seller. If there ever is, it will be stated here.</p>
+</ServicePage>

@@ -1,0 +1,26 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+const lang = 'de';
+---
+<ServicePage lang={lang} id="editorial" title="Redaktionsgrundsätze der Elektroauto Liste: Quellen, Fehler" description="Woher die Preise und Reichweiten der Elektroauto Liste stammen, wie wir sie prüfen, wie oft wir Preislisten neu lesen und was bei einem Fehler geschieht, Schritt für Schritt." h1="Redaktionsgrundsätze und Korrekturen" intro="Welche Quellen wir nutzen, was eine Schätzung ist und wie ein Fehler behoben wird.">
+  <p>Ein zu niedrig angegebener Preis oder eine zu optimistische Reichweite kann zu einem Kauf führen, der später nicht passt. Deshalb steht hier, woher jede Zahl kommt und was wir tun, wenn sie nicht stimmt.</p>
+  <h2>Verantwortung</h2>
+  <p>Radif Partners steht für jeden Preis, jeden technischen Wert und jede zusammengefasste Regel auf dieser Seite ein. Weicht eine Zahl von der Quelle ab, schreiben Sie an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <h2>Quellen</h2>
+  <ul>
+    <li><strong>Preise und technische Daten</strong>: die aktuelle deutsche Preisliste oder die deutsche Website des Herstellers, mit Stand und Lesedatum. Nur wenn der Hersteller seine Seite für automatisches Lesen sperrt, nutzen wir den ADAC-Autokatalog und nennen ihn.</li>
+    <li><strong>Welche Modelle</strong>: die Neuzulassungsstatistik des Kraftfahrt-Bundesamts (FZ10).</li>
+    <li><strong>Regeln</strong>: Gesetzestext (Kraftfahrzeugsteuergesetz, 38. BImSchV, Niederspannungsanschlussverordnung) und die Seiten des BAFA zur E-Auto-Förderung.</li>
+    <li><strong>Strom, Laden, Benzin</strong>: BDEW und Statistisches Bundesamt, die Preisseiten der Ladeanbieter, der Monatsdurchschnitt des ADAC.</li>
+    <li><strong>Fotos</strong>: nur frei lizenzierte Bilder von Wikimedia Commons, Lizenz und Urheber unter jedem Bild.</li>
+  </ul>
+  <h2>Schätzungen</h2>
+  <p>Reichweite im Winter, Stromkosten im Jahr und die Amortisation einer Wallbox sind Schätzungen. Sie sind als solche gekennzeichnet, nennen ihre Annahmen und lassen sich in den Rechnern ändern. Rabatte der Händler kennen wir nicht; die Prämie zeigen wir als Spanne, weil nur das BAFA über den Einzelfall entscheidet.</p>
+  <h2>Aktualisierung</h2>
+  <p>Preislisten lesen wir von Hand neu, mindestens alle drei Monate und sofort, wenn ein Hersteller Preise ändert und wir davon erfahren. Strom- und Spritpreise erneuern wir, sobald BDEW oder ADAC neue Zahlen veröffentlichen. Jede Seite nennt das Lesedatum.</p>
+  <h2>Fehler</h2>
+  <ol><li>Prüfung an der Quelle.</li><li>Korrektur der Daten und ein neuer Test der Rechner.</li><li>Neues Datum auf den betroffenen Seiten.</li></ol>
+  <h2>Unabhängigkeit</h2>
+  <p>Es gibt keine geschäftliche Verbindung zu einem Hersteller, Autohaus, Leasinggeber, Stromanbieter oder Wallbox-Händler. Sollte es eine geben, steht sie hier.</p>
+</ServicePage>

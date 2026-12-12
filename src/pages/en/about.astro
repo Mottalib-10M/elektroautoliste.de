@@ -1,0 +1,24 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { displayDate } from '../../lib/format';
+import { P, KBA } from '../../lib/engine/params';
+const lang = 'en';
+---
+<ServicePage lang={lang} id="about" title="Elektroauto Liste: Who Publishes It and Why It Exists" description="Who publishes Elektroauto Liste, why prices come from the makers’ German price lists and models from KBA statistics, and how to report an error to us." h1="About Elektroauto Liste" intro="An independent overview built on public figures, with nothing to sell and no sign-up.">
+  <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+  <p>Elektroauto Liste is published by Radif Partners. It answers three questions almost everyone asks before buying an electric car in Germany: what does the model really cost here, how far will I get in daily driving, and what will electricity cost me a year?</p>
+  <h2>Why this site exists</h2>
+  <p>Searching for those answers leads to dealers, leasing portals and magazines whose prices often date from different years; the same model appears with three different starting prices. We wanted a list in which every price comes from the maker’s current German price list, with its date and the date we read it, and in which range is worked out for winter as well as for the laboratory.</p>
+  <h2>Where the figures come from</h2>
+  <p>Which models are listed is decided by the new-registration statistics of the Federal Motor Transport Authority (KBA, January to {KBA.bis_text.en} 2026). Prices, ranges, batteries and charging power come from the manufacturers, read on {displayDate(KBA.preise_gelesen, LANG_TAGS[lang])}. Electricity prices come from BDEW, fuel prices from ADAC, rules from the law and BAFA’s pages, all read by {displayDate(P.retrieved_at, LANG_TAGS[lang])}. The calculations are explained in the <a href={route('method', lang)}>method</a>.</p>
+  <h2>What we are not</h2>
+  <p>Radif Partners is not a carmaker, a dealer, a leasing company, an energy supplier or a public authority. We sell nothing, pass on no data and take no commission. We do not test-drive the cars ourselves: you will not find verdicts on comfort or handling here.</p>
+  <h2>Cost and data</h2>
+  <p>The site is free and works without signing up. Every calculation runs in your browser; what you enter is not sent anywhere.</p>
+  <h2>In German</h2>
+  <p>Every page also exists in German, the language of the price lists, the tax office and the grant application.</p>
+  <h2>Write to us</h2>
+  <p>A price has changed or a rule is summarised wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+</ServicePage>

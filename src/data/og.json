@@ -1,0 +1,20 @@
+{
+ "accent": "#B3121B",
+ "symbol": "EL",
+ "variants": [
+  {
+   "file": "og-de.png",
+   "title": "Elektroauto Liste 2026\nPreis, Reichweite, Akku je Modell",
+   "subtitle": "Listenpreise der Hersteller · WLTP · Ladeleistung · Kosten je km",
+   "badge": "KBA, Hersteller und Gesetz, mit Lesedatum",
+   "brand": "Elektroauto Liste"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Electric cars in Germany 2026\nprice, range and battery by model",
+   "subtitle": "Manufacturers' list prices · WLTP · charging power · cost per km",
+   "badge": "KBA, manufacturers and law, dated",
+   "brand": "Elektroauto Liste"
+  }
+ ]
+}

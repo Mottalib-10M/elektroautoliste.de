@@ -1,0 +1,54 @@
+import { defineModel } from '../../lib/guide-types';
+export default defineModel({
+  id: 'renault-5', related: ['renault-twingo', 'kia-ev2', 'fiat-grande-panda', 'elektroauto-kleinwagen'], sources: ['kba', 'bafaVoraussetzungen', 'adacWinter', 'bdew'],
+  de: {
+    title: 'Renault 5 E-Tech 2026: Urban oder Comfort Range im Vergleich',
+    description: 'Renault 5 E-Tech elektrisch 2026: Preise von Urban Range und Comfort Range, 40 oder 52 kWh Akku, WLTP-Reichweite, Laden und die angekündigte Version 95.',
+    h1: 'Renault 5 E-Tech: Urban Range oder Comfort Range?',
+    intro: 'Beim Renault 5 entscheidet vor allem die Batterie über Preis und Reichweite. So rechnen Sie aus, ob sich der größere Akku für Sie lohnt.',
+    resume: (h, m) => `Den Renault 5 E-Tech elektrisch gibt es ab ${h.eur(m.preis)} als ${m.version}. Diese Version mit ${h.num(m.akku ?? 0)} kWh Akku kommt nach WLTP ${h.num(m.wltp)} km weit. Für ${h.eur((m.max_preis ?? 0) - m.preis)} mehr bekommen Sie den ${m.max_version ?? ''} mit ${h.num(m.max_wltp ?? 0)} km; der Kilometer Zusatzreichweite kostet damit ${h.eur(((m.max_preis ?? 0) - m.preis) / ((m.max_wltp ?? 0) - m.wltp))}. Der kleine Akku lädt an Gleichstrom mit bis zu ${h.num(m.dc_kw ?? 0)} kW, an der Wallbox mit ${h.num(m.ac_kw ?? 0)} kW. Renault weist auf die staatliche E-Auto-Prämie hin: ${h.eur(h.M.PRAEMIE.min)} bis ${h.eur(h.M.PRAEMIE.max)}, vom BAFA nach Einkommen und Kinderzahl bemessen, ohne Rechtsanspruch. <!--ex-->Ein Haushalt mit ${h.num(h.P.exemple.valeurs.km)} km im Jahr, der ${h.P.exemple.valeurs.zuhause} % des Stroms daheim lädt, zahlt beim Renault 5 rund ${h.eur(h.M.stromJe100(m.verbrauch ?? 0, h.M.mixPreis(h.P.exemple.valeurs.zuhause)) * h.P.exemple.valeurs.km / 100)} Strom im Jahr, gerechnet mit dem Normverbrauch von ${h.num(m.verbrauch ?? 0, 1)} kWh.<!--/ex--> Von Januar bis ${h.M.KBA.bis_text.de} wurden ${h.num(m.kba)} Renault 5 neu zugelassen (Rang ${m.rang}).`,
+    faqs: (h, m) => [
+      { q: 'Kommt ein günstigerer Renault 5 95 Urban Range?', a: `Renault führt in den technischen Daten eine Motorisierung 95 Urban Range mit ${h.num(m.akku ?? 0)} kWh auf, die ausdrücklich noch nicht zum Verkauf angeboten wird. Einen Preis gibt es dafür noch nicht. Sie könnte künftig unter dem heutigen Einstieg ${m.version} für ${h.eur(m.preis)} liegen; bis dahin ist der 120er die günstigste Wahl.` },
+      { q: 'Wie weit fährt der Renault 5 mit dem großen Akku wirklich?', a: `Renault nennt je nach Seite unterschiedliche Höchstwerte: ${h.num(m.max_wltp ?? 0)} km auf der Versionsseite für den ${m.max_version ?? ''}, auf anderen Seiten etwas mehr. Wir verwenden den Wert der Versionsseite. Im Winter um 0 °C bleiben davon rechnerisch rund ${h.num(Math.round(h.M.alltagsReichweite(m.max_wltp ?? 0, 'winter') / 5) * 5)} km.` },
+      { q: 'Wie schnell lädt der Renault 5 Urban Range?', a: `An der Schnellladesäule nimmt der ${m.version} bis zu ${h.num(m.dc_kw ?? 0)} kW auf. Renault gibt die Ladezeit für 15 bis 80 % an, rund eine halbe Stunde, nicht für den sonst üblichen Bereich ab 10 %. An einer Wallbox mit ${h.num(m.ac_kw ?? 0)} kW ist der Akku in einer Nacht voll.` },
+    ],
+    body: (h, m) => {
+      const tw = h.m('renault-twingo');
+      const dKm = (m.max_wltp ?? 0) - m.wltp;
+      return `
+<h2>Renault 5: welche Batterie für welchen Fahrer</h2>
+<p>Der Renault 5 hat zwei Akkugrößen. Urban Range mit ${h.num(m.akku ?? 0)} kWh und ${h.num(m.kw ?? 0)} kW Motorleistung reicht für ${h.num(m.wltp)} km nach Norm; Comfort Range bringt ${h.num(dKm)} km mehr. Pendeln Sie täglich 40 km und laden zu Hause, ist die kleine Batterie fast eine Woche gut. Fahren Sie öfter 200 km am Stück, spricht viel für Comfort Range, denn im Winter bleiben bei Urban Range nur etwa ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') / 5) * 5)} km, bei Comfort Range etwa ${h.num(Math.round(h.M.alltagsReichweite(m.max_wltp ?? 0, 'winter') / 5) * 5)} km.</p>
+<h2>Die angekündigte Version 95 Urban Range</h2>
+<p>In den technischen Daten zum Modelljahr 2026 steht bereits eine weitere Motorisierung, den 95 Urban Range, ebenfalls mit ${h.num(m.akku ?? 0)} kWh. Renault schreibt dazu, sie werde „noch nicht zum Verkauf angeboten“. Preis und Termin fehlen. Wer nicht drängt, kann abwarten, ob sie den Einstiegspreis senkt; wer jetzt kauft, nimmt den 120er für ${h.eur(m.preis)}.</p>
+<h2>Was Renault zur Reichweite und zum Laden sagt</h2>
+<p>Die Angaben auf renault.de sind nicht einheitlich. Für den großen Akku stehen ${h.num(m.max_wltp ?? 0)} km auf der Versionsseite, auf der Modellseite und der Seite zum Laden etwas höhere Werte. Auch beim Schnellladen weicht Renault vom üblichen Maß ab und nennt die Zeit für 15 bis 80 %. Die Gleichstromleistung von ${h.num(m.dc_kw ?? 0)} kW beim Urban Range stammt aus dem ADAC-Autokatalog, weil der Konfigurator nur „DC: Ja“ schreibt. Eine Ladung von 10 auf 80 % kostet an der eigenen Wallbox etwa ${h.eur(h.M.ladung1080(m.akku ?? 0, h.M.PREIS.zuhause))}.</p>
+<h2>Renault 5 oder der kleinere Twingo?</h2>
+<p>Unter dem 5 steht im eigenen Haus der ${h.a('renault-twingo', 'Renault Twingo E-Tech')}: ${h.eur(m.preis - tw.preis)} günstiger, ${tw.laenge && m.laenge ? `${h.num(m.laenge - tw.laenge)} mm kürzer, ` : ''}aber mit ${h.num(tw.wltp)} statt ${h.num(m.wltp)} km nach WLTP. Wer fast nur in der Stadt fährt und abends zu Hause lädt, kommt mit dem Twingo aus. Wer öfter über Land oder auf die Autobahn muss, hat mit dem 5 die größere Reserve und, je nach Akku, die schnellere Ladung unterwegs. Weitere Kleinwagen finden Sie unter ${h.a('elektroauto-kleinwagen', 'Elektro-Kleinwagen')}.</p>`;
+    },
+  },
+  en: {
+    title: 'Renault 5 E-Tech Germany 2026: Urban vs Comfort Range',
+    description: 'Renault 5 E-Tech electric in Germany 2026: Urban Range and Comfort Range prices, 40 or 52 kWh battery, WLTP range, charging and the announced 95 Urban Range.',
+    h1: 'Renault 5 E-Tech in Germany: Urban or Comfort Range?',
+    intro: 'On the Renault 5 E-Tech in Germany, the battery decides price and range. Here is how to work out whether the larger one is worth it for you.',
+    resume: (h, m) => `In Germany the Renault 5 E-Tech electric starts at ${h.eur(m.preis)} as the ${m.version}. With its ${h.num(m.akku ?? 0)} kWh battery this version is rated at ${h.num(m.wltp)} km WLTP. Another ${h.eur((m.max_preis ?? 0) - m.preis)} gets you the ${m.max_version ?? ''} with ${h.num(m.max_wltp ?? 0)} km, so each extra kilometre of range costs ${h.eur(((m.max_preis ?? 0) - m.preis) / ((m.max_wltp ?? 0) - m.wltp))}. The small battery takes up to ${h.num(m.dc_kw ?? 0)} kW on DC and ${h.num(m.ac_kw ?? 0)} kW from a Wallbox, the home charger most German drivers install. Renault points buyers to the E-Auto-Prämie, Germany’s federal EV grant: ${h.eur(h.M.PRAEMIE.min)} to ${h.eur(h.M.PRAEMIE.max)}, set by the BAFA agency according to income and number of children, with no legal entitlement. <!--ex-->A household driving ${h.num(h.P.exemple.valeurs.km)} km a year and charging ${h.P.exemple.valeurs.zuhause}% at home pays about ${h.eur(h.M.stromJe100(m.verbrauch ?? 0, h.M.mixPreis(h.P.exemple.valeurs.zuhause)) * h.P.exemple.valeurs.km / 100)} a year for the Renault 5’s electricity, based on rated consumption of ${h.num(m.verbrauch ?? 0, 1)} kWh.<!--/ex--> From January to ${h.M.KBA.bis_text.en}, ${h.num(m.kba)} Renault 5 were newly registered (rank ${m.rang}).`,
+    faqs: (h, m) => [
+      { q: 'Is a cheaper Renault 5 95 Urban Range coming to Germany?', a: `Renault’s German technical data already list a 95 Urban Range version with the ${h.num(m.akku ?? 0)} kWh battery, explicitly marked as not yet on sale. No price has been published. It could undercut today’s entry ${m.version} at ${h.eur(m.preis)}; until then the 120 is the cheapest choice.` },
+      { q: 'What is the real range of the Renault 5 with the big battery?', a: `Renault gives different maximum figures on different pages: ${h.num(m.max_wltp ?? 0)} km on the version page for the ${m.max_version ?? ''}, slightly more elsewhere. We use the version page. Around 0 °C in winter that works out at roughly ${h.num(Math.round(h.M.alltagsReichweite(m.max_wltp ?? 0, 'winter') / 5) * 5)} km.` },
+      { q: 'How fast does the Renault 5 Urban Range charge?', a: `At a rapid charger the ${m.version} accepts up to ${h.num(m.dc_kw ?? 0)} kW. Renault quotes about half an hour from 15 to 80%, not the usual 10 to 80% window. On a ${h.num(m.ac_kw ?? 0)} kW Wallbox the battery is full overnight.` },
+    ],
+    body: (h, m) => {
+      const tw = h.m('renault-twingo');
+      const dKm = (m.max_wltp ?? 0) - m.wltp;
+      return `
+<h2>Renault 5: which battery suits which driver</h2>
+<p>The Renault 5 comes with two battery sizes. Urban Range, with ${h.num(m.akku ?? 0)} kWh and a ${h.num(m.kw ?? 0)} kW motor, is rated at ${h.num(m.wltp)} km; Comfort Range adds ${h.num(dKm)} km. If you commute 40 km a day and charge at home, the small battery lasts almost a week. If you often drive 200 km in one go, Comfort Range makes more sense: in winter Urban Range drops to about ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') / 5) * 5)} km, Comfort Range to about ${h.num(Math.round(h.M.alltagsReichweite(m.max_wltp ?? 0, 'winter') / 5) * 5)} km.</p>
+<h2>The announced 95 Urban Range</h2>
+<p>The model-year 2026 technical data already list a further version, the 95 Urban Range, also with ${h.num(m.akku ?? 0)} kWh. Renault notes it is “not yet offered for sale”. There is no price or date. If you are in no hurry, wait and see whether it lowers the entry price; if you buy now, it is the 120 at ${h.eur(m.preis)}.</p>
+<h2>Range and charging: what Renault says</h2>
+<p>Renault’s German site is not consistent. For the large battery the version page shows ${h.num(m.max_wltp ?? 0)} km, while the model page and the charging page give slightly higher figures. For rapid charging Renault also uses a non-standard window, 15 to 80%. The ${h.num(m.dc_kw ?? 0)} kW DC figure for Urban Range comes from the ADAC car catalogue (ADAC is Germany’s motoring club), because the configurator only says “DC: yes”. A 10 to 80% charge on your own Wallbox costs about ${h.eur(h.M.ladung1080(m.akku ?? 0, h.M.PREIS.zuhause))}.</p>
+<h2>Renault 5 or the smaller Twingo?</h2>
+<p>Below the 5 in Renault’s own range sits the ${h.a('renault-twingo', 'Renault Twingo E-Tech')}: ${h.eur(m.preis - tw.preis)} cheaper, ${tw.laenge && m.laenge ? `${h.num(m.laenge - tw.laenge)} mm shorter, ` : ''}but rated at ${h.num(tw.wltp)} km instead of ${h.num(m.wltp)} km on WLTP. If you drive almost only in town and charge at home overnight, the Twingo will do. If you regularly head out on country roads or the motorway, the 5 gives you the bigger margin and, depending on the battery, quicker top-ups on the road. More small EVs are on ${h.a('elektroauto-kleinwagen', 'Small electric cars')}.</p>`;
+    },
+  },
+});

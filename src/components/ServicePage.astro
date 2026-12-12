@@ -1,0 +1,20 @@
+---
+/** Dienstseite (Über uns, Kontakt, Redaktionsgrundsätze) : Titel auf dem Band, Text als Fließtext, Datum unten. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { LAST_UPDATED, LANG_TAGS } from '../data/site-config';
+import { route, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { breadcrumbSchema, organizationSchema, profilePageSchema } from '../lib/seo';
+import { displayDate } from '../lib/format';
+interface Props { lang: Locale; id: 'about' | 'contact' | 'editorial'; title: string; description: string; h1: string; intro: string }
+const { lang, id, title, description, h1, intro } = Astro.props;
+const about = id === 'about';
+const jsonLd = [breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: label(id, lang), path: route(id, lang) }]), ...(about ? [organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang })] : [])];
+---
+<PageLayout title={title} description={description} lang={lang} noindex={!about} showAuthor={about} jsonLd={jsonLd} breadcrumbs={[{ label: label(id, lang) }]} hero={{ h1, intro }}>
+  <div class="prose prose-slate max-w-none">
+    <slot />
+    <p class="text-sm text-navy-700">{t(lang).updatedOn} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time>.</p>
+  </div>
+</PageLayout>

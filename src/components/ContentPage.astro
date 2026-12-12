@@ -1,0 +1,31 @@
+---
+/** Ratgeberseite aus src/content/seiten : Titel und Antwort auf dem Band, Rechner, zitierfähiger Block,
+ *  danach der vollständige Text eingeklappt (MASTERFACTORY §5). FAQ, verwandte Seiten, Quellen und Autor : PageLayout. */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Kop from './Kop.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { bronnen } from '../lib/bronnen';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
+const faqs = x.faqs(H).map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') })); // FAQ en texte seul : le balisage FAQPage reprend la réponse visible mot pour mot (§7)
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? (lang === 'de' ? 'Preis, Reichweite, Akku und Laden des Modells, mit Quelle.' : 'Price, range, battery and charging of the model, with sources.') }));
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang)} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+  <article>
+    <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id} defaults={page.defaults} locked={page.locked} />
+  </article>
+  <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="not-prose"><MiniSim client:load kind={p} lang={lang} /></div>)}</Fragment>
+</PageLayout>

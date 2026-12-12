@@ -1,0 +1,395 @@
+{
+ "_lisezmoi": "Alle Werte der Seite, gelesen auf der genannten Quelle (retrieved = Lesedatum, sonst retrieved_at). Nie fest in Seiten oder Code. Förderung: Richtlinie vom 19. Mai 2026. Kfz-Steuer: §§ 3d, 9 KraftStG. THG: 38. BImSchV, UBA. Marktpreise (Strom, Laden, Benzin, THG-Auszahlung) sind keine Rechtswerte und tragen ihr Lesedatum. Werte mit retrieved 2026-12-11 wurden am 11.12.2026 von Radif Partners auf der Quelle gelesen und am 12.12.2026 übernommen.",
+ "year": 2026,
+ "retrieved_at": "2026-12-12",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "praemie": {
+  "richtlinie_datum": "2026-05-19",
+  "richtlinie_gueltig_bis": "2029-12-31",
+  "erstzulassung_ab": "2026-01-01",
+  "bev_erstzulassung_bis": "2029-12-31",
+  "grenzen": [
+   45000,
+   60000,
+   80000
+  ],
+  "bev": [
+   [
+    5000,
+    5500,
+    6000
+   ],
+   [
+    4000,
+    4500,
+    5000
+   ],
+   [
+    3000,
+    3500,
+    4000
+   ]
+  ],
+  "obergrenze_basis": 80000,
+  "obergrenze_je_kind": 5000,
+  "obergrenze_max": 90000,
+  "max_kinder": 2,
+  "haltedauer_monate": 36,
+  "antragsfrist_monate": 12,
+  "statistik_stand": "2026-12-01",
+  "bewilligungen": 185610
+ },
+ "kfz": {
+  "befreiung_zulassung_von": "2011-05-18",
+  "befreiung_zulassung_bis": "2030-12-31",
+  "befreiung_jahre": 10,
+  "befreiung_ende_spaetestens": "2035-12-31",
+  "je_kg": 200,
+  "stufen": [
+   {
+    "bis_kg": 2000,
+    "eur": 11.25
+   },
+   {
+    "bis_kg": 3000,
+    "eur": 12.02
+   },
+   {
+    "bis_kg": 3500,
+    "eur": 12.78
+   }
+  ],
+  "ermaessigung_elektro": 0.5,
+  "hubraum_je_ccm": 100,
+  "hubraum_otto_eur": 2,
+  "hubraum_diesel_eur": 9.5,
+  "co2_frei_g_km": 95,
+  "co2_stufen": [
+   {
+    "bis": 115,
+    "eur": 2.0
+   },
+   {
+    "bis": 135,
+    "eur": 2.2
+   },
+   {
+    "bis": 155,
+    "eur": 2.5
+   },
+   {
+    "bis": 175,
+    "eur": 2.9
+   },
+   {
+    "bis": 195,
+    "eur": 3.4
+   },
+   {
+    "bis": 9999,
+    "eur": 4.0
+   }
+  ],
+  "halbjahr_ab_eur": 500,
+  "halbjahr_aufschlag": 0.03
+ },
+ "thg": {
+  "schaetzwert_m1_kwh": 2000,
+  "schaetzwert_m1_kwh_2027": 2000,
+  "markt_stand": "2026-10-14",
+  "markt_bis_eur": 350,
+  "markt_ohne_bonus_ab_eur": 300,
+  "frist_mitteilung": "28. Februar"
+ },
+ "preise": {
+  "strom_haushalt_eur_kwh": 0.373,
+  "laden_ac_eur_kwh": 0.59,
+  "laden_dc_eur_kwh": 0.79,
+  "oeffentlich_anteil_dc": 0.5,
+  "e10_eur_l": 1.939,
+  "diesel_eur_l": 2.17,
+  "enbw_s_eur_kwh": 0.56,
+  "ionity_direct_eur_kwh": 0.72,
+  "benzin_monat": "2026-11",
+  "strom_stand": "2026-10",
+  "quelle_strom": {
+   "de": "BDEW-Strompreisanalyse Oktober 2026, Durchschnitt 2026 für Haushalte 37,3 ct/kWh",
+   "en": "BDEW electricity price analysis, October 2026: 2026 household average of 37.3 ct/kWh"
+  },
+  "quelle_laden": {
+   "de": "Ad-hoc-Preise von Aral pulse, AC 0,59 €, DC über 50 kW 0,79 € je kWh, gelesen am 12.12.2026",
+   "en": "Aral pulse pay-as-you-go prices, AC €0.59, DC above 50 kW €0.79 per kWh, read on 12 December 2026"
+  },
+  "quelle_benzin": {
+   "de": "ADAC-Monatsdurchschnitt November 2026, Super E10 1,939 €/l",
+   "en": "ADAC monthly average, November 2026: E10 petrol €1.939 per litre"
+  }
+ },
+ "reichweite": {
+  "abschlag_pct": {
+   "mild": 0,
+   "winter": 23,
+   "kurz": 41
+  },
+  "mehrverbrauch_0grad_pct": 30,
+  "mehrverbrauch_minus7_pct": 70,
+  "mehrverbrauch_minus7_spanne": [
+   38,
+   107
+  ],
+  "quelle": {
+   "de": "mild = WLTP-Wert; Winter um 0 °C: bis 30 % Mehrverbrauch, Kurzstrecke bei −7 °C: rund 70 % (ADAC, 20.11.2024), als Reichweitenverlust umgerechnet",
+   "en": "mild = WLTP figure; winter around 0 °C: up to 30% more consumption, short trips at −7 °C: about 70% (ADAC, 20 Nov 2024), converted into lost range"
+  }
+ },
+ "wallbox": {
+  "geraet": [
+   300,
+   2000
+  ],
+  "installation_efh": [
+   500,
+   3000
+  ],
+  "gesamt_11kw": [
+   1200,
+   3500
+  ],
+  "stand": "2026-11-18",
+  "anmeldung_kva": 12,
+  "foerderung_privat": false
+ },
+ "sources": {
+  "richtlinie": {
+   "url": "https://www.bafa.de/SharedDocs/Downloads/DE/Energie/Energieeffizienz/E-Auto_Foerderung_2026/Richtline_E-Auto.pdf?__blob=publicationFile&v=7",
+   "label": {
+    "de": "Richtlinie zur Förderung des Erwerbs neuer Elektrofahrzeuge vom 19. Mai 2026 (BAnz AT 19.06.2026 B3)",
+    "en": "Guideline on funding new electric vehicles of 19 May 2026 (Federal Gazette, 19 June 2026)"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "bafaVoraussetzungen": {
+   "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/E-Auto_Foerderung_2026/Foerdervoraussetzungen/Foerdervoraussetzungen_node.html",
+   "label": {
+    "de": "BAFA: Fördervoraussetzungen der E-Auto-Förderung",
+    "en": "BAFA: eligibility rules of the EV grant"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "bafaHoehe": {
+   "url": "https://www.bafa.de/SharedDocs/Downloads/DE/Energie/Energieeffizienz/E-Auto_Foerderung_2026/Uebersicht_Foerderhoehe.pdf?__blob=publicationFile&v=3",
+   "label": {
+    "de": "BAFA: Übersicht der Förderhöhe",
+    "en": "BAFA: overview of grant amounts"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "bafaStatistik": {
+   "url": "https://www.bafa.de/SharedDocs/Downloads/DE/Energie/Energieeffizienz/E-Auto_Foerderung_2026/12_Dezember_Statistik_E-Auto-Foerderung.pdf?__blob=publicationFile&v=2",
+   "label": {
+    "de": "BAFA: Monatliche Statistik der E-Auto-Förderung, Stand 1. Dezember 2026",
+    "en": "BAFA: monthly EV grant statistics as of 1 December 2026"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "kraftstg3d": {
+   "url": "https://www.gesetze-im-internet.de/kraftstg/__3d.html",
+   "label": {
+    "de": "§ 3d KraftStG: Steuerbefreiung für Elektrofahrzeuge",
+    "en": "Section 3d Vehicle Tax Act: exemption for electric vehicles"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "kraftstg9": {
+   "url": "https://www.gesetze-im-internet.de/kraftstg/__9.html",
+   "label": {
+    "de": "§ 9 KraftStG: Steuersatz",
+    "en": "Section 9 Vehicle Tax Act: tax rates"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "bimschv38": {
+   "url": "https://www.gesetze-im-internet.de/bimschv_38_2017/",
+   "label": {
+    "de": "38. BImSchV: Anrechnung von Strom auf die THG-Quote",
+    "en": "38th Federal Immission Control Ordinance: crediting electricity to the GHG quota"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "uba": {
+   "url": "https://www.umweltbundesamt.de/themen/verkehr/kraftstoffe-antriebe/vollzug-38-bimschv-anrechnung-von-strom-fuer",
+   "label": {
+    "de": "Umweltbundesamt: Vollzug der 38. BImSchV, Anrechnung von Strom für Elektrofahrzeuge",
+    "en": "Federal Environment Agency: crediting electricity for electric vehicles"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "ubaSchaetzwert2027": {
+   "url": "https://www.umweltbundesamt.de/system/files/document/BAnz%20AT%2028.10.2026%20B4.pdf",
+   "label": {
+    "de": "BMUKN: Schätzwerte ab dem Verpflichtungsjahr 2027 (BAnz AT 28.10.2026 B4)",
+    "en": "Environment Ministry: flat electricity values from obligation year 2027 (Federal Gazette, 28 Oct 2026)"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "finanztip": {
+   "url": "https://www.finanztip.de/thg-quote/",
+   "label": {
+    "de": "Finanztip: THG-Quote, Anbietervergleich (Stand 14. Oktober 2026)",
+    "en": "Finanztip: GHG quota provider comparison (as of 14 October 2026)"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "kba": {
+   "url": "https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz10/fz10_gentab.html",
+   "label": {
+    "de": "Kraftfahrt-Bundesamt: Neuzulassungen nach Marken und Modellreihen (FZ10)",
+    "en": "Federal Motor Transport Authority: new registrations by make and model (FZ10)"
+   },
+   "retrieved": "2026-12-11"
+  },
+  "bdew": {
+   "url": "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/",
+   "label": {
+    "de": "BDEW-Strompreisanalyse, Oktober 2026",
+    "en": "BDEW electricity price analysis, October 2026"
+   },
+   "published": "2026-10-28"
+  },
+  "destatis": {
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_345_61243.html",
+   "label": {
+    "de": "Statistisches Bundesamt: Strompreise für Haushalte im 1. Halbjahr 2026",
+    "en": "Federal Statistical Office: household electricity prices, first half of 2026"
+   },
+   "published": "2026-09-30"
+  },
+  "aral": {
+   "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+   "label": {
+    "de": "Aral pulse: Tarife und Bezahlmethoden",
+    "en": "Aral pulse: tariffs and payment methods"
+   }
+  },
+  "enbw": {
+   "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife",
+   "label": {
+    "de": "EnBW mobility+: Ladetarife",
+    "en": "EnBW mobility+: charging tariffs"
+   }
+  },
+  "ionity": {
+   "url": "https://www.ionity.eu/de",
+   "label": {
+    "de": "IONITY: Preise für Schnellladen",
+    "en": "IONITY: fast-charging prices"
+   }
+  },
+  "adacLaden": {
+   "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+   "label": {
+    "de": "ADAC: Ladesäulen-Strompreise und Ladetarife 2026",
+    "en": "ADAC: public charging prices and tariffs 2026"
+   },
+   "published": "2026-07-06"
+  },
+  "adacSprit": {
+   "url": "https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/deutschland/kraftstoffpreisentwicklung/",
+   "label": {
+    "de": "ADAC: Kraftstoffpreisentwicklung, Monatsdurchschnitt November 2026",
+    "en": "ADAC: fuel price trend, November 2026 monthly average"
+   },
+   "published": "2026-12-01"
+  },
+  "adacWallbox": {
+   "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/wallbox-kosten/",
+   "label": {
+    "de": "ADAC: Was kostet eine Wallbox?",
+    "en": "ADAC: what does a wallbox cost?"
+   },
+   "published": "2026-11-18"
+  },
+  "adacWallboxFoerderung": {
+   "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/foerderung-wallbox/",
+   "label": {
+    "de": "ADAC: Förderung für Wallboxen 2026",
+    "en": "ADAC: wallbox grants in 2026"
+   },
+   "published": "2026-11-17"
+  },
+  "nav19": {
+   "url": "https://www.gesetze-im-internet.de/nav/__19.html",
+   "label": {
+    "de": "§ 19 Niederspannungsanschlussverordnung (NAV): Mitteilung und Zustimmung für Ladeeinrichtungen",
+    "en": "Section 19 Low Voltage Connection Ordinance (NAV): notifying chargers to the grid operator"
+   }
+  },
+  "adacWinter": {
+   "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-reichweite-winter/",
+   "label": {
+    "de": "ADAC: Reichweite von Elektroautos im Winter",
+    "en": "ADAC: electric car range in winter"
+   },
+   "published": "2024-11-20"
+  },
+  "adacId3": {
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/autotest/vw-id3-dauertest/",
+   "label": {
+    "de": "ADAC-Dauertest VW ID.3: Akkuzustand nach 220.000 km",
+    "en": "ADAC long-term test VW ID.3: battery health after 220,000 km"
+   },
+   "published": "2026-07-10"
+  },
+  "dat": {
+   "url": "https://www.dat.de/fileadmin/de/images/produkte/DAT_Report/DAT_Report_NEW/2026/DAT-Report-2026-Kurzbericht.pdf",
+   "label": {
+    "de": "DAT-Report 2026, Kurzbericht",
+    "en": "DAT Report 2026, summary"
+   },
+   "published": "2026-01-01"
+  }
+ },
+ "exemple": {
+  "_regle": "Ein einziges Beispiel für die ganze Seite (MASTERFACTORY §9.3) : 13.000 km im Jahr im meistzugelassenen Elektroauto 2026 (Rang 1 in modelle.json), 70 % zu Hause geladen. Diese Werte sind Beispielwerte, keine Durchschnitte.",
+  "description": {
+   "de": "Beispiel: 13.000 km im Jahr, 70 % zu Hause geladen",
+   "en": "Example: 13,000 km a year, 70% charged at home"
+  },
+  "valeurs": {
+   "m": 1,
+   "km": 13000,
+   "zuhause": 70,
+   "benzin": 6.5,
+   "budget": 35000,
+   "minwltp": 350,
+   "laenge": 420,
+   "kofferraum": 400,
+   "soh": 90,
+   "strecke": 250,
+   "profil": 1,
+   "praemie": 0,
+   "wallbox": 1800,
+   "rate": 299,
+   "monate": 36,
+   "anzahlung": 0,
+   "ueberfuehrung": 990,
+   "leasingpreis": 40000,
+   "ccm": 1500,
+   "co2": 130,
+   "karosserie": 0
+  }
+ },
+ "akku": {
+  "id3_soh_pct": 89,
+  "id3_km": 220000,
+  "garantie_soh_pct": 70,
+  "garantie_km": 160000,
+  "garantie_jahre": 8
+ },
+ "dat": {
+  "neu_bev_2025": 47160,
+  "neu_benziner_2025": 33150,
+  "gebraucht_alle_2025": 18310
+ }
+}

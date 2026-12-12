@@ -1,0 +1,18 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<ServicePage lang={lang} id="contact" title="Contact Elektroauto Liste: Publisher and Corrections" description="Write to the publisher of Elektroauto Liste: report a changed list price, ask how a figure is calculated or embed the electric car cost calculator on your own website." h1="Contact" intro="One address for errors, questions about the method and embedding the calculator.">
+  <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; the inbox is read every week. We are not a dealer or a leasing company and cannot make an offer or recommend a particular car.</p>
+  <h2>Report an error</h2>
+  <p>Name the page, the figure you think is wrong and, if possible, the manufacturer’s price list or source. We do not need a registration certificate, contract or tax assessment with your name on it: please do not send one. How we handle reports is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+  <h2>What we do not do</h2>
+  <p>No individual advice on the EV grant (BAFA, the federal office that runs it, decides), no tax advice, no brokering of purchases, leases or wallboxes.</p>
+  <h2>The calculator on your site</h2>
+  <p>Clubs, employers and local media can embed the cost calculator for free: see <a href={route('widget', lang)}>embed the calculator</a>.</p>
+  <h2>Publisher</h2>
+  <LegalIdentity lang={lang} />
+</ServicePage>

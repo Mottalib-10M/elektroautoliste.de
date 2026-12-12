@@ -1,0 +1,27 @@
+---
+/** Einbettbare Seite (iframe) : der Rechner ohne Navigation. noindex, nicht in der Sitemap (astro.config). */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL, SITE_NAMES, LANG_TAGS } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+import { MODELLE } from '../../lib/engine/ea';
+const fotoLizenzen = MODELLE.map((m) => m.foto).filter((f, i, a) => a.findIndex((z) => z.lizenzUrl === f.lizenzUrl) === i);
+const lang = 'de';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{SITE_NAMES[lang]} – widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/${lang}/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <MiniSim client:load kind="kosten" lang={lang} />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/${lang}/`} target="_blank" rel="noopener" class="underline">{SITE_NAMES[lang]}</a> · {lang === 'de' ? 'unabhängiger Rechner, Preise und Regeln gelesen am' : 'independent calculator, prices and rules read on'} {displayDate(P.retrieved_at, LANG_TAGS[lang])}</p>
+    <p class="mt-1 text-center text-xs text-navy-700">{lang === 'de' ? 'Modelle nach Neuzulassungen: © Kraftfahrt-Bundesamt, ' : 'Models by registrations: © Kraftfahrt-Bundesamt, '}<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="nofollow noopener" class="underline">dl-de/by-2-0</a>. {lang === 'de' ? 'Fotos auf der Seite: Wikimedia Commons, ' : 'Photos on the site: Wikimedia Commons, '}{fotoLizenzen.map((z, i) => <>{i > 0 && ', '}<a href={z.lizenzUrl} target="_blank" rel="nofollow noopener" class="underline">{z.lizenz}</a></>)}{lang === 'de' ? ', adaptiert von Radif Partners.' : ', adapted by Radif Partners.'}</p>
+  </body>
+</html>

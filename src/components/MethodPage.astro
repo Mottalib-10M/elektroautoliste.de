@@ -1,0 +1,64 @@
+---
+/** Methodik und Quellen (Vertrauensseite, MASTERFACTORY §8.2) : Daten, Formeln, Annahmen, Grenzen, Bildnachweise, Quellen mit Datum. */
+import PageLayout from '../layouts/PageLayout.astro';
+import Sources from './Sources.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P, KBA } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { helpers } from '../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const h = helpers(lang);
+const title = de ? 'Elektroauto Liste: Methodik 2026, Daten, Formeln und Quellen' : 'Elektroauto Liste: Method 2026, Data, Formulas and Sources';
+const description = de ? 'So rechnet die Elektroauto Liste: Modelle aus der KBA-Statistik, Preise aus den Preislisten der Hersteller, Winterreichweite nach ADAC und Strom nach BDEW.' : 'How Elektroauto Liste works: models from KBA statistics, prices from the makers’ German price lists, winter range from ADAC tests, BDEW power prices, limits.';
+const h1 = de ? 'Methodik und Quellen' : 'Method and sources';
+const path = route('method', lang);
+const R = P.reichweite.abschlag_pct;
+const fotos = M.MODELLE.map((m) => [`<a href="${m.foto.quelle}" target="_blank" rel="nofollow noopener">${M.name(m)}</a>`, m.foto.autor, `<a href="${m.foto.lizenzUrl}" target="_blank" rel="nofollow noopener">${m.foto.lizenz}</a>`, m.foto.jahr]);
+const herkunft = M.MODELLE.map((m) => { const q = m.quellen.find((x) => x.feld.includes('preis')) ?? m.quellen[0]; return [M.name(m), h.eur(m.preis), q ? `<a href="${q.url}" target="_blank" rel="nofollow noopener">${q.typ === 'adac' ? 'ADAC-Autokatalog' : (de ? 'Hersteller' : 'Manufacturer')}</a>` : '–', q?.stand ?? (de ? 'ohne Datum' : 'undated')]; });
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]} hero={{ h1, intro: de ? 'Wie jede Zahl auf dieser Seite entsteht, mit Formel, Quelle und Lesedatum.' : 'How every figure on this site is produced, with the formula, the source and the date we read it.' }}>
+  <div class="prose prose-slate max-w-none">
+  {de ? (<>
+    <h2>Welche Modelle in der Liste stehen</h2>
+    <p>Grundlage ist die Statistik FZ10 des Kraftfahrt-Bundesamts: Neuzulassungen nach Marken und Modellreihen, Januar bis {KBA.bis_text.de} 2026, veröffentlicht am {h.date(KBA.veroeffentlicht)}. Aufgenommen sind die reinen Elektroautos mit den meisten Neuzulassungen, für die wir einen Listenpreis beim Hersteller lesen und ein frei lizenziertes Foto finden konnten: zurzeit {M.MODELLE.length} Modelle. Plug-in-Hybride stehen nicht in der Liste.</p>
+    <h2>Preis und technische Daten</h2>
+    <p>Jeder Preis ist die unverbindliche Preisempfehlung (inkl. 19 % Mehrwertsteuer) der günstigsten bestellbaren Version, gelesen in der deutschen Preisliste oder auf der deutschen Website des Herstellers am {h.date(KBA.preise_gelesen)}. Gibt der Hersteller eine Spanne an (etwa die Reichweite je nach Ausstattung), nennen wir den besten Wert dieser Version und schreiben die Spanne in den Text. Überführung, Zulassung, Rabatte und die E-Auto-Prämie sind nicht abgezogen.</p>
+    <Fragment set:html={h.table(['Modell', 'Preis ab', 'Quelle', 'Stand'], herkunft, 'Herkunft der Einstiegspreise')} />
+    <h2>Reichweite im Alltag</h2>
+    <p>Der WLTP-Wert gilt bei mildem Wetter und gemischtem Tempo; ihn übernehmen wir für das Profil »mild«. Für den Winter rechnet der ADAC bei 0 °C mit bis zu {P.reichweite.mehrverbrauch_0grad_pct} % Mehrverbrauch, auf Kurzstrecken bei −7 °C mit rund {P.reichweite.mehrverbrauch_minus7_pct} % (Spanne der Messungen {P.reichweite.mehrverbrauch_minus7_spanne[0]} bis {P.reichweite.mehrverbrauch_minus7_spanne[1]} %). Mehrverbrauch wird zu weniger Reichweite: Reichweite = WLTP ÷ (1 + Mehrverbrauch), also rund {R.winter} % und {R.kurz} % weniger. Das sind Durchschnitte über mehrere Modelle, keine Messung des einzelnen Autos.</p>
+    <h2>Stromkosten</h2>
+    <p>Strom je 100 km = WLTP-Verbrauch × Abschlag × Preis je kWh. Zu Hause: {h.eur(P.preise.strom_haushalt_eur_kwh, 3)} je kWh ({P.preise.quelle_strom.de}). Unterwegs: zur Hälfte AC zu {h.eur(P.preise.laden_ac_eur_kwh, 2)}, zur Hälfte DC zu {h.eur(P.preise.laden_dc_eur_kwh, 2)} je kWh, die Ad-hoc-Preise von Aral pulse; mit Ladekarte oder App ist es oft günstiger (EnBW mobility+ Tarif S: {h.eur(P.preise.enbw_s_eur_kwh, 2)} an EnBW-Säulen). Der WLTP-Verbrauch enthält die Ladeverluste. Benzin: {P.preise.quelle_benzin.de}.</p>
+    <h2>Kfz-Steuer, THG-Quote und Prämie</h2>
+    <p>Reine Elektroautos mit Erstzulassung bis zum 31.12.2030 sind zehn Jahre, längstens bis zum 31.12.2035, von der Kfz-Steuer befreit (§ 3d KraftStG). Die Steuer eines Benziners rechnen wir nach § 9 KraftStG aus Hubraum und CO₂-Ausstoß. Bei der THG-Quote setzen wir den niedrigsten Marktpreis ohne Bonus an, den Finanztip am {h.date(P.thg.markt_stand)} nannte. Die E-Auto-Prämie zeigen wir nur als Spanne von {h.eur(M.PRAEMIE.min)} bis {h.eur(M.PRAEMIE.max)}: Ob und wie viel ein Haushalt bekommt, entscheidet das BAFA nach Einkommen und Kinderzahl.</p>
+    <h2>Was diese Seite nicht kann</h2>
+    <p>Sie kennt keine Händlerrabatte und keine Lieferzeiten, sie testet keine Autos selbst und rechnet keine Versicherung. Ältere Baujahre eines Modells können andere Akkus haben als die heutige Einstiegsversion.</p>
+    <h2>Fotos</h2>
+    <p>Alle Fotos stammen von Wikimedia Commons und stehen unter freien Lizenzen; wir haben sie zugeschnitten und verkleinert.</p>
+    <Fragment set:html={h.table(['Modell', 'Urheber', 'Lizenz', 'Jahr'], fotos, 'Bildnachweise')} />
+    <p>Fehler bitte an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Siehe auch <a href={route('editorial', lang)}>Redaktionsgrundsätze</a>.</p>
+  </>) : (<>
+    <h2>Which models are listed</h2>
+    <p>The basis is table FZ10 of the Federal Motor Transport Authority (KBA): new registrations by make and model, January to {KBA.bis_text.en} 2026, published on {h.date(KBA.veroeffentlicht)}. We include the pure electric cars with the most registrations for which we could read a list price from the maker and find a freely licensed photo: currently {M.MODELLE.length} models. Plug-in hybrids are not listed.</p>
+    <h2>Price and specifications</h2>
+    <p>Each price is the recommended retail price (incl. 19% VAT) of the cheapest version that can be ordered, read from the maker’s German price list or German website on {h.date(KBA.preise_gelesen)}. Where the maker gives a range (such as range by trim), we show the best value for that version and mention the range in the text. Delivery, registration, discounts and the EV grant are not deducted.</p>
+    <Fragment set:html={h.table(['Model', 'Price from', 'Source', 'As of'], herkunft, 'Where the entry prices come from')} />
+    <h2>Real-world range</h2>
+    <p>The WLTP figure applies to mild weather and mixed speeds; we use it for the “mild” profile. For winter, ADAC found up to {P.reichweite.mehrverbrauch_0grad_pct}% higher consumption at 0 °C and about {P.reichweite.mehrverbrauch_minus7_pct}% on short trips at −7 °C (measured range {P.reichweite.mehrverbrauch_minus7_spanne[0]} to {P.reichweite.mehrverbrauch_minus7_spanne[1]}%). Higher consumption means less range: range = WLTP ÷ (1 + extra consumption), so about {R.winter}% and {R.kurz}% less. These are averages over several models, not a measurement of each car.</p>
+    <h2>Electricity costs</h2>
+    <p>Electricity per 100 km = WLTP consumption × deduction × price per kWh. At home: {h.eur(P.preise.strom_haushalt_eur_kwh, 3)} per kWh ({P.preise.quelle_strom.en}). On the road: half AC at {h.eur(P.preise.laden_ac_eur_kwh, 2)}, half DC at {h.eur(P.preise.laden_dc_eur_kwh, 2)} per kWh, Aral pulse pay-as-you-go prices; a charging card or app is often cheaper (EnBW mobility+ tariff S: {h.eur(P.preise.enbw_s_eur_kwh, 2)} at EnBW chargers). WLTP consumption includes charging losses. Petrol: {P.preise.quelle_benzin.en}.</p>
+    <h2>Vehicle tax, GHG quota and the grant</h2>
+    <p>Pure electric cars first registered by 31 December 2030 are exempt from vehicle tax for ten years, until 31 December 2035 at the latest (section 3d of the Vehicle Tax Act). We work out a petrol car’s tax under section 9 from engine size and CO₂ emissions. For the GHG quota we use the lowest market price without bonus that Finanztip gave on {h.date(P.thg.markt_stand)}. The EV grant is shown only as a range of {h.eur(M.PRAEMIE.min)} to {h.eur(M.PRAEMIE.max)}: whether and how much a household receives is decided by BAFA on income and number of children.</p>
+    <h2>What this site cannot do</h2>
+    <p>It does not know dealer discounts or delivery times, does not test cars itself and does not calculate insurance. Older model years may have different batteries from today’s entry version.</p>
+    <h2>Photos</h2>
+    <p>All photos come from Wikimedia Commons under free licences; we have cropped and resized them.</p>
+    <Fragment set:html={h.table(['Model', 'Author', 'Licence', 'Year'], fotos, 'Photo credits')} />
+    <p>Please report errors to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+  </>)}
+  </div>
+  <Sources lang={lang} intro={de ? 'Die Rechtswerte, Preise und Messungen hinter den Rechnern dieser Liste stammen aus diesen Quellen, zuletzt gelesen am' : 'The rules, prices and measurements behind the calculators on this list come from these sources, last read on'} />
+</PageLayout>

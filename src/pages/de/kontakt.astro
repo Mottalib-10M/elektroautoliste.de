@@ -1,0 +1,18 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'de';
+---
+<ServicePage lang={lang} id="contact" title="Kontakt: Elektroauto Liste, Herausgeber und Korrekturen" description="Schreiben Sie dem Herausgeber der Elektroauto Liste: einen geänderten Listenpreis melden, eine Frage zur Rechenweise stellen oder den Rechner auf Ihrer Seite einbinden." h1="Kontakt" intro="Eine Adresse für Fehler, Fragen zur Rechenweise und das Einbinden des Rechners.">
+  <p>Schreiben Sie an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; das Postfach wird jede Woche gelesen. Wir sind kein Autohaus und keine Leasinggesellschaft und können weder ein Angebot machen noch ein bestimmtes Auto empfehlen.</p>
+  <h2>Einen Fehler melden</h2>
+  <p>Nennen Sie die Seite, den Wert, der aus Ihrer Sicht nicht stimmt, und wenn möglich die Preisliste oder Quelle des Herstellers. Fahrzeugschein, Kaufvertrag oder Steuerbescheid mit Ihrem Namen brauchen wir nicht: Schicken Sie sie bitte nicht mit. Wie wir mit Hinweisen umgehen, steht in den <a href={route('editorial', lang)}>Redaktionsgrundsätzen</a>.</p>
+  <h2>Was wir nicht tun</h2>
+  <p>Keine Beratung zur E-Auto-Förderung im Einzelfall (zuständig ist das BAFA), keine Steuerberatung, keine Vermittlung von Kauf, Leasing oder Wallbox.</p>
+  <h2>Der Rechner auf Ihrer Seite</h2>
+  <p>Vereine, Arbeitgeber und Lokalzeitungen können den Kostenrechner kostenlos einbinden: siehe <a href={route('widget', lang)}>Rechner einbinden</a>.</p>
+  <h2>Herausgeber</h2>
+  <LegalIdentity lang={lang} />
+</ServicePage>

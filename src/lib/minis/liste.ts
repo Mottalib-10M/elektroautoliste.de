@@ -1,0 +1,25 @@
+/** Startseite : welche Modelle passen zu Budget, Mindestreichweite und Karosserie ? */
+import type { MiniSpec } from '../mini-types';
+import { auswahl } from '../engine/ea';
+import type { Modell } from '../engine/params';
+import type { Segment } from '../engine/params';
+import { T, X, fBudget, num, MEME, type L } from './_kit';
+import { zeile, anzahl, keins, NOTE, seite } from './_liste';
+const SEG: Array<Segment[] | undefined> = [undefined, ['klein'], ['kompakt', 'limousine'], ['suv']];
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Welche Elektroautos passen zu Ihnen?', 'Which electric cars fit you?'),
+  cta: T(l, 'Günstige Elektroautos mit Prämie', 'Cheap electric cars with the grant'),
+  exemple: T(l, 'Beispiel: Budget 35.000 €, mindestens 350 km WLTP', 'Example: budget €35,000, at least 350 km WLTP'),
+  memeEnsuite: MEME, lignesLibres: 'Liste de modèles : chaque ligne porte le prix et l’autonomie du modèle, pas un montant payé.',
+  ensuite: { texte: T(l, 'Öffnen Sie das Modell, das Sie interessiert: Steckbrief, Foto und Reichweite im Alltag.', 'Open the model you like: key data, photo and real-world range.') },
+  inputs: [fBudget(l),
+    { id: 'minwltp', label: T(l, 'Mindestreichweite (WLTP)', 'Minimum range (WLTP)'), def: X.minwltp, unit: 'km', max: 1500, remember: 'eal-minwltp' },
+    { id: 'karosserie', label: T(l, 'Bauform', 'Body type'), def: X.karosserie, liste: true, options: [{ value: '0', label: T(l, 'Alle', 'All') }, { value: '1', label: T(l, 'Kleinwagen', 'Small car') }, { value: '2', label: T(l, 'Kompakt und Limousine', 'Hatchback and saloon') }, { value: '3', label: 'SUV' }] }],
+  run: (v) => {
+    const liste: Modell[] = auswahl({ budget: v.budget, minWltp: v.minwltp, segment: SEG[Math.round(v.karosserie)] });
+    if (!liste.length) return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(0, l)], rows: [], alert: keins(l) };
+    return { head: [T(l, 'Passende Modelle', 'Matching models'), anzahl(liste.length, l)], reponse: T(l, `Günstigstes passendes Modell: ${zeile(liste[0], l)[0]}`, `Cheapest match: ${zeile(liste[0], l)[0]}`),
+      rows: liste.slice(0, 4).map((m) => zeile(m, l)), go: seite(liste[0], l),
+      note: `${liste.length > 4 ? T(l, `Die vier günstigsten von ${num(liste.length, l)} passenden Modellen. `, `The four cheapest of ${num(liste.length, l)} matching models. `) : ''}${NOTE(l)}` };
+  },
+});

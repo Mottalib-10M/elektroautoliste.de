@@ -1,0 +1,34 @@
+---
+/** Startseite (Pfeilerseite, MASTERFACTORY §5 und §10.5) : die Frage auf dem Band, der Auswahlrechner darauf, der
+ *  zitierfähige Block, alle Modelle mit Foto, die Einstiege nach Situation, dann der vollständige Text aus src/content/startseite.ts. */
+import PageLayout from '../layouts/PageLayout.astro';
+import Kop from './Kop.astro';
+import { HOME, HOME_SOURCES } from '../content/startseite';
+import { route, type Locale } from '../i18n/routes';
+import { navCategories } from '../i18n/nav';
+import { helpers } from '../lib/helpers';
+import { bronnen } from '../lib/bronnen';
+import { MODELLE } from '../lib/engine/ea';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME[lang];
+const H = helpers(lang);
+const de = lang === 'de';
+const path = route('home', lang);
+const faqs = x.faqs(H).map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') })); // FAQ en texte seul : le balisage FAQPage reprend la réponse visible mot pour mot (§7)
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={bronnen(HOME_SOURCES, lang)} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+  <Kop lang={lang} kind="liste" resume={x.resume(H)} id="home" />
+  <section class="mt-8" aria-labelledby="alle-modelle">
+    <h2 id="alle-modelle" class="text-2xl font-bold text-navy-900">{de ? `Die ${MODELLE.length} meistzugelassenen Elektroautos, mit Foto` : `The ${MODELLE.length} most registered electric cars, with photos`}</h2>
+    <p class="mt-1 text-sm text-navy-700">{de ? 'Sortiert nach Neuzulassungen 2026 beim Kraftfahrt-Bundesamt. Preis: Einstiegsversion laut deutscher Preisliste des Herstellers.' : 'Sorted by 2026 registrations at the Federal Motor Transport Authority. Price: entry version from the manufacturer’s German price list.'}</p>
+    <Fragment set:html={H.karten(MODELLE)} />
+  </section>
+  <nav class="bloc-teinte mt-6" aria-label={de ? 'Rechner nach Situation' : 'Calculators by situation'}>
+    <p class="text-sm font-semibold text-navy-900">{de ? 'Andere Frage? Wählen Sie Ihre Situation:' : 'Another question? Pick your situation:'}</p>
+    <div class="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{navCategories(lang).map((c) => <div><p class="text-sm font-semibold text-navy-900">{c.label}</p><ul class="mt-1 space-y-1 text-sm">{c.links.filter((l) => l.href !== path).map((l) => <li><a href={l.href} class="text-accent-700 underline">{l.label}</a></li>)}</ul></div>)}</div>
+  </nav>
+  <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
+</PageLayout>

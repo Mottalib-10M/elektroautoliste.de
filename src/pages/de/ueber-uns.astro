@@ -1,0 +1,24 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { displayDate } from '../../lib/format';
+import { P, KBA } from '../../lib/engine/params';
+const lang = 'de';
+---
+<ServicePage lang={lang} id="about" title="Elektroauto Liste: wer die Seite macht und warum es sie gibt" description="Wer die Elektroauto Liste herausgibt, warum Preise aus den Preislisten der Hersteller und Modelle aus der KBA-Statistik stammen und wie Sie Fehler melden." h1="Über die Elektroauto Liste" intro="Ein unabhängiger Überblick mit Zahlen aus öffentlichen Quellen, ohne Verkauf und ohne Anmeldung.">
+  <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+  <p>Die Elektroauto Liste wird von Radif Partners herausgegeben. Sie beantwortet drei Fragen, die sich vor dem Kauf eines Elektroautos fast jeder stellt: Was kostet das Modell wirklich in Deutschland, wie weit komme ich damit im Alltag, und was kostet mich der Strom im Jahr?</p>
+  <h2>Warum es diese Seite gibt</h2>
+  <p>Wer danach sucht, landet bei Händlern, Leasingportalen und Zeitschriften, deren Preise oft aus verschiedenen Jahren stammen. Ein und dasselbe Modell steht dort mit drei verschiedenen Einstiegspreisen. Wir wollten eine Liste, in der jeder Preis aus der aktuellen deutschen Preisliste des Herstellers kommt, mit Stand und Lesedatum, und in der die Reichweite nicht nur als Laborwert, sondern auch für den Winter gerechnet wird.</p>
+  <h2>Woher die Zahlen kommen</h2>
+  <p>Welche Modelle in der Liste stehen, entscheidet die Neuzulassungsstatistik des Kraftfahrt-Bundesamts ({KBA.bis_text.de} 2026). Preise, Reichweiten, Akkus und Ladeleistungen stammen von den Herstellern, gelesen am {displayDate(KBA.preise_gelesen, LANG_TAGS[lang])}. Strompreise kommen vom BDEW, Spritpreise vom ADAC, Regeln aus dem Gesetz und von den Seiten des BAFA, alles gelesen bis zum {displayDate(P.retrieved_at, LANG_TAGS[lang])}. Die Rechenwege stehen in der <a href={route('method', lang)}>Methodik</a>.</p>
+  <h2>Was wir nicht sind</h2>
+  <p>Radif Partners ist kein Hersteller, kein Autohaus, keine Leasinggesellschaft, kein Stromanbieter und keine Behörde. Wir verkaufen nichts, geben keine Daten weiter und erhalten keine Provision. Wir fahren die Autos nicht selbst Probe: Ein Urteil über Komfort oder Fahrverhalten finden Sie hier nicht.</p>
+  <h2>Kosten und Daten</h2>
+  <p>Die Seite ist kostenlos und funktioniert ohne Anmeldung. Jede Rechnung läuft in Ihrem Browser; was Sie eingeben, wird nicht verschickt.</p>
+  <h2>Auf Englisch</h2>
+  <p>Jede Seite gibt es auch auf Englisch, für alle, die in Deutschland leben und die deutschen Begriffe noch nicht kennen.</p>
+  <h2>Schreiben Sie uns</h2>
+  <p>Ein Preis hat sich geändert oder eine Regel ist falsch zusammengefasst: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Siehe auch die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a>.</p>
+</ServicePage>

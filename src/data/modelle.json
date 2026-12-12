@@ -1,0 +1,2088 @@
+{
+ "quelle": "KBA FZ10, Neuzulassungen nach Marken und Modellreihen, Januar bis November 2026 (Datenlizenz Deutschland – Namensnennung 2.0, © Kraftfahrt-Bundesamt), gelesen am 11.12.2026",
+ "bis_monat": 11,
+ "bis_text": {
+  "de": "November 2026",
+  "en": "November 2026"
+ },
+ "veroeffentlicht": "2026-12-07",
+ "preise_gelesen": "2026-12-12",
+ "modelle": [
+  {
+   "id": "tesla-model-y",
+   "marke": "Tesla",
+   "name": "Model Y",
+   "segment": "suv",
+   "kba": 36581,
+   "rang": 1,
+   "version": "Model Y (Standard) Hinterradantrieb",
+   "preis": 39990,
+   "wltp": 525,
+   "akku": 60.0,
+   "akku_art": "netto",
+   "verbrauch": 13.4,
+   "dc_kw": 175,
+   "dc_option_kw": null,
+   "dc_min": 24,
+   "ac_kw": 11.0,
+   "kw": 220,
+   "antrieb": "RWD",
+   "laenge": 4797,
+   "kofferraum": 836,
+   "sitze": 5,
+   "max_version": "Model Y Premium AWD (5-Sitzer)",
+   "max_preis": 53990,
+   "max_wltp": 622,
+   "quellen": [
+    {
+     "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345381/",
+     "titel": "Tesla Model Y (ab 10/25): Technische Daten, Bilder, Preise | ADAC",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/",
+     "titel": "Tesla Model Y Premium AWD (ab 10/25): Technische Daten, Bilder, Preise | ADAC",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    },
+    {
+     "feld": "Versionsliste (Einstieg = guenstigste aktuelle Version)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/",
+     "titel": "Tesla Model Y 1. Generation (1. Facelift): Technische Daten, Preise | ADAC",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/tesla-model-y.webp",
+    "breite": 1000,
+    "hoehe": 514,
+    "alt": {
+     "de": "Tesla Model Y in Grau, Ansicht schräg von vorn",
+     "en": "Grey Tesla Model Y, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_12052026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Aktuelle Versionen laut ADAC: Model Y 39.990 EUR (ab 10/25), Premium RWD 50.990 EUR (603 km), Premium AWD 53.990 EUR (622 km), Premium AWD 7-Sitzer 55.490 EUR (ab 02/26, 600 km), Performance AWD 62.990 EUR (580 km).",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/"
+    },
+    {
+     "text": "Einstiegsversion mit LFP-Batterie (Lithium-Eisenphosphat), 400 V, brutto 64,5 kWh.",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345381/"
+    },
+    {
+     "text": "7-Sitzer (Premium AWD) seit 02/2026 bestellbar laut ADAC.",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/349943/"
+    }
+   ]
+  },
+  {
+   "id": "skoda-elroq",
+   "marke": "Skoda",
+   "name": "Elroq",
+   "segment": "suv",
+   "kba": 35357,
+   "rang": 2,
+   "version": "Elroq 60 Essence",
+   "preis": 37890,
+   "wltp": 453,
+   "akku": 58,
+   "akku_art": "netto",
+   "verbrauch": 15.1,
+   "dc_kw": 105,
+   "dc_option_kw": null,
+   "dc_min": 26,
+   "ac_kw": 11,
+   "kw": 140,
+   "antrieb": "RWD",
+   "laenge": 4488,
+   "kofferraum": 470,
+   "sitze": 5,
+   "max_version": "Elroq 85 Selection",
+   "max_preis": 46890,
+   "max_wltp": 576,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis,einstieg.leistung_kw,einstieg.antrieb,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+     "titel": "Škoda Elroq Preis- und Ausstattungsübersicht (UVP inkl. 19 % MwSt.)",
+     "stand": "15.10.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "einstieg.wltp_km,einstieg.verbrauch_kwh_100,einstieg.preis",
+     "url": "https://www.skoda-auto.de/modelle/elroq/elroq",
+     "titel": "Der Škoda Elroq: Robust, kompakt, elektrisierend (Fußnote: Elroq 60 Essence 15,1–15,4 kWh/100 km, 444–453 km; UVP 37.890 €)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.batterie_kwh,einstieg.batterie_art,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.laenge_mm,einstieg.kofferraum_l,einstieg.sitze",
+     "url": "https://elroq-katalog.skoda-kontakt.de/",
+     "titel": "Der Škoda Elroq – Digitaler Katalog, Technische Daten (verlinkt von kontaktcenter.skoda-auto.de/kataloge/elroq/)",
+     "stand": "23.04.2026",
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/skoda-elroq.webp",
+    "breite": 1000,
+    "hoehe": 562,
+    "alt": {
+     "de": "Skoda Elroq in Weiß, Ansicht schräg von vorn",
+     "en": "White Skoda Elroq, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Skoda_Elroq_85_%E2%80%93_f_09022025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "WLTP-Angaben sind Spannen je Ausstattung: Elroq 60 Essence 444–453 km und 15,1–15,4 kWh/100 km (hier jeweils der günstigste Wert); Elroq 60 gesamt 408–453 km.",
+     "url": "https://www.skoda-auto.de/modelle/elroq/elroq"
+    },
+    {
+     "text": "Längste Reichweite: Elroq 85 Selection 523–576 km; der Elroq 85x Selection (Allrad, 49.190 €) erreicht ebenfalls bis 576 km.",
+     "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+    },
+    {
+     "text": "Batterie Elroq 60: 61 kWh brutto / 58 kWh netto; DC 10–80 % ca. 26 Min. bei max. 105 kW; Elroq 85: 82/77 kWh, 29 Min. bei max. 165 kW. Kofferraum 470 l bis Hutablage, 1.580 l umgeklappt.",
+     "url": "https://elroq-katalog.skoda-kontakt.de/"
+    },
+    {
+     "text": "Škoda wirbt mit der staatlichen E-Auto-Förderung von bis zu 6.000 € für Privatpersonen (rückwirkend für Erstzulassungen ab 1.1.2026, einkommensabhängig).",
+     "url": "https://www.skoda-auto.de/modelle/elroq/elroq"
+    }
+   ]
+  },
+  {
+   "id": "vw-id3",
+   "marke": "Volkswagen",
+   "name": "ID.3 Neo",
+   "segment": "kompakt",
+   "kba": 30218,
+   "rang": 3,
+   "version": "ID.3 Neo Trend 50 kWh 125 kW",
+   "preis": 33995,
+   "wltp": 418,
+   "akku": 50,
+   "akku_art": "netto",
+   "verbrauch": 13.9,
+   "dc_kw": 100,
+   "dc_option_kw": null,
+   "dc_min": 24,
+   "ac_kw": 11,
+   "kw": 125,
+   "antrieb": "RWD",
+   "laenge": 4265,
+   "kofferraum": 383,
+   "sitze": null,
+   "max_version": "ID.3 Neo Life 79 kWh 170 kW",
+   "max_preis": 44995,
+   "max_wltp": 631,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis,einstieg.wltp_km,einstieg.verbrauch_kwh_100,einstieg.antrieb,einstieg.leistung_kw",
+     "url": "https://www.volkswagen.de/de/konfigurator.html/__app/der-neue-id-3-neo/standardmodelle/trend.app (Schritt Motoren)",
+     "titel": "Konfigurator Der neue ID.3 Neo. Trend – Motoren (50 kWh, 33.995,00 €, Heckantrieb, 125 kW, 413–418 km, 14,1–13,9 kWh/100 km; Zusammenfassung 13,9 kWh/100 km)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.preis,einstieg.wltp_km",
+     "url": "https://www.volkswagen.de/de/konfigurator.html/__app/der-neue-id-3-neo.app",
+     "titel": "Konfigurator Der neue ID.3 Neo – Ausstattungsvarianten (Trend ab 33.995,00 €, 418 km)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.batterie_kwh,einstieg.batterie_art,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.leistung_kw,einstieg.laenge_mm,einstieg.kofferraum_l,reichweite_max.wltp_km",
+     "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html/__ui/technische-daten.app",
+     "titel": "Der neue ID.3 Neo – Technische Daten (Nennwert netto 50 kWh; max. DC 100 kW; 10-80 % ca. 00:24 h; Ladedauer AC 11 kW; Länge 4.265 mm; Gepäckraumvolumen 383 l; Life 79 kWh 573–631 km)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.volkswagen.de/de/konfigurator.html/__app/der-neue-id-3-neo/standardmodelle/life.app (Schritt Motoren)",
+     "titel": "Konfigurator Der neue ID.3 Neo. Life – Motoren (79 kWh, 44.995,00 €, 573–631 km)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/vw-id3.webp",
+    "breite": 1000,
+    "hoehe": 569,
+    "alt": {
+     "de": "VW ID.3 Neo in Blau, Ansicht schräg von vorn",
+     "en": "Blue Volkswagen ID.3 Neo, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_Neo_IMG_7255.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Der ID.3 heißt in Deutschland jetzt 'Der neue ID.3 Neo' (volkswagen.de/de/modelle/id3.html leitet dorthin um); neues Design, Tasten statt Touchflächen, 10,2-Zoll-Cockpit. Konfigurator führt Modelljahr 2027.",
+     "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+    },
+    {
+     "text": "Preise sind UVP vor Abzug der Volkswagen ID. Kaufprämie (bis zu 4.000 € inkl. MwSt. laut Modellseite); die Kaufprämie wird im Konfigurator-Preis nicht berücksichtigt. VW wirbt zusätzlich mit bis zu 6.000 € E-Auto-Förderung (staatlich, nur Privatkunden).",
+     "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+    },
+    {
+     "text": "Sondermodell FUN ab 38.625 € (50–79 kWh) mit 'Preisvorteil bis zu 1.900 €' gegenüber vergleichbar ausgestattetem Einstiegsmodell.",
+     "url": "https://www.volkswagen.de/de/konfigurator.html/__app/der-neue-id-3-neo.app"
+    },
+    {
+     "text": "WLTP je Ausstattungsvariante als Spanne: Trend 413–418 km, Verbrauch 14,1–13,9 kWh/100 km; hier jeweils der günstigste Wert (wie im Konfigurator angezeigt).",
+     "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html/__ui/technische-daten.app"
+    }
+   ]
+  },
+  {
+   "id": "skoda-enyaq",
+   "marke": "Skoda",
+   "name": "Enyaq",
+   "segment": "suv",
+   "kba": 28257,
+   "rang": 4,
+   "version": "Enyaq 60 Essence",
+   "preis": 43490,
+   "wltp": 455,
+   "akku": 58,
+   "akku_art": "netto",
+   "verbrauch": 15.0,
+   "dc_kw": 105,
+   "dc_option_kw": null,
+   "dc_min": 26,
+   "ac_kw": 11,
+   "kw": 140,
+   "antrieb": "RWD",
+   "laenge": 4658,
+   "kofferraum": 585,
+   "sitze": 5,
+   "max_version": "Enyaq 85 Selection",
+   "max_preis": 50990,
+   "max_wltp": 581,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis,einstieg.leistung_kw,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+     "titel": "Škoda Enyaq Preis- und Ausstattungsübersicht (UVP inkl. 19 % MwSt.)",
+     "stand": "15.10.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "einstieg.wltp_km,einstieg.verbrauch_kwh_100,einstieg.preis",
+     "url": "https://www.skoda-auto.de/modelle/enyaq/enyaq",
+     "titel": "Unverkennbar außergewöhnlich: Der Škoda Enyaq (Fußnote: Enyaq 60 Essence 15,0–15,2 kWh/100 km, 450–455 km; UVP 43.490 €)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.batterie_kwh,einstieg.batterie_art,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.antrieb,einstieg.laenge_mm,einstieg.kofferraum_l,einstieg.sitze",
+     "url": "https://enyaq-katalog.skoda-kontakt.de/",
+     "titel": "Škoda Enyaq – Digitaler Katalog, Technische Daten (verlinkt von kontaktcenter.skoda-auto.de/kataloge/enyaq)",
+     "stand": "30.07.2026",
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/skoda-enyaq.webp",
+    "breite": 1000,
+    "hoehe": 610,
+    "alt": {
+     "de": "Skoda Enyaq in Grau, Ansicht schräg von vorn",
+     "en": "Grey Skoda Enyaq, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:2025_%C5%A0koda_Enyaq_DSC_8029.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "WLTP-Angaben sind Spannen je Ausstattung: Enyaq 60 Essence 450–455 km und 15,0–15,2 kWh/100 km (hier jeweils der günstigste Wert).",
+     "url": "https://www.skoda-auto.de/modelle/enyaq/enyaq"
+    },
+    {
+     "text": "Enyaq Coupé: ab 48.990 € (Coupé 60 Selection); Coupé 85 mit 561–590 km die größte Reichweite der Enyaq-Familie (ab 53.690 €). Kofferraum Coupé 570 l.",
+     "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+    },
+    {
+     "text": "Batterie Enyaq 60: 61 kWh brutto / 58 kWh netto, DC 10–80 % ca. 26 Min. bei max. 105 kW; Enyaq 85: 82/77 kWh, 29 Min. bei max. 165 kW. Kofferraum 585 l bis Hutablage, 1.710 l umgeklappt.",
+     "url": "https://enyaq-katalog.skoda-kontakt.de/"
+    },
+    {
+     "text": "Škoda wirbt mit der staatlichen E-Auto-Förderung von bis zu 6.000 € für Privatpersonen (rückwirkend für Erstzulassungen ab 1.1.2026, einkommensabhängig).",
+     "url": "https://www.skoda-auto.de/modelle/enyaq/enyaq"
+    }
+   ]
+  },
+  {
+   "id": "bmw-ix1",
+   "marke": "BMW",
+   "name": "iX1",
+   "segment": "suv",
+   "kba": 23484,
+   "rang": 5,
+   "version": "iX1 eDrive20",
+   "preis": 49400,
+   "wltp": 516,
+   "akku": 65.2,
+   "akku_art": "netto",
+   "verbrauch": 14.2,
+   "dc_kw": 130,
+   "dc_option_kw": null,
+   "dc_min": 29,
+   "ac_kw": 11,
+   "kw": 150,
+   "antrieb": "FWD",
+   "laenge": 4500,
+   "kofferraum": 490,
+   "sitze": null,
+   "max_version": "iX1 eDrive20",
+   "max_preis": 49400,
+   "max_wltp": 516,
+   "quellen": [
+    {
+     "feld": "preis,leistung_kw,reichweite_max",
+     "url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmw-x1.pdf.coredownload.inline.pdf",
+     "titel": "BMW X1 Preisliste (Fahrzeugpreise), November 2026",
+     "stand": "Ausgabe 2, 11.11.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,kofferraum_l,laenge_mm",
+     "url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmw-x1.pdf.coredownload.inline.pdf",
+     "titel": "BMW X1 Preisliste, Kapitel Technische Werte und Technische Maßzeichnung",
+     "stand": "Ausgabe 2, 11.11.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/bmw-ix1.webp",
+    "breite": 1000,
+    "hoehe": 544,
+    "alt": {
+     "de": "BMW iX1 in Weiß, Ansicht schräg von vorn",
+     "en": "White BMW iX1, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:BMW_iX1_xDrive30_%28U11%29_%E2%80%93_f_05052024.jpg",
+    "jahr": "2024"
+   },
+   "hinweise": [
+    {
+     "text": "WLTP bei individueller Konfiguration: eDrive20 460-516 km und 16,0-14,2 kWh/100 km (eingetragen: Höchstreichweite, niedrigster Verbrauch); Pflichtangabe auf der Preisseite 16,0-15,9 kWh/100 km. xDrive30 (56.600 EUR) 430-469 km, also hat der Einstieg auch die grösste Reichweite.",
+     "url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmw-x1.pdf.coredownload.inline.pdf"
+    },
+    {
+     "text": "Widerspruch: die FAQ der Modellseite nennt 'iX1 eDrive20 startet bei 48.800 EUR (UVP, Modelljahr 2026)', die Preisliste Ausgabe 2 vom 11.11.2026 nennt 49.400 EUR. Massgeblich ist die Preisliste.",
+     "url": "https://www.bmw.de/de/neufahrzeuge/bmw-i/ix1/bmw-ix1.html"
+    },
+    {
+     "text": "AC-Laden 11 kW Serie, 22 kW als Sonderausstattung (Fussnote 'Serienausstattung/Sonderausstattung'); AC 0-100 % 3:45 h.",
+     "url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmw-x1.pdf.coredownload.inline.pdf"
+    }
+   ]
+  },
+  {
+   "id": "tesla-model-3",
+   "marke": "Tesla",
+   "name": "Model 3",
+   "segment": "limousine",
+   "kba": 17175,
+   "rang": 6,
+   "version": "Model 3 (Standard) Hinterradantrieb",
+   "preis": 36990,
+   "wltp": 572,
+   "akku": 60.0,
+   "akku_art": "netto",
+   "verbrauch": 12.2,
+   "dc_kw": 175,
+   "dc_option_kw": null,
+   "dc_min": 24,
+   "ac_kw": 11.0,
+   "kw": 208,
+   "antrieb": "RWD",
+   "laenge": 4720,
+   "kofferraum": 594,
+   "sitze": 5,
+   "max_version": "Model 3 Premium Hinterradantrieb",
+   "max_preis": 44990,
+   "max_wltp": 750,
+   "quellen": [
+    {
+     "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347729/",
+     "titel": "Tesla Model 3 (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347730/",
+     "titel": "Tesla Model 3 Premium (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    },
+    {
+     "feld": "Versionsliste (Einstieg = guenstigste aktuelle Version)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/",
+     "titel": "Tesla Model 3 1. Generation (1. Facelift): Technische Daten, Preise | ADAC",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/tesla-model-3.webp",
+    "breite": 1000,
+    "hoehe": 505,
+    "alt": {
+     "de": "Tesla Model 3 in Weiß, Ansicht schräg von vorn",
+     "en": "White Tesla Model 3, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_%28Facelift%29_%E2%80%93_f_30082026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Preisaenderung laut ADAC: Basis-Model 3 kostete 41.990 EUR (10/25-12/25), seit 12/2025 36.990 EUR; aktuelle Versionen: Premium RWD 44.990 EUR (750 km), Premium AWD 49.990 EUR (660 km), Performance AWD 58.490 EUR (600 km).",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/"
+    }
+   ]
+  },
+  {
+   "id": "cupra-tavascan",
+   "marke": "Cupra",
+   "name": "Tavascan",
+   "segment": "suv",
+   "kba": 15692,
+   "rang": 7,
+   "version": "Tavascan 140 kW (190 PS) 58 kWh",
+   "preis": 49900,
+   "wltp": 441,
+   "akku": 58,
+   "akku_art": "netto",
+   "verbrauch": 15.4,
+   "dc_kw": null,
+   "dc_option_kw": null,
+   "dc_min": 26,
+   "ac_kw": 11,
+   "kw": 140,
+   "antrieb": "RWD",
+   "laenge": 4644,
+   "kofferraum": 540,
+   "sitze": 5,
+   "max_version": "Tavascan Endurance 210 kW (286 PS) 77 kWh",
+   "max_preis": 54400,
+   "max_wltp": 557,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis,einstieg.batterie_kwh,einstieg.batterie_art,einstieg.sitze,einstieg.leistung_kw,einstieg.antrieb,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.wltp_km,einstieg.laenge_mm,einstieg.kofferraum_l,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Tavascan_doppel_cars-models-pricelist-KR1-NA.pdf",
+     "titel": "CUPRA Tavascan Preisliste (58/61 kWh, 49.900 € inkl. 19 % MwSt., 5/5, Heckantrieb, Ladedauer DC 105 kW 10-80 % 00:26 h, AC 11 kW, WLTP 403–441 km, Länge 4.644 mm, Gepäckraum 540 l; 210 kW/77 kWh 54.400 €, 472–557 km)",
+     "stand": "02. Oktober 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "einstieg.preis,einstieg.verbrauch_kwh_100,reichweite_max.preis",
+     "url": "https://www.cupra.com/de-de/fahrzeuge/tavascan",
+     "titel": "CUPRA Tavascan – Modellseite (Ab 49.900 €; Leasingbeispiel Tavascan 140 kW 58 kWh: 15,4 kWh/100 km; Endurance ab 54.400 €)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/cupra-tavascan.webp",
+    "breite": 1000,
+    "hoehe": 507,
+    "alt": {
+     "de": "Cupra Tavascan in Grau, Ansicht schräg von vorn",
+     "en": "Grey Cupra Tavascan, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Cupra_Tavascan_Endurance_%E2%80%93_f_18042026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Neue Einstiegsversion Tavascan 140 kW / 58 kWh (LFP-Batterie, Heckantrieb) ab 49.900 €; VZ 4Drive (250 kW, Allrad) ab 58.950 €.",
+     "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Tavascan_doppel_cars-models-pricelist-KR1-NA.pdf"
+    },
+    {
+     "text": "Modellseite nennt im Fußnotentext beim Endurance teils '140 kW 58 kWh' bzw. '79 kWh'; die Preisliste (Stand 02.10.2026) führt Endurance mit 210 kW / 77 kWh netto – Preisliste übernommen.",
+     "url": "https://www.cupra.com/de-de/fahrzeuge/tavascan"
+    },
+    {
+     "text": "WLTP-Reichweite Einstieg in der Preisliste als Spanne 403–441 km je Ausstattung; hier der Höchstwert.",
+     "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Tavascan_doppel_cars-models-pricelist-KR1-NA.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cupra-born",
+   "marke": "Cupra",
+   "name": "Born",
+   "segment": "kompakt",
+   "kba": 15666,
+   "rang": 8,
+   "version": "Born 140 kW (190 PS) 58 kWh",
+   "preis": 39990,
+   "wltp": 484,
+   "akku": 58,
+   "akku_art": "netto",
+   "verbrauch": 14.3,
+   "dc_kw": 105,
+   "dc_option_kw": null,
+   "dc_min": 26,
+   "ac_kw": 11,
+   "kw": 140,
+   "antrieb": "RWD",
+   "laenge": 4336,
+   "kofferraum": 385,
+   "sitze": 5,
+   "max_version": "Born VZ 240 kW (326 PS) 79 kWh",
+   "max_preis": 50990,
+   "max_wltp": 630,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis,einstieg.batterie_kwh,einstieg.batterie_art,einstieg.sitze,einstieg.leistung_kw,einstieg.antrieb,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.wltp_km,einstieg.laenge_mm,einstieg.kofferraum_l,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Born_doppel_cars-models-pricelist-K11-NA.pdf",
+     "titel": "CUPRA Born Preisliste (58/61 kWh netto/brutto, 39.990 € inkl. 19 % MwSt., Türen/Sitze 5/5, Heckantrieb, max. DC 105 kW, 10-80 % 00:26 h, AC 11 kW, WLTP 414–484 km, Länge 4.336 mm, Gepäckraum 385 l; VZ 50.990 €, 553–630 km)",
+     "stand": "30. Juli 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "einstieg.preis,einstieg.wltp_km,einstieg.verbrauch_kwh_100",
+     "url": "https://www.cupra.com/de-de/fahrzeuge/born",
+     "titel": "Neuer CUPRA Born 2026 – Modellseite (Ab 39.990 €; EAER 484 km; 14,3 kWh/100 km)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/cupra-born.webp",
+    "breite": 1000,
+    "hoehe": 603,
+    "alt": {
+     "de": "Cupra Born in Grau, Ansicht schräg von vorn",
+     "en": "Grey Cupra Born, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:2026_Cupra_Born_IMG_7683.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Born wurde 2026 überarbeitet ('Neuer CUPRA Born 2026': neue Front, 10,25-Zoll-Cockpit). Preisliste trägt 'Stand: 30. Juli 2026'; Website-Preise am 2026-12-12 identisch.",
+     "url": "https://www.cupra.com/de-de/fahrzeuge/born"
+    },
+    {
+     "text": "Born Endurance (170 kW, 79 kWh) ab 45.990 € mit bis zu 627 km fast gleiche Reichweite wie VZ (630 km laut Preisliste, 629 km EAER laut Website).",
+     "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Born_doppel_cars-models-pricelist-K11-NA.pdf"
+    },
+    {
+     "text": "WLTP-Reichweite Einstieg in der Preisliste als Spanne 414–484 km je Ausstattung; 484 km = Website-Angabe.",
+     "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Born_doppel_cars-models-pricelist-K11-NA.pdf"
+    }
+   ]
+  },
+  {
+   "id": "citroen-e-c3",
+   "marke": "Citroën",
+   "name": "ë-C3",
+   "segment": "klein",
+   "kba": 14761,
+   "rang": 9,
+   "version": "ë-C3 YOU Elektromotor 113 Urban-Range",
+   "preis": 20140,
+   "wltp": 215,
+   "akku": 29.3,
+   "akku_art": "netto",
+   "verbrauch": 16.5,
+   "dc_kw": null,
+   "dc_option_kw": 30,
+   "dc_min": null,
+   "ac_kw": 7.4,
+   "kw": 83,
+   "antrieb": "FWD",
+   "laenge": 4015,
+   "kofferraum": 400,
+   "sitze": 5,
+   "max_version": "ë-C3 YOU Elektromotor 113 Standard-Range",
+   "max_preis": 23450,
+   "max_wltp": 322,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/11-26/Preisliste_C3_10.11.2026.pdf",
+     "titel": "Der Citroën ë-C3 Electric & C3 – Preise & Ausstattungen",
+     "stand": "10. November 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "preis,batterie_kwh,batterie_art",
+     "url": "https://www.citroen.de/modelle/e-C3.html",
+     "titel": "Citroën ë-C3: Moderner Elektro Kleinwagen | Citroën DE",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/citroen-e-c3.webp",
+    "breite": 1000,
+    "hoehe": 672,
+    "alt": {
+     "de": "Citroën ë-C3 in Rot, Ansicht schräg von vorn",
+     "en": "Red Citroën ë-C3, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Citroen_%C3%AB-C3_DSC_2950.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "WLTP als Spanne angegeben: Urban-Range 205-215 km, Standard-Range 310-322 km (je nach Ausstattung); Verbrauch 16,5-17,2 bzw. 16,7-17,3 kWh/100 km. Hier jeweils der Höchstwert bzw. untere Verbrauchswert.",
+     "url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/11-26/Preisliste_C3_10.11.2026.pdf"
+    },
+    {
+     "text": "Urban-Range: DC 'nicht verfügbar' serienmäßig, DC bis 30 kW als Option (500 €, nicht mit 11-kW-OBC kombinierbar); 11-kW-OBC 400 €. Standard-Range: DC 100 kW serienmäßig, 20-80 % ca. 26 Min.",
+     "url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/11-26/Preisliste_C3_10.11.2026.pdf"
+    },
+    {
+     "text": "Leistung: Preisseite 83 kW (113 PS), Technische Daten 84 kW (113 PS).",
+     "url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/11-26/Preisliste_C3_10.11.2026.pdf"
+    },
+    {
+     "text": "Kofferraum 400 l (Technische Daten); Modellseite nennt 310 l unter der Hutablage.",
+     "url": "https://www.citroen.de/modelle/e-C3.html"
+    },
+    {
+     "text": "Citroën-Aktion bis 31.12.2026: 3.000 € garantierte Förderprämie für alle Privatkunden, bei höherer staatlicher Förderberechtigung Differenz bis max. weitere 3.000 €; Modellseite wirbt 'ab 17.140 €'.",
+     "url": "https://www.citroen.de/modelle/e-C3.html"
+    },
+    {
+     "text": "Modellseite nennt abweichende Reichweiten (212/215 km bzw. 320-328 km); Preisliste vom 10.11.2026 maßgeblich.",
+     "url": "https://www.citroen.de/modelle/e-C3.html"
+    }
+   ]
+  },
+  {
+   "id": "hyundai-inster",
+   "marke": "Hyundai",
+   "name": "INSTER",
+   "segment": "klein",
+   "kba": 12729,
+   "rang": 10,
+   "version": "INSTER Select 42 kWh, 71 kW (97 PS)",
+   "preis": 24650,
+   "wltp": 327,
+   "akku": 42,
+   "akku_art": null,
+   "verbrauch": 14.3,
+   "dc_kw": 73,
+   "dc_option_kw": null,
+   "dc_min": 30,
+   "ac_kw": 11,
+   "kw": 71,
+   "antrieb": "FWD",
+   "laenge": 3825,
+   "kofferraum": 280,
+   "sitze": 4,
+   "max_version": "INSTER Select 49 kWh, 85 kW (115 PS), 15-Zoll-Felgen",
+   "max_preis": 26150,
+   "max_wltp": 370,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,batterie_kwh,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/hyundai-inster-preislistepdf",
+     "titel": "Preise und Ausstattung Hyundai INSTER",
+     "stand": "November 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "preis,wltp_km,verbrauch_kwh_100,sitze",
+     "url": "https://www.hyundai.com/de/de/modelle/inster.html",
+     "titel": "Hyundai INSTER (Modellseite)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "dc_10_80_min,laenge_mm",
+     "url": "https://www.hyundai.com/de/de/modelle/inster/technische-daten-und-downloads.html",
+     "titel": "Hyundai INSTER – Technische Daten & Downloads",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/hyundai-inster.webp",
+    "breite": 1000,
+    "hoehe": 593,
+    "alt": {
+     "de": "Hyundai Inster in Orange, Ansicht schräg von vorn",
+     "en": "Orange Hyundai Inster, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Hyundai_Inster_Prime_%E2%80%93_f_14022026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Select-Preis mit Zusatz 'Nur bei teilnehmenden Hyundai Händlern, Preis auf Anfrage und nur solange der Vorrat reicht' – nächste frei bestellbare Stufe: Trend 42 kWh 26.650 €.",
+     "url": "https://www.hyundai.com/de/de/modelle/inster.html"
+    },
+    {
+     "text": "DC 10-80 % ca. 30 Min. gilt an 350-kW-Säule; an 50-kW-Säule ca. 55 Min., an 100-kW-Säule ca. 39 Min. (Höchstleistung 73 kW bei 42 kWh, 85 kW bei 49 kWh).",
+     "url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/hyundai-inster-preislistepdf"
+    },
+    {
+     "text": "370 km gilt für 49 kWh mit 15-Zoll-Felgen; mit 17-Zoll-Felgen und INSTER Cross 360 km. Webseite nennt 370 km ausdrücklich für den Trend mit 15-Zoll-Leichtmetallfelgen.",
+     "url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/hyundai-inster-preislistepdf"
+    },
+    {
+     "text": "Neue Ausstattungslinie INSTER Lounge (49 kWh, 29.850 €) in der Preisliste November 2026.",
+     "url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/hyundai-inster-preislistepdf"
+    },
+    {
+     "text": "Kofferraum Select 280 l; Trend und höher 238-351 l (verschiebbare Rückbank).",
+     "url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/hyundai-inster-preislistepdf"
+    }
+   ]
+  },
+  {
+   "id": "ford-explorer",
+   "marke": "Ford",
+   "name": "Explorer",
+   "segment": "suv",
+   "kba": 11055,
+   "rang": 11,
+   "version": "Explorer Style Standard Range RWD (58 kWh)",
+   "preis": 39900,
+   "wltp": 436,
+   "akku": 58,
+   "akku_art": "netto",
+   "verbrauch": 15.5,
+   "dc_kw": 105,
+   "dc_option_kw": null,
+   "dc_min": 26,
+   "ac_kw": 11,
+   "kw": 140,
+   "antrieb": "RWD",
+   "laenge": 4468,
+   "kofferraum": 472,
+   "sitze": null,
+   "max_version": "Explorer Select Extended Range RWD (79 kWh)",
+   "max_preis": 49900,
+   "max_wltp": 607,
+   "quellen": [
+    {
+     "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,leistung_kw,antrieb,reichweite_max",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+     "titel": "Der vollelektrische Ford Explorer, Preisliste DE2026 1120FordExplorer",
+     "stand": "Gültig ab 20.11.2026 (Stand bei Erstellung 20.11.2026)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "batterie_kwh,batterie_art,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,wltp_km,verbrauch_kwh_100",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Technische_Daten_Ford_Explorer_MY27.75_zur_Preisliste_vom_20.11.2026s.pdf",
+     "titel": "Technische Daten Ford Explorer MY27.75 per 20.11.2026",
+     "stand": "20.11.2026",
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/ford-explorer.webp",
+    "breite": 1000,
+    "hoehe": 610,
+    "alt": {
+     "de": "Ford Explorer Elektro in Hellblau, Ansicht schräg von vorn",
+     "en": "Light blue Ford Explorer EV, front three-quarter view"
+    },
+    "autor": "Mr.choppers",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:2024_Ford_Explorer_in_Arctic_Blue_Metallic,_front_left.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "WLTP-Werte sind Spannen je nach Ausstattung: Style Standard Range 405-436 km und 16,4-15,5 kWh/100 km; eingetragen sind der Höchstwert der Reichweite und der niedrigste Verbrauch. Select Extended Range RWD 574-607 km.",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf"
+    },
+    {
+     "text": "Neue Preisliste gültig ab 20.11.2026 (MY27.75): Style 58 kWh bleibt bei 39.900 EUR, Select Extended Range RWD steigt von 48.900 auf 49.900 EUR, AWD von 52.900 auf 53.900 EUR gegenüber der Preisliste vom 13.07.2026.",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/PL_Ford_Explorer_g%C3%BCltig_ab_01.04.2026_Bestellnummer_DE20260121_final_s.pdf"
+    },
+    {
+     "text": "Standard Range nutzt eine LFP-Batterie (58 kWh nutzbar), Extended Range NMC. AC-Laden 10-80 % an 11-kW-Wallbox 4:33 h (Standard Range).",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Technische_Daten_Ford_Explorer_MY27.75_zur_Preisliste_vom_20.11.2026s.pdf"
+    },
+    {
+     "text": "Kofferraum: 472 l bis Rücksitzoberkante, 532 l dachhoch bis 2. Sitzreihe, 1.460 l dachhoch bis Vordersitze (ISO 3832). Länge 4.468 mm ohne Anhängevorrichtung.",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Technische_Daten_Ford_Explorer_MY27.75_zur_Preisliste_vom_20.11.2026s.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dacia-spring",
+   "marke": "Dacia",
+   "name": "Spring",
+   "segment": "klein",
+   "kba": 10810,
+   "rang": 12,
+   "version": "Spring Expression electric 80",
+   "preis": 17900,
+   "wltp": 246,
+   "akku": 27.5,
+   "akku_art": "netto",
+   "verbrauch": 12.9,
+   "dc_kw": null,
+   "dc_option_kw": 50,
+   "dc_min": null,
+   "ac_kw": 6.6,
+   "kw": 60,
+   "antrieb": "FWD",
+   "laenge": 3855,
+   "kofferraum": 337,
+   "sitze": 4,
+   "max_version": "Spring Journey electric 80",
+   "max_preis": 19400,
+   "max_wltp": 246,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,leistung_kw,verbrauch_kwh_100,ac_kw,dc_kw,antrieb,laenge_mm,kofferraum_l,sitze",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring/ausstattungsmerkmale-vergleichen.html",
+     "titel": "Ausstattungsmerkmale der Versionen vergleichen – Neuer Dacia Spring – Dacia",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "preis,version",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring/preise-und-versionen.html",
+     "titel": "Neuer Dacia Spring – Preise und Versionen – Dacia",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring/preise-und-versionen.html?gradeCode=ENS_MDL2P1SERIELIM2",
+     "titel": "Neuer Dacia Spring – Preise und Versionen – Dacia (Journey)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "dc_kw",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring/ladeloesungen.html",
+     "titel": "Neuer Dacia Spring – Lademöglichkeiten und Ladezeiten – Dacia",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "batterie_kwh,batterie_art",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/spring/2generation/352644/",
+     "titel": "ADAC Autokatalog: Dacia Spring electric 80 Expression (ab 12/26)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    },
+    {
+     "feld": "generation",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/spring/2generation/",
+     "titel": "ADAC Autokatalog: Dacia Spring 2. Generation",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/dacia-spring.webp",
+    "breite": 1000,
+    "hoehe": 660,
+    "alt": {
+     "de": "Dacia Spring in Silber, Ansicht schräg von vorn",
+     "en": "Silver Dacia Spring, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Dacia_Spring_%28Facelift%29_%E2%80%93_f_08022026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Neue Generation ('neuer Spring', 'Made in Europe', auf neuester Renault-Plattform); ADAC führt sie als 2. Generation, Versionen 'ab 12/26'.",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/spring/2generation/"
+    },
+    {
+     "text": "Modellseite wirbt mit 'bis zu 250 km' (Fußnote: Journey), die Versionsseiten nennen für Expression und Journey jeweils 246 km WLTP.",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring.html"
+    },
+    {
+     "text": "DC-Schnellladen (CCS, 50 kW, 15-80 % ca. 28 Min.) und 11-kW-AC nur mit optionalem Power-Paket; serienmäßig 6,6 kW AC.",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring/ladeloesungen.html"
+    },
+    {
+     "text": "Kofferraum 337 l ohne Kofferraumabdeckung (Journey 325 l); nach VDA-Norm 245 l.",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring.html"
+    },
+    {
+     "text": "Dacia wirbt mit 'ab 11.900 €' = UPE 17.900 € minus bis zu 6.000 € staatliche Elektroprämie (einkommensabhängig, kein Rechtsanspruch).",
+     "url": "https://www.dacia.de/hybrid-und-elektromodelle/spring.html"
+    }
+   ]
+  },
+  {
+   "id": "fiat-500e",
+   "marke": "Fiat",
+   "name": "500 Elektro",
+   "segment": "klein",
+   "kba": 9793,
+   "rang": 13,
+   "version": "500 Elektro Pop Limousine 23,8 kWh (21 kWh netto), 70 kW",
+   "preis": 25990,
+   "wltp": 190,
+   "akku": 21,
+   "akku_art": "netto",
+   "verbrauch": 13.0,
+   "dc_kw": 50,
+   "dc_option_kw": null,
+   "dc_min": null,
+   "ac_kw": null,
+   "kw": 70,
+   "antrieb": "FWD",
+   "laenge": 3632,
+   "kofferraum": 185,
+   "sitze": null,
+   "max_version": "500 Elektro Icon Limousine 42 kWh (37,3 kWh netto), 87 kW",
+   "max_preis": 32990,
+   "max_wltp": 331,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-500.pdf",
+     "titel": "Fiat 500 – Preise & Ausstattungen (Preisliste)",
+     "stand": "Oktober 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/fiat-500e.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Fiat 500e in Hellblau, Ansicht schräg von vorn",
+     "en": "Light blue Fiat 500e, front three-quarter view"
+    },
+    "autor": "Damian B Oh",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Fiat_500e_Type_332_Glacier_Blue_%281%29.jpg",
+    "jahr": "2023"
+   },
+   "hinweise": [
+    {
+     "text": "Brutto 23,8 kWh / netto 21 kWh (Einstieg); 42 kWh brutto / 37,3 kWh netto (große Batterie).",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-500.pdf"
+    },
+    {
+     "text": "Schnellladefunktion: 50 kW (23,8 kWh), 85 kW (42 kWh); Ladezeit 0-80 % ca. 30 Min. an 50-kW- bzw. 85-kW-Säule.",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-500.pdf"
+    },
+    {
+     "text": "42-kWh-WLTP je Variante 299-331 km (Pop Limousine 311-322 km; Icon & La Prima Limousine 322-331 km); Werbetext nennt 'bis zu 320 km'. Zuordnung der Spalten aus PDF-Text gelesen, vor Veröffentlichung prüfen.",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-500.pdf"
+    },
+    {
+     "text": "Der 500 ist wieder auch als Hybrid erhältlich (ab 19.990 €); der Elektro bleibt im Programm.",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-500.pdf"
+    }
+   ]
+  },
+  {
+   "id": "leapmotor-t03",
+   "marke": "Leapmotor",
+   "name": "T03",
+   "segment": "klein",
+   "kba": 9700,
+   "rang": 14,
+   "version": "T03 (einzige Version, 37,3 kWh LFP, 70 kW)",
+   "preis": 18900,
+   "wltp": 275,
+   "akku": 37.3,
+   "akku_art": null,
+   "verbrauch": 15.7,
+   "dc_kw": 45,
+   "dc_option_kw": null,
+   "dc_min": null,
+   "ac_kw": 6.6,
+   "kw": 70,
+   "antrieb": "FWD",
+   "laenge": 3620,
+   "kofferraum": 210,
+   "sitze": null,
+   "max_version": "T03 (einzige Version)",
+   "max_preis": 18900,
+   "max_wltp": 275,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,batterie_kwh,verbrauch_kwh_100,dc_kw,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/t03-documents/t03_brochure_de.pdf?sfvrsn=3af4aae0_7&sf_site_temp=true&sf_site=7c48222a-167e-4267-808f-72b79b8fd325",
+     "titel": "Leapmotor T03 Broschüre (Preisliste T03)",
+     "stand": "01.12.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "preis,wltp_km,batterie_kwh,dc_kw,leistung_kw,verbrauch_kwh_100",
+     "url": "https://www.leapmotor.net/de-de/modelle/t03",
+     "titel": "Leapmotor T03 – Modellseite (leapmotor.net/de-de)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/leapmotor-t03.webp",
+    "breite": 1000,
+    "hoehe": 629,
+    "alt": {
+     "de": "Leapmotor T03 in Hellblau, Ansicht schräg von vorn",
+     "en": "Light blue Leapmotor T03, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_%E2%80%93_f_25052025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "DC-Ladezeit nur 30-80 % angegeben: ca. 36 Min. (max. 45 kW).",
+     "url": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/t03-documents/t03_brochure_de.pdf?sfvrsn=3af4aae0_7&sf_site_temp=true&sf_site=7c48222a-167e-4267-808f-72b79b8fd325"
+    },
+    {
+     "text": "Nur eine Version; Optionen zwischen 0 und 600 € laut Preisliste.",
+     "url": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/t03-documents/t03_brochure_de.pdf?sfvrsn=3af4aae0_7&sf_site_temp=true&sf_site=7c48222a-167e-4267-808f-72b79b8fd325"
+    },
+    {
+     "text": "Leasingaktion bis 31.12.2026 (ab 49 € mtl. mit 4.800 € Sonderzahlung bzw. ab 175 € ohne Anzahlung).",
+     "url": "https://www.leapmotor.net/de-de/modelle/t03"
+    }
+   ]
+  },
+  {
+   "id": "kia-ev3",
+   "marke": "Kia",
+   "name": "EV3",
+   "segment": "suv",
+   "kba": 9302,
+   "rang": 15,
+   "version": "Air 58,3 kWh, 150 kW, Frontantrieb (17-Zoll)",
+   "preis": 36190,
+   "wltp": 436,
+   "akku": 58.3,
+   "akku_art": null,
+   "verbrauch": 14.9,
+   "dc_kw": 101,
+   "dc_option_kw": null,
+   "dc_min": 29,
+   "ac_kw": 11,
+   "kw": 150,
+   "antrieb": "FWD",
+   "laenge": 4300,
+   "kofferraum": 460,
+   "sitze": 5,
+   "max_version": "Air 81,4 kWh, 150 kW, Frontantrieb (17-Zoll)",
+   "max_preis": 41590,
+   "max_wltp": 605,
+   "quellen": [
+    {
+     "feld": "preis,wltp_km,verbrauch_kwh_100,reichweite_max (S. 4 Preistabelle, UVP inkl. 19 % MwSt.)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+     "titel": "Der Kia EV3. Preise / Daten (Preisliste)",
+     "stand": "1. Oktober 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "batterie_kwh,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb (S. 13 Technische Daten)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+     "titel": "Der Kia EV3. Preise / Daten (Preisliste)",
+     "stand": "1. Oktober 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "laenge_mm,kofferraum_l,sitze (S. 14 Technische Daten; Länge 4.300 mm, GT-Line 4.310 mm; Kofferraum 460 l FWD nach VDA inkl. doppeltem Boden)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+     "titel": "Der Kia EV3. Preise / Daten (Preisliste)",
+     "stand": "1. Oktober 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/kia-ev3.webp",
+    "breite": 1000,
+    "hoehe": 645,
+    "alt": {
+     "de": "Kia EV3 in Grau, Ansicht schräg von vorn",
+     "en": "Grey Kia EV3, front three-quarter view"
+    },
+    "autor": "Alexander-93",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Kia_EV3_Auto_Zuerich_2024_DSC_6466.jpg",
+    "jahr": "2024"
+   },
+   "hinweise": [
+    {
+     "text": "Preisliste Modelljahr 2027 (Stand 1. Oktober 2026) führt zusätzlich eine Allradversion 81,4 kWh, 195 kW (Earth ab 47.080 €, GT-Line ab 51.390 €; WLTP 572 km). Der EV3 GT hat eine eigene Preisliste.",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
+    },
+    {
+     "text": "Reichweite und Verbrauch hängen von der Felgengröße ab: 58,3 kWh 436 km (17\") / 414 km (19\"); 81,4 kWh 605 km (17\") / 563 km (19\"). AC 22 kW optional.",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
+    }
+   ]
+  },
+  {
+   "id": "renault-5",
+   "marke": "Renault",
+   "name": "5 E-Tech elektrisch",
+   "segment": "klein",
+   "kba": 9116,
+   "rang": 16,
+   "version": "Evolution E-Tech elektrisch 120 Urban Range (40 kWh)",
+   "preis": 26490,
+   "wltp": 317,
+   "akku": 40,
+   "akku_art": "netto",
+   "verbrauch": 14.4,
+   "dc_kw": 80,
+   "dc_option_kw": null,
+   "dc_min": null,
+   "ac_kw": 11,
+   "kw": 90,
+   "antrieb": "FWD",
+   "laenge": 3922,
+   "kofferraum": 326,
+   "sitze": 5,
+   "max_version": "Evolution E-Tech elektrisch 150 Comfort Range (52 kWh)",
+   "max_preis": 29490,
+   "max_wltp": 417,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,leistung_kw,ac_kw,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/preise-versionen.html",
+     "titel": "Preise und Versionen – Renault 5 E-Tech elektrisch",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "batterie_kwh,verbrauch_kwh_100,antrieb,laenge_mm,kofferraum_l,sitze,wltp_km,preis",
+     "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/technische-daten.html",
+     "titel": "Technische Date – Der Renault 5 E-Tech elektrisch",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "dc_kw,batterie_art",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r5/iii/335656/",
+     "titel": "ADAC Autokatalog: Renault R5 E-Tech Electric 120 Urban Range (40 kWh) Evolution",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/renault-5.webp",
+    "breite": 1000,
+    "hoehe": 549,
+    "alt": {
+     "de": "Renault 5 E-Tech Electric in Gelb, Ansicht schräg von vorn",
+     "en": "Yellow Renault 5 E-Tech Electric, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_120_Urban_Range_Evolution_%E2%80%93_f_18042025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Renault nennt mehrere Maximalreichweiten: 417 km (Versionsseite, Comfort Range), 'bis zu 424 km' (Modellseite/Seitentitel), 'bis zu 430 km' (Seite Reichweite und Aufladen).",
+     "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26.html"
+    },
+    {
+     "text": "Motorisierung 95 Urban Range (40 kWh) angekündigt, 'noch nicht zum Verkauf angeboten'; könnte künftig neue Einstiegsversion werden.",
+     "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/technische-daten.html"
+    },
+    {
+     "text": "Renault gibt DC-Laden als 15-80 % in ca. 30 Min. an, nicht 10-80 %.",
+     "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/reichweite-und-aufladen.html"
+    },
+    {
+     "text": "Bis zu 6.000 € staatliche Elektroprämie (einkommensabhängig, kein Rechtsanspruch) laut Renault-Seite.",
+     "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/preise-versionen.html"
+    }
+   ]
+  },
+  {
+   "id": "kia-ev2",
+   "marke": "Kia",
+   "name": "EV2",
+   "segment": "suv",
+   "kba": 8046,
+   "rang": 17,
+   "version": "Light 4-Sitzer 42,2 kWh, 108 kW, Frontantrieb (16-Zoll)",
+   "preis": 26600,
+   "wltp": 317,
+   "akku": 42.2,
+   "akku_art": null,
+   "verbrauch": 15.1,
+   "dc_kw": null,
+   "dc_option_kw": null,
+   "dc_min": 29,
+   "ac_kw": 11,
+   "kw": 108,
+   "antrieb": "FWD",
+   "laenge": 4060,
+   "kofferraum": 362,
+   "sitze": 4,
+   "max_version": "Air 5-Sitzer 61,0 kWh, 99,5 kW, Frontantrieb (16-Zoll)",
+   "max_preis": 33490,
+   "max_wltp": 453,
+   "quellen": [
+    {
+     "feld": "preis,wltp_km,verbrauch_kwh_100,leistung_kw,sitze,reichweite_max (Preistabelle je Version und Sitzzahl)",
+     "url": "https://www.kia.com/de/modelle/ev2/technische-daten/",
+     "titel": "Kia EV2 – Technische Daten",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "preis (S. 2 'ab € 26.600,00'),dc_10_80_min,ac_kw,batterie_kwh,leistung_kw,antrieb (S. 14 Technische Daten, als Bild gelesen da Textebene fehlerhaft)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV2-Preisliste.pdf",
+     "titel": "Der Kia EV2. Preise/Daten (Preisliste)",
+     "stand": "12. November 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "laenge_mm,kofferraum_l,sitze,wltp_km (S. 15 Technische Daten, als Bild gelesen; Kofferraum 362 l = 4-Sitzer mit starrer Rücksitzbank und 5-Sitzer, 403 l mit verschiebbarer Rücksitzbank P2-Paket)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV2-Preisliste.pdf",
+     "titel": "Der Kia EV2. Preise/Daten (Preisliste)",
+     "stand": "12. November 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/kia-ev2.webp",
+    "breite": 1000,
+    "hoehe": 667,
+    "alt": {
+     "de": "Kia EV2 in Hellblau, Ansicht schräg von vorn",
+     "en": "Light blue Kia EV2, front three-quarter view"
+    },
+    "autor": "Peżot",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Kia_EV2_front_Pozna%C5%84_Motor_Show_2026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Die Einstiegsversion Light ist ein 4-Sitzer; 5-Sitzer gibt es ab Air (42,2 kWh, 28.990 €). Light hat serienmäßig eine 60:40 umklappbare Rücksitzlehne (starre Rückbank, 362 l).",
+     "url": "https://www.kia.com/de/modelle/ev2/technische-daten/"
+    },
+    {
+     "text": "DC 10–80 %: 29 min (42,2 kWh) bzw. 30 min (61,0 kWh) mit maximaler Ladeleistung; AC 11 kW, 22 kW optional. Light hat keine Anhängelast-Freigabe (Fußnote 'gilt nicht für Light').",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV2-Preisliste.pdf"
+    }
+   ]
+  },
+  {
+   "id": "renault-twingo",
+   "marke": "Renault",
+   "name": "Twingo E-Tech elektrisch",
+   "segment": "klein",
+   "kba": 8008,
+   "rang": 18,
+   "version": "Evolution 80 Urban Range (27,5 kWh)",
+   "preis": 19990,
+   "wltp": 251,
+   "akku": 27.5,
+   "akku_art": "netto",
+   "verbrauch": 12.8,
+   "dc_kw": null,
+   "dc_option_kw": 50,
+   "dc_min": null,
+   "ac_kw": 6.6,
+   "kw": 60,
+   "antrieb": "FWD",
+   "laenge": 3789,
+   "kofferraum": 305,
+   "sitze": 4,
+   "max_version": "Techno 80 Urban Range (27,5 kWh, einzige Batterie)",
+   "max_preis": 21590,
+   "max_wltp": 262,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,batterie_kwh,leistung_kw,verbrauch_kwh_100,antrieb,laenge_mm,kofferraum_l,sitze",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/technische-daten.html",
+     "titel": "Technische Daten zum Renault Twingo E-Tech elektrisch",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "preis,version",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/preise-versionen.html",
+     "titel": "Preise, Ausführungen und Versionen des Renault Twingo",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "dc_kw,ac_kw",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/reichweite-ladeloesungen.html",
+     "titel": "Aufladen und Reichweite – Renault Twingo E-Tech elektrisch",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "reichweite_max.wltp_km",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch.html",
+     "titel": "Renault Twingo: der 5-türige elektrische Kompakte",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "batterie_art",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/twingo/iv/346600/",
+     "titel": "ADAC Autokatalog: Renault Twingo E-Tech Electric Evolution (ab 04/26)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/twingo/iv/346601/",
+     "titel": "ADAC Autokatalog: Renault Twingo E-Tech Electric Techno (ab 04/26)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/renault-twingo.webp",
+    "breite": 1000,
+    "hoehe": 732,
+    "alt": {
+     "de": "Renault Twingo E-Tech Electric in Rot, Ansicht schräg von vorn",
+     "en": "Red Renault Twingo E-Tech Electric, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Renault_Twingo_E-Tech_IMG_5910.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Neues Modell 2026, 2 Versionen bestellbar (Evolution, Techno), nur eine Batterie (27,5 kWh, 60 kW).",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch.html"
+    },
+    {
+     "text": "WLTP-Reichweite widersprüchlich: Technische Daten 251 km (Evolution), Modellseite 'bis zu 262 km', Ladeseite 'bis zu 263 km'; ADAC: Evolution 263 km, Techno 261 km. Vor Veröffentlichung prüfen.",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/technische-daten.html"
+    },
+    {
+     "text": "Laut Ladetabelle serienmäßig 6,6 kW AC, 11 kW AC und 50 kW DC optional; die Technische-Daten-Seite schreibt nur 'Bordladegerät DC: Ja'. DC 15-80 % ca. 28 Min.",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/reichweite-ladeloesungen.html"
+    },
+    {
+     "text": "Kofferraum 305 l (VDA) mit vorgeschobener Rückbank, bis zu 360 l.",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/abmessungen-und-innenraum.html"
+    },
+    {
+     "text": "Renault wirbt mit 'ab 13.990 €' = UPE 19.990 € minus 6.000 € staatliche Elektroprämie (einkommensabhängig).",
+     "url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch.html"
+    }
+   ]
+  },
+  {
+   "id": "volvo-ex30",
+   "marke": "Volvo",
+   "name": "EX30",
+   "segment": "suv",
+   "kba": 7714,
+   "rang": 19,
+   "version": "EX30 P3 Electric Essential",
+   "preis": 34990,
+   "wltp": 335,
+   "akku": 51,
+   "akku_art": "brutto",
+   "verbrauch": 17.2,
+   "dc_kw": null,
+   "dc_option_kw": null,
+   "dc_min": 26,
+   "ac_kw": 11,
+   "kw": 110,
+   "antrieb": "RWD",
+   "laenge": 4233,
+   "kofferraum": 318,
+   "sitze": 5,
+   "max_version": "EX30 P5 Long Range Electric",
+   "max_preis": 43490,
+   "max_wltp": 475,
+   "quellen": [
+    {
+     "feld": "preis,version",
+     "url": "https://www.volvocars.com/de/cars/ex30-electric/",
+     "titel": "Volvo EX30 (Modellseite, Volvo Car Deutschland)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze,reichweite_max",
+     "url": "https://www.volvocars.com/de/cars/ex30-electric/specifications/",
+     "titel": "Technische Daten EX30",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/volvo-ex30.webp",
+    "breite": 1000,
+    "hoehe": 669,
+    "alt": {
+     "de": "Volvo EX30 in Hellblau, Ansicht schräg von vorn",
+     "en": "Light blue Volvo EX30, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Volvo_EX30_DSC_2725.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Volvo kennzeichnet Reichweite, Leistung und Ladezeiten der Antriebe P3, P5, P5 Long Range und P8 als vorläufig: 'Die Fahrzeugzertifizierung steht noch aus.' Werte vor Veröffentlichung erneut prüfen.",
+     "url": "https://www.volvocars.com/de/cars/ex30-electric/"
+    },
+    {
+     "text": "Preise 'Erhältlich ab' je Antrieb: P3 34.990, P5 36.990, P5 Long Range 43.490, P8 AWD 53.990 EUR; je Ausstattung: Essential 34.990, Core 38.290, Plus 41.090, Ultra 50.790 EUR. Finanzierungsbeispiel P3 Essential mit 34.990 EUR Kaufpreis, gültig bis 31.12.2026.",
+     "url": "https://www.volvocars.com/de/cars/ex30-electric/"
+    },
+    {
+     "text": "Kofferraum 318 l hinter 2. Sitzreihe (400 l maximal dachhoch), 7 l Frunk. 11-kW- und 22-kW-Bordlader in der Ausstattungsliste (22 kW vermutlich Option, je Version nicht zuordenbar).",
+     "url": "https://www.volvocars.com/de/cars/ex30-electric/specifications/"
+    },
+    {
+     "text": "Ladezeit 10-80 % für P3 mit 26 min an 'DC 150kW' angegeben, der Erläuterungstext spricht von einer 175-kW-Station: uneinheitlich.",
+     "url": "https://www.volvocars.com/de/cars/ex30-electric/"
+    }
+   ]
+  },
+  {
+   "id": "opel-corsa",
+   "marke": "Opel",
+   "name": "Corsa Electric",
+   "segment": "klein",
+   "kba": 7473,
+   "rang": 20,
+   "version": "Start 46 (49) kWh, 100 kW (136 PS)",
+   "preis": 29990,
+   "wltp": 357,
+   "akku": 46,
+   "akku_art": "netto",
+   "verbrauch": 16.2,
+   "dc_kw": null,
+   "dc_option_kw": null,
+   "dc_min": null,
+   "ac_kw": 7.4,
+   "kw": 100,
+   "antrieb": "FWD",
+   "laenge": 4061,
+   "kofferraum": 267,
+   "sitze": null,
+   "max_version": "Start 51 (54) kWh, 115 kW (156 PS)",
+   "max_preis": 31490,
+   "max_wltp": 429,
+   "quellen": [
+    {
+     "feld": "preis,verbrauch_kwh_100,batterie_kwh,batterie_art,reichweite_max.preis (S. 2 Preise, als Bild gelesen; 'Batteriekapazität in kWh, netto (brutto)')",
+     "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf",
+     "titel": "Preis- und Ausstattungsübersicht OPEL CORSA (Benzin, Hybrid, Electric)",
+     "stand": "1. Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "wltp_km,leistung_kw,antrieb,reichweite_max.wltp_km (S. 26 Opel Corsa Electric – Technische Daten)",
+     "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf",
+     "titel": "Preis- und Ausstattungsübersicht OPEL CORSA (Benzin, Hybrid, Electric)",
+     "stand": "1. Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "ac_kw (S. 18 Optionen: LZ02 Onboard-Charger 1-phasig 7,4 kW Serie für 100-kW-Motor; LZ04 3-phasig 11 kW für 750 € nur ab Edition)",
+     "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf",
+     "titel": "Preis- und Ausstattungsübersicht OPEL CORSA (Benzin, Hybrid, Electric)",
+     "stand": "1. Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "laenge_mm,kofferraum_l (S. 27; Gepäckraum Electric 267–1.042 l)",
+     "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf",
+     "titel": "Preis- und Ausstattungsübersicht OPEL CORSA (Benzin, Hybrid, Electric)",
+     "stand": "1. Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/opel-corsa.webp",
+    "breite": 1000,
+    "hoehe": 536,
+    "alt": {
+     "de": "Opel Corsa Electric in Weiß, Ansicht schräg von vorn",
+     "en": "White Opel Corsa Electric, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Opel_Corsa_Electric_Edition_%28F,_Facelift%29_%E2%80%93_f_05072025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Opel gibt die DC-Ladedauer nur von 20 auf 80 % an (ca. 25 Min. für 46 kWh, ca. 27 Min. für 51 kWh), nicht 10–80 %.",
+     "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf"
+    },
+    {
+     "text": "Der Start hat serienmäßig nur einen 1-phasigen 7,4-kW-Bordlader; 11 kW (750 €) gibt es erst ab Edition. Corsa GSE (207 kW) ab 39.900 €.",
+     "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf"
+    },
+    {
+     "text": "Die Serienausstattungsseite (S. 7) spricht von '50 kWh Speicherkapazität bei 100 kW', die Preis- und Technikseiten von 46 (49) kWh: Widerspruch in der Preisliste.",
+     "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf"
+    }
+   ]
+  },
+  {
+   "id": "leapmotor-b10",
+   "marke": "Leapmotor",
+   "name": "B10",
+   "segment": "suv",
+   "kba": 6647,
+   "rang": 21,
+   "version": "ProMax EU-LOOK 68,7 kWh, 160 kW",
+   "preis": 33400,
+   "wltp": 450,
+   "akku": 68.7,
+   "akku_art": null,
+   "verbrauch": 17.6,
+   "dc_kw": 168,
+   "dc_option_kw": null,
+   "dc_min": 24,
+   "ac_kw": 11,
+   "kw": 160,
+   "antrieb": "RWD",
+   "laenge": 4515,
+   "kofferraum": 390,
+   "sitze": null,
+   "max_version": "ProMax EU-LOOK 68,7 kWh, 160 kW (einzige BEV-Batterie)",
+   "max_preis": 33400,
+   "max_wltp": 450,
+   "quellen": [
+    {
+     "feld": "preis (S. 3: EU-LOOK 33.400 €, EU-DESIGN 35.400 €, UVP inkl. 19 % MwSt.)",
+     "url": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf",
+     "titel": "Der neue B10 – Preis- und Ausstattungsbroschüre (b10_brochure_de.pdf)",
+     "stand": "01.12.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "laenge_mm,antrieb,leistung_kw,kofferraum_l,verbrauch_kwh_100,wltp_km,ac_kw,dc_kw,dc_10_80_min,batterie_kwh (S. 13 Technische Daten B10 BEV EU; Kofferraum 390–490 l)",
+     "url": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf",
+     "titel": "Der neue B10 – Preis- und Ausstattungsbroschüre (b10_brochure_de.pdf)",
+     "stand": "01.12.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "preis ('Ab 33.400 €', UVP Leapmotor International B.V.),batterie_kwh,dc_kw,dc_10_80_min",
+     "url": "https://www.leapmotor.net/de-de/modelle/b10",
+     "titel": "Leapmotor B10 – Modellseite",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/leapmotor-b10.webp",
+    "breite": 1000,
+    "hoehe": 570,
+    "alt": {
+     "de": "Leapmotor B10 in Blaugrau, Ansicht schräg von vorn",
+     "en": "Blue-grey Leapmotor B10, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "In Deutschland wird nur noch die BEV-Batterie 68,7 kWh (ProMax) angeboten, Ausstattung EU-LOOK oder EU-DESIGN; daneben der B10 Hybrid EV (Range Extender, 18,8 kWh) ab 33.400 € und die Sonderedition DYNAMIC (Irmscher) für 40.000 €.",
+     "url": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf"
+    },
+    {
+     "text": "Leapmotor nennt eine DC-Spitze von 168 kW (Technikseite) und an anderer Stelle 169 kW (FAQ der Modellseite).",
+     "url": "https://www.leapmotor.net/de-de/modelle/b10"
+    }
+   ]
+  },
+  {
+   "id": "ford-puma",
+   "marke": "Ford",
+   "name": "Puma Gen-E",
+   "segment": "suv",
+   "kba": 6480,
+   "rang": 22,
+   "version": "Gen-E 46,8 kWh, 123,5 kW",
+   "preis": 36900,
+   "wltp": 419,
+   "akku": 46.8,
+   "akku_art": "netto",
+   "verbrauch": 13.0,
+   "dc_kw": 100,
+   "dc_option_kw": null,
+   "dc_min": 26,
+   "ac_kw": null,
+   "kw": 123.5,
+   "antrieb": "FWD",
+   "laenge": 4214,
+   "kofferraum": 523,
+   "sitze": 5,
+   "max_version": "Gen-E (alle Versionen gleiche Batterie; Basis mit größtem WLTP-Wert)",
+   "max_preis": 36900,
+   "max_wltp": 419,
+   "quellen": [
+    {
+     "feld": "preis,batterie_kwh,batterie_art,leistung_kw,antrieb,verbrauch_kwh_100,wltp_km,reichweite_max (S. 3 Motoren und Modellpreise; 'Nutzbare Batteriekapazität'; gültig ab 16.07.2026)",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_pumaGen-E-16.07.2026.pdf",
+     "titel": "Der Ford Puma Gen-E – Preisliste",
+     "stand": "16.07.2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "dc_kw,dc_10_80_min,laenge_mm,kofferraum_l,sitze (S. 2–3; Länge ohne Anhängevorrichtung 4.214 mm; Ladevolumen bis zur Gepäckablage 523 l, bis zum Dach 574 l, Frunk 43 l)",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/Technische_Daten_des_vollelektrischen_Ford_Puma_Gen-E_zur_Preisliste_vom_11.02.2026_s.pdf",
+     "titel": "Technische Daten Puma Gen-E (Markt Deutschland, Modelljahr 2027)",
+     "stand": "veröffentlicht 2026-07-16",
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/ford-puma.webp",
+    "breite": 1000,
+    "hoehe": 568,
+    "alt": {
+     "de": "Ford Puma Gen-E in Gelb, Ansicht schräg von vorn",
+     "en": "Yellow Ford Puma Gen-E, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Ford_Puma_Gen-E_Premium_%E2%80%93_f_22062025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Ford gibt Spannen an: WLTP 386–419 km und 14,6–13,0 kWh/100 km für den Gen-E; hier der jeweils günstigste Wert (passend zu 419 km).",
+     "url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_pumaGen-E-16.07.2026.pdf"
+    },
+    {
+     "text": "Die Preisliste vom 16.07.2026 ist die auf ford.de verlinkte aktuelle Liste (daneben eine Liste für Lagerfahrzeuge).",
+     "url": "https://www.ford.de/fahrzeuge/ford-puma-gen-e/pricelist"
+    }
+   ]
+  },
+  {
+   "id": "byd-dolphin-surf",
+   "marke": "BYD",
+   "name": "Dolphin Surf",
+   "segment": "klein",
+   "kba": 6415,
+   "rang": 23,
+   "version": "Active 30 kWh, 65 kW",
+   "preis": 23490,
+   "wltp": 220,
+   "akku": 30,
+   "akku_art": null,
+   "verbrauch": 15.5,
+   "dc_kw": 65,
+   "dc_option_kw": null,
+   "dc_min": 29,
+   "ac_kw": 11,
+   "kw": 65,
+   "antrieb": "FWD",
+   "laenge": 3990,
+   "kofferraum": 308,
+   "sitze": 4,
+   "max_version": "Boost 43,2 kWh, 65 kW",
+   "max_preis": 27490,
+   "max_wltp": 322,
+   "quellen": [
+    {
+     "feld": "preis (UVP Active 23.490 €, Boost 27.490 €, Comfort 31.490 €),reichweite_max",
+     "url": "https://www.byd.com/de/konfiguration/dolphin-surf",
+     "titel": "BYD DOLPHIN SURF 2026 konfigurieren",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "wltp_km,batterie_kwh,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze ('4-Sitzer' für alle Versionen),reichweite_max.wltp_km",
+     "url": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf",
+     "titel": "BYD DOLPHIN SURF Informationsblatt (Brochure DE 2026)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/byd-dolphin-surf.webp",
+    "breite": 1000,
+    "hoehe": 669,
+    "alt": {
+     "de": "BYD Dolphin Surf in Limettengrün, Ansicht schräg von vorn",
+     "en": "Lime green BYD Dolphin Surf, front three-quarter view"
+    },
+    "autor": "Alexander-93",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IAA_2025_DSC_2256.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Laut Ausstattungsliste sind alle Versionen 4-Sitzer.",
+     "url": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf"
+    },
+    {
+     "text": "Aktion: Barkauf Active ab 13.990 € = UVP abzüglich BYD E-Bonus und angenommener staatlicher E-Auto-Prämie bis 6.000 € (nur bei Förderberechtigung).",
+     "url": "https://www.byd.com/de/angebot-2026/dolphin-surf"
+    }
+   ]
+  },
+  {
+   "id": "hyundai-kona",
+   "marke": "Hyundai",
+   "name": "Kona Elektro",
+   "segment": "suv",
+   "kba": 6260,
+   "rang": 24,
+   "version": "Select 49 kWh, 99 kW, Frontantrieb (17-Zoll)",
+   "preis": 38340,
+   "wltp": 380,
+   "akku": 49,
+   "akku_art": null,
+   "verbrauch": 14.6,
+   "dc_kw": 74,
+   "dc_option_kw": null,
+   "dc_min": 38.5,
+   "ac_kw": 11,
+   "kw": 99,
+   "antrieb": "FWD",
+   "laenge": 4355,
+   "kofferraum": 466,
+   "sitze": null,
+   "max_version": "Select 65 kWh, 150 kW, Frontantrieb (17-Zoll)",
+   "max_preis": 41340,
+   "max_wltp": 510,
+   "quellen": [
+    {
+     "feld": "preis,reichweite_max.preis (S. 3 Fahrzeugpreise, UPE)",
+     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
+     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
+     "stand": "Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "batterie_kwh,ac_kw,dc_kw,dc_10_80_min,leistung_kw,antrieb (S. 19 Technische Daten 1/6; DC 10–80 % 'ca. 38,5 Min.' an 350-kW-Säule)",
+     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
+     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
+     "stand": "Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "laenge_mm,kofferraum_l (S. 20; Kofferraum min. 466 l, max. 1.300 l, Frunk 27 l)",
+     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
+     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
+     "stand": "Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "verbrauch_kwh_100,wltp_km,reichweite_max.wltp_km (S. 22; 65 kWh 17-Zoll 510 km)",
+     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
+     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
+     "stand": "Dezember 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "reichweite_max.version (Select 65 kWh mit 17-Zoll-Felgen bis zu 510 km)",
+     "url": "https://www.hyundai.com/de/de/modelle/kona-elektro.html",
+     "titel": "Hyundai KONA Elektro – Modellseite",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/hyundai-kona.webp",
+    "breite": 1000,
+    "hoehe": 532,
+    "alt": {
+     "de": "Hyundai Kona Elektro in Silber, Ansicht schräg von vorn",
+     "en": "Silver Hyundai Kona Electric, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_Elektro_Prime_%28II%29_%E2%80%93_f_22082025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Wärmepumpe nur im Elektro-Komfort-Paket (1.200 € bei Select). DC-Ladedauer 10–80 % gibt Hyundai für beide Batterien mit ca. 38,5 Min. an.",
+     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf"
+    }
+   ]
+  },
+  {
+   "id": "kia-ev4",
+   "marke": "Kia",
+   "name": "EV4",
+   "segment": "limousine",
+   "kba": 5624,
+   "rang": 25,
+   "version": "Air 58,3 kWh, 150 kW, Frontantrieb (17-Zoll)",
+   "preis": 37590,
+   "wltp": 440,
+   "akku": 58.3,
+   "akku_art": null,
+   "verbrauch": 14.7,
+   "dc_kw": 101,
+   "dc_option_kw": null,
+   "dc_min": 29,
+   "ac_kw": 11,
+   "kw": 150,
+   "antrieb": "FWD",
+   "laenge": 4430,
+   "kofferraum": 435,
+   "sitze": 5,
+   "max_version": "Air 81,4 kWh, 150 kW, Frontantrieb (17-Zoll)",
+   "max_preis": 43240,
+   "max_wltp": 625,
+   "quellen": [
+    {
+     "feld": "preis,wltp_km,verbrauch_kwh_100,reichweite_max (S. 4 Preistabelle, UVP inkl. 19 % MwSt.)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf",
+     "titel": "Der Kia EV4. Preise / Daten (Preisliste)",
+     "stand": "16. November 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "batterie_kwh,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,sitze (S. 13 Technische Daten; 10–80 % an 350-kW-Säule)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf",
+     "titel": "Der Kia EV4. Preise / Daten (Preisliste)",
+     "stand": "16. November 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    },
+    {
+     "feld": "laenge_mm,kofferraum_l (S. 14; Länge 4.430 mm, GT-Line 4.450 mm; 435 l FWD, 390 l AWD)",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf",
+     "titel": "Der Kia EV4. Preise / Daten (Preisliste)",
+     "stand": "16. November 2026 (Modelljahr 2027)",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/kia-ev4.webp",
+    "breite": 1000,
+    "hoehe": 672,
+    "alt": {
+     "de": "Kia EV4 in Grau, Ansicht schräg von vorn",
+     "en": "Grey Kia EV4, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Kia_EV4_GT-Line_Automesse_Ludwigsburg_2025_DSC_2534.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Die Preisliste MJ 2027 enthält auch eine Allradversion 81,4 kWh, 195 kW (Black Edition ab 48.730 €, GT-Line ab 51.940 €). EV4 Fastback (ab 41.490 €) und EV4 GT haben eigene Preislisten.",
+     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf"
+    }
+   ]
+  },
+  {
+   "id": "fiat-grande-panda",
+   "marke": "Fiat",
+   "name": "Grande Panda Elektro",
+   "segment": "klein",
+   "kba": 5117,
+   "rang": 26,
+   "version": "Grande Panda Elektro POP 44 kWh (43,8 kWh netto), 83 kW",
+   "preis": 25990,
+   "wltp": 320,
+   "akku": 43.8,
+   "akku_art": "netto",
+   "verbrauch": 16.8,
+   "dc_kw": 100,
+   "dc_option_kw": null,
+   "dc_min": null,
+   "ac_kw": 11,
+   "kw": 83,
+   "antrieb": "FWD",
+   "laenge": 3999,
+   "kofferraum": 361,
+   "sitze": 5,
+   "max_version": "Grande Panda Elektro ICON 54 kWh (52,8 kWh netto)",
+   "max_preis": 30990,
+   "max_wltp": 400,
+   "quellen": [
+    {
+     "feld": "preis,version,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf",
+     "titel": "Fiat Grande Panda – Preise & Ausstattungen",
+     "stand": "November 2026",
+     "gelesen": "2026-12-12",
+     "typ": "preisliste"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/fiat-grande-panda.webp",
+    "breite": 1000,
+    "hoehe": 573,
+    "alt": {
+     "de": "Fiat Grande Panda Elektro in Bronze, Ansicht schräg von vorn",
+     "en": "Bronze Fiat Grande Panda Elektro, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Fiat_Grande_Panda_Elektro_La_Prima_%E2%80%93_f_19072025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Neu: 54-kWh-Batterie (52,8 netto, LFP) bis 400 km WLTP, ab POP 28.990 € (POP 392 km, ICON 400 km, LA PRIMA 397 km).",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf"
+    },
+    {
+     "text": "DC 20-80 % ca. 27 Min. (44 kWh) bzw. 28 Min. (54 kWh) an 100-kW-Säule; AC 11 kW serienmäßig (7 kW einphasig mit optionalem Spiralkabel).",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf"
+    },
+    {
+     "text": "Brutto 44 kWh / netto 43,8 kWh (Einstieg).",
+     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf"
+    }
+   ]
+  }
+ ]
+}
