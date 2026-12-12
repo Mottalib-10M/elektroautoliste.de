@@ -2,6 +2,7 @@
 import type { Modell } from './engine/params';
 import { PRAEMIE, nachPraemie } from './engine/ea';
 import { formatMoney, formatNumber } from './format';
+import { P } from './engine/params';
 export function steckbrief(m: Modell, lang: 'de' | 'en'): Array<[string, string]> {
   const de = lang === 'de';
   const eur = (n: number) => formatMoney(n, 0, lang), num = (n: number, d = 0) => formatNumber(n, d, lang);
@@ -10,7 +11,7 @@ export function steckbrief(m: Modell, lang: 'de' | 'en'): Array<[string, string]
   const rows: Array<[string, string]> = [
     [de ? 'Einstiegsversion' : 'Entry version', m.version],
     [de ? 'Listenpreis (UVP inkl. MwSt.)' : 'List price (incl. VAT)', eur(m.preis)],
-    [de ? 'Nach E-Auto-Prämie, je nach Haushalt' : 'After the EV grant, depending on household', `${eur(nachPraemie(m.preis, PRAEMIE.max))} – ${eur(nachPraemie(m.preis, PRAEMIE.min))}`],
+    [de ? `Mit E-Auto-Prämie, falls der Haushalt förderfähig ist (zu versteuerndes Einkommen bis ${eur(P.praemie.obergrenze_basis)}, mit Kindern mehr)` : `With the EV grant, if the household qualifies (taxable income up to ${eur(P.praemie.obergrenze_basis)}, more with children)`, `${eur(nachPraemie(m.preis, PRAEMIE.max))} – ${eur(nachPraemie(m.preis, PRAEMIE.min))}`],
     [de ? 'Reichweite WLTP' : 'WLTP range', `${num(m.wltp)} km`],
     [de ? 'Akku' : 'Battery', v(m.akku, (a) => `${num(a, a % 1 ? 1 : 0)} kWh${m.akku_art ? ` ${m.akku_art === 'netto' ? (de ? 'netto (nutzbar)' : 'net (usable)') : (de ? 'brutto' : 'gross')}` : ''}`)],
     [de ? 'Verbrauch WLTP' : 'WLTP consumption', v(m.verbrauch, (c) => `${num(c, 1)} kWh/100 km`)],
