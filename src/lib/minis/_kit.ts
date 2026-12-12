@@ -16,7 +16,7 @@ export const fModell = (l: L): MiniInput => ({ id: 'm', label: T(l, 'Modell', 'M
   options: MODELLE.map((m) => ({ value: String(m.rang), label: name(m) })).sort((a, b) => a.label.localeCompare(b.label, 'de')), remember: 'eal-modell' });
 export const fKm = (l: L): MiniInput => ({ id: 'km', label: T(l, 'Kilometer im Jahr', 'Kilometres a year'), def: X.km, unit: 'km', max: 200000, remember: 'eal-km' });
 export const fZuhause = (l: L, avance = false): MiniInput => ({ id: 'zuhause', label: T(l, 'Anteil, den Sie zu Hause laden', 'Share you charge at home'), def: X.zuhause, unit: '%', max: 100, remember: 'eal-zuhause', avance,
-  help: T(l, 'Der Rest an öffentlichen Ladesäulen. Keine eigene Steckdose oder Wallbox? 0 eingeben.', 'The rest at public chargers. No socket or wallbox of your own? Enter 0.') });
+  help: T(l, 'Der Rest an öffentlichen Ladesäulen. Nur zu Hause? 100 eingeben. Keine eigene Steckdose oder Wallbox? 0 eingeben.', 'The rest at public chargers. Only at home? Enter 100. No socket or wallbox of your own? Enter 0.') });
 export const fStrom = (l: L): MiniInput => ({ id: 'strom', label: T(l, 'Ihr Strompreis zu Hause', 'Your home electricity price'), def: Math.round(PREIS.zuhause * 1000) / 10, unit: 'ct/kWh', max: 200, decimals: 1, avance: true, remember: 'eal-strom',
   help: T(l, 'Steht auf Ihrer Stromrechnung als Arbeitspreis.', 'Shown on your electricity bill as the unit price (Arbeitspreis).') });
 export const fBudget = (l: L): MiniInput => ({ id: 'budget', label: T(l, 'Ihr Budget (Listenpreis)', 'Your budget (list price)'), def: X.budget, unit: '€', max: 500000, remember: 'eal-budget' });
