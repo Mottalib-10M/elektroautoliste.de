@@ -15,6 +15,8 @@ seg = lambda i: next((k for k, v in SEG.items() if i in v), 'suv')
 fotos = {}
 for f in glob.glob(os.path.join(W, 'photos', 'meta-*.json')):
     fotos.update({k: v for k, v in json.load(open(f)).items() if k != 'manquants'})
+# Anzeigename : Schreibweise des Herstellers gekürzt (Menü-Auswahl, check-rendu « choix coupé »).
+NAMEN = {'renault-5': '5 E-Tech', 'renault-twingo': 'Twingo E-Tech', 'hyundai-inster': 'Inster'}
 out, fehlt = [], []
 for f in sorted(glob.glob(os.path.join(W, 'specs', '*.json'))):
     s = json.load(open(f)); i = s['id']; e = s['einstieg']; x = s.get('reichweite_max') or {}
@@ -27,7 +29,7 @@ for f in sorted(glob.glob(os.path.join(W, 'specs', '*.json'))):
     src = os.path.join(W, 'photos', f'{i}.webp'); dst = os.path.join(SITE, 'public', 'images', 'modelle', f'{i}.webp')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if os.path.exists(src): shutil.copyfile(src, dst)
-    out.append({'id': i, 'marke': s['marke'], 'name': s['name'], 'segment': seg(i), 'kba': k, 'rang': 0,
+    out.append({'id': i, 'marke': s['marke'], 'name': NAMEN.get(i, s['name']), 'segment': seg(i), 'kba': k, 'rang': 0,
         'version': e['version'], 'preis': e['preis'], 'wltp': e['wltp_km'], 'akku': e.get('batterie_kwh'), 'akku_art': e.get('batterie_art'),
         'verbrauch': e.get('verbrauch_kwh_100'), 'dc_kw': e.get('dc_kw') if isinstance(e.get('dc_kw'), (int, float)) else None,
         # DC nur als Option (Text in den specs, « optional 50 kW ») : Leistung der Option, Serie ohne DC.

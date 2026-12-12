@@ -723,7 +723,7 @@
   {
    "id": "hyundai-inster",
    "marke": "Hyundai",
-   "name": "INSTER",
+   "name": "Inster",
    "segment": "klein",
    "kba": 12729,
    "rang": 10,
@@ -1215,7 +1215,7 @@
   {
    "id": "renault-5",
    "marke": "Renault",
-   "name": "5 E-Tech elektrisch",
+   "name": "5 E-Tech",
    "segment": "klein",
    "kba": 9116,
    "rang": 16,
@@ -1375,7 +1375,7 @@
   {
    "id": "renault-twingo",
    "marke": "Renault",
-   "name": "Twingo E-Tech elektrisch",
+   "name": "Twingo E-Tech",
    "segment": "klein",
    "kba": 8008,
    "rang": 18,

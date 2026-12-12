@@ -1,0 +1,27 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/logs/elektroautoliste.de-statique-2026-12-12T01-54-45.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/logs/elektroautoliste.de-navigateur-2026-12-12T02-10-32.log
+  - / à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/bmw-ix1/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/byd-dolphin-surf/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/citroen-e-c3/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-born/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-tavascan/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/dacia-spring/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/elektro-suv/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ueber-uns/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - / à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/bmw-ix1/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/byd-dolphin-surf/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/citroen-e-c3/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-born/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-tavascan/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/dacia-spring/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/elektro-suv/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ueber-uns/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+check:navigateur en échec : pas de captures

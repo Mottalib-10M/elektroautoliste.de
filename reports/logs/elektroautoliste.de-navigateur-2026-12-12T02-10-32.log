@@ -1,0 +1,41 @@
+
+> elektroautoliste.de@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs . && node scripts/check-rendu.mjs .'
+
+check-layout: 82 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 82 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 78 page(s) à simulateur (82 pages lues)
+  40 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 82 page(s), 0 texte(s) sous le seuil
+check-saisie: 20 page(s) à calculateur, 0 défaut(s)
+check-rendu : 82 page(s) lues pour les mots internes, 10 page(s) × 4 largeurs regardées, 30 défaut(s)
+  - / à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/bmw-ix1/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/byd-dolphin-surf/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/citroen-e-c3/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-born/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-tavascan/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/dacia-spring/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/elektro-suv/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ueber-uns/ à 1280 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - / à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/bmw-ix1/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/byd-dolphin-surf/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/citroen-e-c3/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-born/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-tavascan/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/dacia-spring/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/elektro-suv/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ueber-uns/ à 1440 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - / à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/bmw-ix1/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/byd-dolphin-surf/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/citroen-e-c3/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-born/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/cupra-tavascan/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/dacia-spring/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/elektro-suv/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
+  - /de/ueber-uns/ à 1920 px : choix coupé dans une liste (une fois choisi) : « Renault Twingo E-Tech elektrisch »
