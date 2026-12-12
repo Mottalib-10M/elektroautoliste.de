@@ -13,20 +13,20 @@ const eur = (n: number) => formatMoney(n, 0, lang), num = (n: number) => formatN
 const KEYS = [
   { k: 'preis', l: de ? 'Preis' : 'Price', auf: true, v: (m: Modell) => m.preis },
   { k: 'wltp', l: de ? 'Reichweite' : 'Range', auf: false, v: (m: Modell) => m.wltp },
-  { k: 'winter', l: de ? 'Winter' : 'Winter', auf: false, v: (m: Modell) => winterKm(m) },
+  { k: 'winter', l: de ? 'Reichweite im Winter' : 'Winter range', auf: false, v: (m: Modell) => winterKm(m) },
   { k: 'kofferraum', l: de ? 'Kofferraum' : 'Boot', auf: false, v: (m: Modell) => m.kofferraum ?? -1 },
 ] as const;
 const start = KEYS.find((x) => x.k === sortiere)!;
 const dc = (m: Modell) => (typeof m.dc_kw === 'number' ? (de ? `Schnellladen ${num(m.dc_kw)} kW` : `fast charging ${num(m.dc_kw)} kW`) : m.dc_option_kw ? (de ? 'Schnellladen nur gegen Aufpreis' : 'fast charging optional') : (de ? 'Schnellladen nicht veröffentlicht' : 'fast charging not published'));
 const sitze = (m: Modell) => (m.sitze ? (de ? `${m.sitze} Sitze` : `${m.sitze} seats`) : (de ? 'Sitzzahl nicht veröffentlicht' : 'seats not published'));
 const adac = ms.some((m) => m.quellen.some((q) => q.typ === 'adac' && q.feld.split(',').some((f) => f === 'preis' || f === 'einstieg.preis')));
-const STUFEN = [30000, 35000, 40000, 50000].filter((g) => ms.some((m) => m.preis <= g) && ms.some((m) => m.preis > g));
+const STUFEN = [30000, 35000, 40000, 50000].filter((g) => ms.some((m) => m.preis > g));
 const liste = [...ms].sort((a, b) => (start.auf ? start.v(a) - start.v(b) : start.v(b) - start.v(a)));
 ---
 <form data-sortliste class="m-0" onsubmit="return false" aria-label={de ? 'Liste sortieren' : 'Sort the list'}>
   {titel && <p class="text-base font-bold text-navy-900">{titel}</p>}
   <p class="mt-1 text-sm text-navy-700"><span data-anzahl>{liste.length}</span> {de ? 'Modelle' : 'models'}</p>
-  {STUFEN.length > 0 && <label class="mt-1 block text-sm font-medium text-navy-900">{de ? 'Höchstens (Listenpreis)' : 'At most (list price)'}
+  {STUFEN.length > 0 && <label class="mt-1 block text-sm font-medium text-navy-900">{de ? 'Höchstpreis (Listenpreis, vor Prämie)' : 'Maximum price (list price, before the grant)'}
     <select data-max class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2 text-base text-navy-900 sm:w-64"><option value="0">{de ? 'Alle Preise' : 'Any price'}</option>{STUFEN.map((g) => <option value={g}>{de ? `bis ${eur(g)}` : `up to ${eur(g)}`}</option>)}</select></label>}
   <p class="mt-2 text-sm text-navy-700">{de ? 'Sortieren nach:' : 'Sort by:'}</p>
   <div class="mt-1 flex flex-wrap gap-2">{KEYS.map((x) => <button type="button" data-sort={x.k} data-auf={x.auf ? '1' : '0'} aria-pressed={x.k === sortiere ? 'true' : 'false'} class="rounded-lg border border-navy-300 px-3 py-2 text-sm font-medium text-navy-900 aria-pressed:border-accent-700 aria-pressed:bg-accent-700 aria-pressed:text-white">{x.l}</button>)}</div>
@@ -43,7 +43,7 @@ const liste = [...ms].sort((a, b) => (start.auf ? start.v(a) - start.v(b) : star
     </li>
   ))}
 </ol>
-<p data-leer hidden class="mt-2 text-sm font-medium text-navy-900">{de ? 'Kein Modell dieser Liste bis zu diesem Preis.' : 'No model in this list up to that price.'}</p>
+<p data-leer hidden class="mt-2 text-sm font-medium text-navy-900">{de ? 'Kein Modell dieser Liste bis zu diesem Listenpreis; mit der Prämie kann der Preis darunter liegen.' : 'No model in this list up to that list price; the grant may bring the price below it.'}</p>
 <p data-chrome class="mt-2 text-sm text-navy-800">{de ? `Mit der E-Auto-Prämie (${eur(PRAEMIE.min)} bis ${eur(PRAEMIE.max)}, je nach Einkommen und Kindern) sinkt jeder Preis:` : `The EV grant (${eur(PRAEMIE.min)} to ${eur(PRAEMIE.max)}, by income and children) lowers every price:`} <a href={route('praemie-rechner', lang)} class="font-medium text-accent-700 underline">{de ? 'Ihren Betrag ausrechnen' : 'work out your amount'}</a></p>
 <p data-chrome class="mt-1 text-xs text-navy-600">{de ? `Listenpreis der Einstiegsversion laut Hersteller${adac ? ' (Tesla, Mercedes GLC: ADAC-Autokatalog)' : ''}; WLTP = Normwert des Herstellers; Winter um 0 °C gerechnet mit dem ADAC-Abschlag.` : `Entry-version list price from the maker${adac ? ' (Tesla, Mercedes GLC: ADAC car catalogue)' : ''}; WLTP = the maker’s standard figure; winter around 0 °C calculated with the ADAC deduction.`}</p>
 <script>
