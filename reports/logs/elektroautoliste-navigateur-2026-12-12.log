@@ -4,3 +4,32 @@
 
 verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
 verrou Playwright pris : départ
+check-layout: 82 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 82 page(s) du sitemap, 0 défaut(s)
+✗ /de/renault-twingo/
+   - ordinateur : premier champ à 469 px (limite 461)
+✗ /de/vergleich-elroq-id3-born/
+   - ordinateur : premier champ à 547 px (limite 461)
+   - téléphone : premier champ à 823 px, hors du premier écran (844)
+✗ /de/vergleich-model-y-enyaq-ix1/
+   - ordinateur : premier champ à 547 px (limite 461)
+   - téléphone : premier champ à 800 px, hors du premier écran (844)
+✗ /de/vergleich-spring-t03-ec3/
+   - ordinateur : premier champ à 595 px (limite 461)
+   - téléphone : premier champ à 859 px, hors du premier écran (844)
+✗ /en/cupra-tavascan/
+   - ordinateur : premier champ à 489 px (limite 461)
+✗ /en/elroq-vs-id3-vs-born/
+   - ordinateur : premier champ à 517 px (limite 461)
+✗ /en/fiat-grande-panda/
+   - ordinateur : premier champ à 489 px (limite 461)
+✗ /en/leapmotor-b10/
+   - ordinateur : premier champ à 489 px (limite 461)
+✗ /en/model-y-vs-enyaq-vs-ix1/
+   - ordinateur : premier champ à 565 px (limite 461)
+✗ /en/opel-corsa/
+   - ordinateur : premier champ à 489 px (limite 461)
+✗ /en/spring-vs-t03-vs-e-c3/
+   - ordinateur : premier champ à 565 px (limite 461)
+   - téléphone : premier champ à 790 px, hors du premier écran (844)
+check-premier-ecran : 11 page(s) fautive(s) sur 78 page(s) à simulateur (82 pages lues)

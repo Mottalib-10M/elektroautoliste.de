@@ -5,7 +5,7 @@ export default defineModel({
     title: 'Opel Corsa Electric 2026: Preis, Akku und Laden zu Hause',
     description: 'Opel Corsa Electric 2026: Listenpreis des Start, WLTP-Reichweite beider Akkus, einphasiges Laden ab Werk und ein Widerspruch zur Akkugröße in der Preisliste.',
     h1: 'Opel Corsa Electric: Preis, Akku und Laden an der Wallbox',
-    intro: 'Beim Corsa Electric lohnt der Blick ins Kleingedruckte: Bordlader, Batterieangabe und Aufpreis für den größeren Akku. Rechnen Sie mit Ihren eigenen Kilometern.',
+    intro: 'Beim Opel Corsa Electric zählen Bordlader, Akkugröße und der Aufpreis für den größeren Akku.',
     resume: (h, m) => {
       const v = h.P.exemple.valeurs;
       const jahr = h.M.stromJe100(m.verbrauch ?? 0, h.M.mixPreis(v.zuhause)) * v.km / 100;
@@ -34,7 +34,7 @@ export default defineModel({
     title: 'Opel Corsa Electric Germany 2026: Price, Battery, Charging',
     description: 'Opel Corsa Electric in Germany 2026: Start list price, WLTP range of both batteries, single-phase home charging as standard and a battery size mismatch.',
     h1: 'Opel Corsa Electric in Germany: price, battery and home charging',
-    intro: 'The Opel Corsa Electric sold in Germany hides a few details in the small print: the on-board charger, the battery figure and the cost of the bigger battery. Run the numbers for your own mileage.',
+    intro: 'The Opel Corsa Electric in Germany: on-board charger, battery size and the bigger battery, for your mileage.',
     resume: (h, m) => {
       const v = h.P.exemple.valeurs;
       const jahr = h.M.stromJe100(m.verbrauch ?? 0, h.M.mixPreis(v.zuhause)) * v.km / 100;

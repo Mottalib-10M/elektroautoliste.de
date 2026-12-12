@@ -32,7 +32,7 @@ export default defineModel({
     title: 'Fiat Grande Panda Germany 2026: New Battery, Price, Space',
     description: 'Fiat Grande Panda Elektro in Germany 2026: list price from Fiat’s price list, the new larger battery with more WLTP range, five seats, boot size and power cost.',
     h1: 'Fiat Grande Panda Elektro in Germany: now with a bigger battery',
-    intro: 'Fiat has given the electric Grande Panda a second, larger battery. What does it cost, how far does it go, and is the small one enough for you?',
+    intro: 'The Fiat Grande Panda Elektro in Germany now has a larger battery too: price, range, and is the small one enough?',
     resume: (h, m) => {
       const v = h.P.exemple.valeurs;
       const jahr = h.M.stromJe100(m.verbrauch ?? 0, h.M.mixPreis(v.zuhause)) * v.km / 100;

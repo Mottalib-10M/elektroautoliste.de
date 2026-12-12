@@ -37,7 +37,7 @@ export default defineModel({
     title: 'Leapmotor B10 Germany 2026: Price, Battery, Fast Charging',
     description: 'Leapmotor B10 in Germany 2026: one battery size left, list price, WLTP range, rapid charging time and what you pay per kilowatt-hour of battery capacity.',
     h1: 'Leapmotor B10 in Germany: one battery, one price, plenty of range',
-    intro: 'In Germany the B10 comes with exactly one battery size. What does the entry price buy, and what does it cost to run on your own mileage?',
+    intro: 'In Germany the Leapmotor B10 comes with one battery: what the price buys and what it costs to run.',
     resume: (h, m) => {
       const v = h.P.exemple.valeurs;
       const woche = v.km / 52;
