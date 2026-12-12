@@ -25,6 +25,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
   <section class="mt-8" aria-labelledby="alle-modelle">
     <h2 id="alle-modelle" class="text-2xl font-bold text-navy-900">{de ? `Die ${MODELLE.length} meistzugelassenen Elektroautos, mit Foto` : `The ${MODELLE.length} most registered electric cars, with photos`}</h2>
     <p class="mt-1 text-sm text-navy-700">{de ? 'Alle Modelle, unabhängig von Ihren Angaben oben, sortiert nach Neuzulassungen 2026 beim Kraftfahrt-Bundesamt. Preis: Einstiegsversion laut deutscher Preisliste oder Website des Herstellers (Tesla: ADAC-Autokatalog).' : 'All models, regardless of what you entered above, sorted by 2026 registrations at the Federal Motor Transport Authority. Price: entry version from the manufacturer’s German price list or website (Tesla: ADAC car catalogue).'}</p>
+    <p class="mt-2 text-sm"><a href={route('guenstige-elektroautos', lang)} class="text-accent-700 underline">{de ? 'Lieber nach Preis sortiert? Die günstigsten zuerst' : 'Prefer them sorted by price? Cheapest first'}</a></p>
     <Fragment set:html={H.karten(MODELLE)} />
   </section>
   <nav class="bloc-teinte mt-6" aria-label={de ? 'Rechner nach Situation' : 'Calculators by situation'}>

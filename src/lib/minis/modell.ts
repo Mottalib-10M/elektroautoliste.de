@@ -13,7 +13,7 @@ export default (l: L): MiniSpec => ({
   ensuite: { texte: T(l, 'Vergleichen Sie mit einem Benziner: Strom, Sprit und Kfz-Steuer im Jahr.', 'Compare with a petrol car: electricity, fuel and vehicle tax a year.'), lien: T(l, ['Kosten E-Auto gegen Benziner', '/de/elektroauto-kosten/'], ['Costs: electric versus petrol', '/en/electric-car-running-costs/']) as [string, string] },
   inputs: [fModell(l),
     { id: 'profil', label: T(l, 'Wie fahren Sie?', 'How do you drive?'), def: X.profil, decisif: true, options: [{ value: '1', label: T(l, 'Mild, gemischt', 'Mild, mixed') }, { value: '2', label: T(l, 'Winter, um 0 °C', 'Winter, around 0 °C') }, { value: '3', label: T(l, 'Kurzstrecke bei −7 °C', 'Short trips at −7 °C') }] },
-    fKm(l), fZuhause(l, true), fStrom(l)],
+    fKm(l), fZuhause(l), fStrom(l)],
   run: (v) => {
     const m = modell(v.m), p = PROFILE[Math.round(v.profil) - 1] ?? 'mild';
     const r = alltagsReichweite(m.wltp, p);
@@ -23,9 +23,9 @@ export default (l: L): MiniSpec => ({
     // Tage bis zur nächsten Ladung bei gleichmäßiger Fahrleistung : übersetzt die Reichweite in den Alltag (Testeur 3, 2026-12-12).
     const tage = v.km > 0 ? Math.floor(r / (v.km / 365)) : 0;
     if (v.km > 0) rows.push([T(l, `Bei ${km(v.km, l)} im Jahr reicht eine volle Ladung für`, `At ${km(v.km, l)} a year, a full charge lasts`), tage === 1 ? T(l, '1 Tag', '1 day') : T(l, `${num(tage, l)} Tage`, `${num(tage, l)} days`)]);
-    if (m.verbrauch) rows.push([T(l, 'Strom je 100 km, zu Hause und unterwegs gemischt', 'Electricity per 100 km, home and public charging mixed'), eur(je100, l, 2)], [T(l, `Strom im Jahr, wenn Sie das ganze Jahr so fahren (${km(v.km, l)})`, `Electricity a year if you drive like this all year (${km(v.km, l)})`), eur((je100 * v.km) / 100, l)]);
+    if (m.verbrauch) rows.push([T(l, 'Strom je 100 km bei diesem Wetter', 'Electricity per 100 km in this weather'), eur(je100, l, 2)], [T(l, `Strom im Jahr, Sommer und Winter gemischt (${km(v.km, l)})`, `Electricity a year, summer and winter mixed (${km(v.km, l)})`), eur((alltagsVerbrauch(m.verbrauch, 'mild') * preis * v.km) / 100, l)]);
     return {
-      head: [T(l, `Reichweite im Alltag, ${name(m)}`, `Real-world range, ${name(m)}`), km(Math.round(r), l)],
+      head: [p === 'mild' ? T(l, `Reichweite bei mildem Wetter (wie im Prospekt), ${name(m)}`, `Range in mild weather (as in the brochure), ${name(m)}`) : T(l, `Reichweite bei diesem Wetter, ${name(m)}`, `Range in this weather, ${name(m)}`), km(Math.round(r), l)],
       rows,
       alert: m.verbrauch ? undefined : T(l, 'Der Hersteller nennt keinen WLTP-Verbrauch für diese Version: Stromkosten nicht berechnet.', 'The maker publishes no WLTP consumption for this version: electricity cost not calculated.'),
       details: [
