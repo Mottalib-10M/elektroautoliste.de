@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'renault-5', related: ['renault-twingo', 'kia-ev2', 'fiat-grande-panda', 'elektroauto-kleinwagen'], sources: ['kba', 'bafaVoraussetzungen', 'adacWinter', 'bdew'],
+  id: 'renault-5', related: ['renault-twingo', 'kia-ev2', 'opel-corsa', 'elektroauto-kleinwagen'], sources: ['kba', 'bafaVoraussetzungen', 'adacWinter', 'bdew'],
   de: {
     title: 'Renault 5 E-Tech 2026: Urban oder Comfort Range im Vergleich',
     description: 'Renault 5 E-Tech elektrisch 2026: Preise von Urban Range und Comfort Range, 40 oder 52 kWh Akku, WLTP-Reichweite, Laden und die angekündigte Version 95.',

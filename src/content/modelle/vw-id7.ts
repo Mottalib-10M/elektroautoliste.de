@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'vw-id7', related: ['tesla-model-3', 'kia-ev4', 'skoda-enyaq', 'elektroauto-reichweite'], sources: ['kba', 'adacWinter', 'bdew', 'bafaVoraussetzungen'],
+  id: 'vw-id7', related: ['tesla-model-3', 'mercedes-cla', 'skoda-enyaq', 'elektroauto-reichweite'], sources: ['kba', 'adacWinter', 'bdew', 'bafaVoraussetzungen'],
   de: {
     title: 'VW ID.7 2026: Preis, Reichweite bis 711 km und Laden',
     description: 'VW ID.7 2026 in Deutschland: Listenpreis des Pro laut VW-Konfigurator, WLTP-Reichweite, Akku, Ladezeit, Stromkosten im Jahr und die Reichweite im Winter.',
@@ -19,8 +19,8 @@ export default defineModel({
 <p>Trotz ${h.num((m.laenge ?? 0) / 1000, 2)} m Länge gibt Volkswagen für den Pro einen WLTP-Verbrauch ab ${h.num(m.verbrauch ?? 0, 1)} kWh je 100 km an; die Spanne je nach Ausstattung reicht bis 17,2 kWh. Zum Haushaltsstrompreis nach ${h.src('bdew', 'BDEW')} kosten 100 km damit rund ${h.eur(h.M.stromJe100(m.verbrauch ?? 0, h.M.PREIS.zuhause), 2)}, an der Schnellladesäule zum Ad-hoc-Preis rund ${h.eur(h.M.stromJe100(m.verbrauch ?? 0, h.M.PREIS.dc), 2)}. Der Kofferraum fasst ${h.num(m.kofferraum ?? 0)} Liter; die Kombiversion Tourer ist ein eigenes Modell und hier nicht berechnet.</p>
 <h2>Langstrecke mit dem VW ID.7 im Winter</h2>
 <p>Für eine Urlaubsfahrt im Januar zählt nicht die Prospektzahl, sondern was zwischen zwei Ladestopps bleibt. Fährt man vom vollen Akku bis 10 % Rest, sind es beim Pro bei mildem Wetter rund ${h.num(Math.round(m.wltp * 0.9))} km, bei Temperaturen um 0 °C noch rund ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') * 0.9))} km. Ein Ladestopp von 10 auf 80 % dauert laut Volkswagen etwa ${h.num(m.dc_min ?? 0)} Minuten und bringt bei Kälte rund ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') * 0.7))} km zurück. Zu Hause an der Wallbox mit ${h.num(m.ac_kw ?? 0)} kW füllt sich der leere Akku von ${h.num(m.akku ?? 0)} kWh rechnerisch in gut ${h.num(Math.floor((m.akku ?? 0) / (m.ac_kw ?? 1)))} Stunden, also über Nacht. Wer selten weite Strecken fährt, sollte deshalb nicht nach der größten Batterie kaufen, sondern nach der eigenen längsten Fahrt im Jahr.</p>
-<h2>Der ID.7 neben Model 3 und EV4</h2>
-<p>Unter den Limousinen dieser Liste ist das ${h.a('tesla-model-3', 'Tesla Model 3')} ab ${h.eur(h.m('tesla-model-3').preis)} deutlich günstiger, der ${h.a('kia-ev4', 'Kia EV4')} ab ${h.eur(h.m('kia-ev4').preis)} kleiner. Der ID.7 ist das größte und teuerste Modell der drei und hat in der Einstiegsversion die meiste Normreichweite. Wie weit welches Modell bei Frost kommt, zeigt die Seite ${h.a('elektroauto-reichweite', 'Reichweite im Winter')}.</p>`,
+<h2>Der ID.7 neben Model 3 und Mercedes CLA</h2>
+<p>Unter den Limousinen dieser Liste ist das ${h.a('tesla-model-3', 'Tesla Model 3')} ab ${h.eur(h.m('tesla-model-3').preis)} deutlich günstiger, der ${h.a('mercedes-cla', 'Mercedes-Benz CLA')} kostet ab ${h.eur(h.m('mercedes-cla').preis)}. Der ID.7 ist das teuerste Modell der drei und hat in der Einstiegsversion die meiste Normreichweite. Wie weit welches Modell bei Frost kommt, zeigt die Seite ${h.a('elektroauto-reichweite', 'Reichweite im Winter')}.</p>`,
   },
   en: {
     title: 'VW ID.7 Germany 2026: Price, Range up to 711 km, Charging',
@@ -40,7 +40,7 @@ export default defineModel({
 <p>Despite its ${h.num((m.laenge ?? 0) / 1000, 2)} m length, Volkswagen quotes WLTP consumption from ${h.num(m.verbrauch ?? 0, 1)} kWh per 100 km for the Pro, rising to 17.2 kWh depending on equipment. At the household price from ${h.src('bdew', 'BDEW')} that is about ${h.eur(h.M.stromJe100(m.verbrauch ?? 0, h.M.PREIS.zuhause), 2)} per 100 km, and about ${h.eur(h.M.stromJe100(m.verbrauch ?? 0, h.M.PREIS.dc), 2)} at a rapid charger paying ad hoc. The boot holds ${h.num(m.kofferraum ?? 0)} litres; the Tourer estate is a separate model and not calculated here.</p>
 <h2>Long trips in the VW ID.7 in winter</h2>
 <p>For a holiday drive in January what counts is not the brochure figure but what remains between two charging stops. Driving from a full battery down to 10%, the Pro covers about ${h.num(Math.round(m.wltp * 0.9))} km in mild weather and about ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') * 0.9))} km around 0 °C. A stop from 10 to 80% takes about ${h.num(m.dc_min ?? 0)} minutes according to Volkswagen and adds roughly ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') * 0.7))} km in the cold. On an ${h.num(m.ac_kw ?? 0)} kW wallbox at home, the empty ${h.num(m.akku ?? 0)} kWh battery fills in a little over ${h.num(Math.floor((m.akku ?? 0) / (m.ac_kw ?? 1)))} hours on paper, so overnight. If you rarely drive far, buy for your longest trip of the year, not for the biggest battery.</p>
-<h2>The ID.7 next to the Model 3 and EV4</h2>
-<p>Among the saloons on this list, the ${h.a('tesla-model-3', 'Tesla Model 3')} from ${h.eur(h.m('tesla-model-3').preis)} is clearly cheaper and the ${h.a('kia-ev4', 'Kia EV4')} from ${h.eur(h.m('kia-ev4').preis)} is smaller. The ID.7 is the largest and dearest of the three and has the most rated range in its entry version. How far each model goes in frost is on ${h.a('elektroauto-reichweite', 'range in winter')}.</p>`,
+<h2>The ID.7 next to the Model 3 and the Mercedes CLA</h2>
+<p>Among the saloons on this list, the ${h.a('tesla-model-3', 'Tesla Model 3')} from ${h.eur(h.m('tesla-model-3').preis)} is clearly cheaper and the ${h.a('mercedes-cla', 'Mercedes-Benz CLA')} starts at ${h.eur(h.m('mercedes-cla').preis)}. The ID.7 is the dearest of the three and has the most rated range in its entry version. How far each model goes in frost is on ${h.a('elektroauto-reichweite', 'range in winter')}.</p>`,
   },
 });

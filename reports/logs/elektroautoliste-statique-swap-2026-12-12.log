@@ -1,0 +1,182 @@
+
+> elektroautoliste.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && node scripts/check-google.mjs . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> elektroautoliste.de@0.1.0 prebuild
+> node scripts/date-maj.mjs
+
+date-maj : 2026-12-12 (inchangée)
+
+> elektroautoliste.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+06:22:30 [types] Generated 25ms
+06:22:30 [build] output: "static"
+06:22:30 [build] mode: "static"
+06:22:30 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/dist/
+06:22:30 [build] Collecting build info...
+06:22:30 [build] ✓ Completed in 45ms.
+06:22:30 [build] Building static entrypoints...
+06:22:32 [vite] ✓ built in 1.57s
+06:22:32 [vite] ✓ built in 612ms
+06:22:32 [build] Rearranging server assets...
+
+ generating static routes 
+06:22:33   ├─ /404.html (+12ms) 
+06:22:33   ├─ /de/cookies/index.html (+8ms) 
+06:22:33   ├─ /de/datenschutz/index.html (+7ms) 
+06:22:33   ├─ /de/impressum/index.html (+6ms) 
+06:22:33   ├─ /de/kontakt/index.html (+5ms) 
+06:22:33   ├─ /de/methodik/index.html (+14ms) 
+06:22:33   ├─ /de/redaktionsgrundsaetze/index.html (+4ms) 
+06:22:33   ├─ /de/ueber-uns/index.html (+4ms) 
+06:22:33   ├─ /de/widget/index.html (+6ms) 
+06:22:33   ├─ /de/elektroauto-kosten/index.html (+31ms) 
+06:22:33   ├─ /de/elektroauto-laden-kosten/index.html (+8ms) 
+06:22:33   ├─ /de/guenstige-elektroautos/index.html (+8ms) 
+06:22:33   ├─ /de/vergleich-elroq-id3-born/index.html (+9ms) 
+06:22:33   ├─ /de/elektroauto-kleinwagen/index.html (+8ms) 
+06:22:33   ├─ /de/elektroauto-leasing/index.html (+7ms) 
+06:22:33   ├─ /de/vergleich-model-y-enyaq-ix1/index.html (+6ms) 
+06:22:33   ├─ /de/wallbox/index.html (+9ms) 
+06:22:33   ├─ /de/elektro-suv/index.html (+7ms) 
+06:22:33   ├─ /de/vergleich-spring-t03-ec3/index.html (+6ms) 
+06:22:33   ├─ /de/elektroauto-gebraucht/index.html (+6ms) 
+06:22:33   ├─ /de/elektroauto-reichweite/index.html (+6ms) 
+06:22:33   ├─ /de/audi-a6/index.html (+10ms) 
+06:22:33   ├─ /de/audi-q6/index.html (+8ms) 
+06:22:33   ├─ /de/bmw-ix1/index.html (+8ms) 
+06:22:33   ├─ /de/citroen-e-c3/index.html (+10ms) 
+06:22:33   ├─ /de/cupra-born/index.html (+5ms) 
+06:22:33   ├─ /de/cupra-tavascan/index.html (+5ms) 
+06:22:33   ├─ /de/dacia-spring/index.html (+7ms) 
+06:22:33   ├─ /de/fiat-500e/index.html (+5ms) 
+06:22:33   ├─ /de/ford-explorer/index.html (+5ms) 
+06:22:33   ├─ /de/hyundai-inster/index.html (+4ms) 
+06:22:33   ├─ /de/kia-ev2/index.html (+4ms) 
+06:22:33   ├─ /de/kia-ev3/index.html (+4ms) 
+06:22:33   ├─ /de/leapmotor-b10/index.html (+4ms) 
+06:22:33   ├─ /de/leapmotor-t03/index.html (+4ms) 
+06:22:33   ├─ /de/mercedes-cla/index.html (+4ms) 
+06:22:33   ├─ /de/mercedes-glc/index.html (+4ms) 
+06:22:33   ├─ /de/mini-cooper-e/index.html (+4ms) 
+06:22:33   ├─ /de/opel-corsa/index.html (+4ms) 
+06:22:33   ├─ /de/renault-5/index.html (+6ms) 
+06:22:33   ├─ /de/renault-twingo/index.html (+4ms) 
+06:22:33   ├─ /de/skoda-elroq/index.html (+4ms) 
+06:22:33   ├─ /de/skoda-enyaq/index.html (+4ms) 
+06:22:33   ├─ /de/tesla-model-3/index.html (+4ms) 
+06:22:33   ├─ /de/tesla-model-y/index.html (+4ms) 
+06:22:33   ├─ /de/volvo-ex30/index.html (+4ms) 
+06:22:33   ├─ /de/vw-id3/index.html (+4ms) 
+06:22:33   ├─ /de/vw-id7/index.html (+4ms) 
+06:22:33   ├─ /de/index.html (+13ms) 
+06:22:33   ├─ /embed/electric-car-running-costs/index.html (+6ms) 
+06:22:33   ├─ /embed/elektroauto-kosten/index.html (+4ms) 
+06:22:33   ├─ /en/about/index.html (+6ms) 
+06:22:33   ├─ /en/contact/index.html (+4ms) 
+06:22:33   ├─ /en/cookies/index.html (+4ms) 
+06:22:33   ├─ /en/editorial-policy/index.html (+4ms) 
+06:22:33   ├─ /en/legal-notice/index.html (+3ms) 
+06:22:33   ├─ /en/method/index.html (+5ms) 
+06:22:33   ├─ /en/privacy/index.html (+5ms) 
+06:22:33   ├─ /en/widget/index.html (+5ms) 
+06:22:33   ├─ /en/electric-car-running-costs/index.html (+7ms) 
+06:22:33   ├─ /en/electric-car-charging-cost/index.html (+5ms) 
+06:22:33   ├─ /en/cheap-electric-cars/index.html (+7ms) 
+06:22:33   ├─ /en/elroq-vs-id3-vs-born/index.html (+6ms) 
+06:22:33   ├─ /en/small-electric-cars/index.html (+4ms) 
+06:22:33   ├─ /en/electric-car-leasing/index.html (+5ms) 
+06:22:33   ├─ /en/model-y-vs-enyaq-vs-ix1/index.html (+5ms) 
+06:22:33   ├─ /en/wallbox-home-charger/index.html (+4ms) 
+06:22:33   ├─ /en/electric-suv/index.html (+4ms) 
+06:22:33   ├─ /en/spring-vs-t03-vs-e-c3/index.html (+4ms) 
+06:22:33   ├─ /en/used-electric-car/index.html (+4ms) 
+06:22:33   ├─ /en/electric-car-range/index.html (+5ms) 
+06:22:33   ├─ /en/audi-a6/index.html (+6ms) 
+06:22:33   ├─ /en/audi-q6/index.html (+5ms) 
+06:22:33   ├─ /en/bmw-ix1/index.html (+4ms) 
+06:22:33   ├─ /en/citroen-e-c3/index.html (+4ms) 
+06:22:33   ├─ /en/cupra-born/index.html (+4ms) 
+06:22:33   ├─ /en/cupra-tavascan/index.html (+4ms) 
+06:22:33   ├─ /en/dacia-spring/index.html (+4ms) 
+06:22:33   ├─ /en/fiat-500e/index.html (+3ms) 
+06:22:33   ├─ /en/ford-explorer/index.html (+4ms) 
+06:22:33   ├─ /en/hyundai-inster/index.html (+4ms) 
+06:22:33   ├─ /en/kia-ev2/index.html (+4ms) 
+06:22:33   ├─ /en/kia-ev3/index.html (+4ms) 
+06:22:33   ├─ /en/leapmotor-b10/index.html (+5ms) 
+06:22:33   ├─ /en/leapmotor-t03/index.html (+4ms) 
+06:22:33   ├─ /en/mercedes-cla/index.html (+4ms) 
+06:22:33   ├─ /en/mercedes-glc/index.html (+7ms) 
+06:22:33   ├─ /en/mini-cooper-e/index.html (+8ms) 
+06:22:33   ├─ /en/opel-corsa/index.html (+4ms) 
+06:22:33   ├─ /en/renault-5/index.html (+4ms) 
+06:22:33   ├─ /en/renault-twingo/index.html (+4ms) 
+06:22:33   ├─ /en/skoda-elroq/index.html (+4ms) 
+06:22:33   ├─ /en/skoda-enyaq/index.html (+4ms) 
+06:22:33   ├─ /en/tesla-model-3/index.html (+4ms) 
+06:22:33   ├─ /en/tesla-model-y/index.html (+4ms) 
+06:22:33   ├─ /en/volvo-ex30/index.html (+6ms) 
+06:22:33   ├─ /en/vw-id3/index.html (+4ms) 
+06:22:33   ├─ /en/vw-id7/index.html (+4ms) 
+06:22:33   ├─ /en/index.html (+10ms) 
+06:22:33   ├─ /index.html (+5ms) 
+06:22:33 ✓ Completed in 624ms.
+
+06:22:33 [build] ✓ Completed in 2.86s.
+06:22:33 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+06:22:33 [build] 100 page(s) built in 2.96s
+06:22:33 [build] Complete!
+typo-nbsp: 599 espace(s) rendue(s) insécable(s) dans 55 page(s)
+check-snippets : 84 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de
+
+
+ Test Files  15 passed (15)
+      Tests  197 passed (197)
+   Start at  06:22:39
+   Duration  1.45s (transform 2.83s, setup 0ms, import 4.03s, tests 1.75s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 84 pages indexables, 0 à corriger
+
+. : 84 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 99 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 101 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 135 source(s) (115 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /de/ : liste courte réglée d'avance (m-liste-karosserie) dans « liste » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ : liste courte réglée d'avance (m-liste-karosserie) dans « liste » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 80 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 84 pages, 84 avec hreflang, 0 à corriger
+. : 42 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 60 sites comparés.
+check-cookies : 0 défaut (100 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 99 page(s) lues dans dist ; licences citées : CC BY ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : atarrank.com (29 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 386 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/80 page(s) où le terme-clé du titre manque {}
+check-charte : 51 fichier(s), 25 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 17 page(s) de service et légales, 8 fichier(s) du gabarit, 0 reste(s) d’un autre site
+  ?? mise à jour automatique : état illisible (gh absent ou dépôt sans remote)
+check-google : 84 page(s) lues, 0 défaut(s), 1 à regarder
+relever-statique : check:statique vert relevé pour b38bf59 (reports/logs/.statique-ok)

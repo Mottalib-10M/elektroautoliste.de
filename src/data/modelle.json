@@ -429,12 +429,100 @@
    ]
   },
   {
+   "id": "mercedes-cla",
+   "marke": "Mercedes-Benz",
+   "name": "CLA",
+   "segment": "limousine",
+   "kba": 23612,
+   "rang": 6,
+   "version": "CLA 200 elektrisch Progressive",
+   "preis": 49420.7,
+   "wltp": 542,
+   "akku": 58,
+   "akku_art": "netto",
+   "verbrauch": 12.3,
+   "dc_kw": 200,
+   "dc_option_kw": null,
+   "dc_min": 20,
+   "ac_kw": 11,
+   "kw": 165,
+   "antrieb": "RWD",
+   "laenge": 4723,
+   "kofferraum": 405,
+   "sitze": 5,
+   "max_version": "CLA 250+ elektrisch Progressive",
+   "max_preis": 55728,
+   "max_wltp": 792,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html",
+     "titel": "CLA elektrisch | Mercedes-Benz (Progressive: 'Der Listenpreis beträgt 49.420,70 € (inkl. Umsatzsteuer)')",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.wltp_km,einstieg.batterie_kwh,einstieg.batterie_art,einstieg.verbrauch_kwh_100,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.leistung_kw,einstieg.antrieb,einstieg.laenge_mm,einstieg.kofferraum_l,einstieg.sitze,reichweite_max.wltp_km",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html",
+     "titel": "CLA elektrisch | Mercedes-Benz – Alle technischen Daten (CLA 200 / 250 / 250+ / 350 4MATIC elektrisch)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.version (Zuordnung Progressive = CLA 200 elektrisch),reichweite_max.version,reichweite_max.preis",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/",
+     "titel": "ADAC Autokatalog Mercedes-Benz CLA 174-178 (CLA Coupé 200 elektrisch Progressive 49.421 €; 250+ elektrisch Progressive 55.728 €)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/mercedes-cla.webp",
+    "breite": 1000,
+    "hoehe": 535,
+    "alt": {
+     "de": "Mercedes-Benz CLA mit EQ-Technologie in Schwarz, Ansicht schräg von vorn",
+     "en": "Black Mercedes-Benz CLA with EQ Technology, front three-quarter view"
+    },
+    "autor": "Alexander-93",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C174_250%2B_DSC_0675.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "Mercedes verkauft direkt (Agenturmodell): Die Website nennt 'ab 46.949,67 € Fahrzeugpreis zzgl. Überführungskosten' als zu zahlende Gesamtsumme; der Listenpreis von 49.420,70 € inkl. USt. dient laut Mercedes regulatorischen (z. B. steuerlichen) Zwecken. Hier ist der Listenpreis eingetragen.",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html"
+    },
+    {
+     "text": "WLTP-Spannen: CLA 200 elektrisch 458–542 km und 12,3–14,7 kWh/100 km (hier jeweils der günstigste Wert). Längste Reichweite CLA 250+ elektrisch 673–792 km (85 kWh nutzbar, DC bis 320 kW, 10–80 % in 22 min).",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html"
+    },
+    {
+     "text": "Nutzbarer Batterieinhalt: 58 kWh (CLA 200), 71 kWh (CLA 250), 85 kWh (CLA 250+ und 350 4MATIC). AC serienmäßig 11 kW, ein 22-kW-On-board-Lader ist optional.",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html"
+    },
+    {
+     "text": "Kofferraum 405 l plus 101 l Frunk. Zulässige Dachlast 0 kg (kein Dachträger), Anhängelast gebremst 1.500 kg (350 4MATIC: 1.800 kg).",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html"
+    },
+    {
+     "text": "Ausstattungslinien Progressive, AMG Line (Listenpreis CLA 200: 54.091,45 €) und AMG Line Plus (59.160,85 €).",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html"
+    }
+   ]
+  },
+  {
    "id": "bmw-ix1",
    "marke": "BMW",
    "name": "iX1",
    "segment": "suv",
    "kba": 23484,
-   "rang": 6,
+   "rang": 7,
    "version": "iX1 eDrive20",
    "preis": 49400,
    "wltp": 516,
@@ -501,12 +589,268 @@
    ]
   },
   {
+   "id": "mini-cooper-e",
+   "marke": "MINI",
+   "name": "Cooper E",
+   "segment": "klein",
+   "kba": 19319,
+   "rang": 8,
+   "version": "MINI Cooper E (Essential Trim)",
+   "preis": 28500,
+   "wltp": 293,
+   "akku": 36.6,
+   "akku_art": "netto",
+   "verbrauch": 14.3,
+   "dc_kw": 75,
+   "dc_option_kw": null,
+   "dc_min": 28,
+   "ac_kw": 11,
+   "kw": 135,
+   "antrieb": "FWD",
+   "laenge": 3858,
+   "kofferraum": 210,
+   "sitze": 4,
+   "max_version": "MINI Cooper SE",
+   "max_preis": 32000,
+   "max_wltp": 391,
+   "quellen": [
+    {
+     "feld": "einstieg.preis,reichweite_max.preis,einstieg.wltp_km,einstieg.batterie_kwh,einstieg.verbrauch_kwh_100,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.leistung_kw,einstieg.antrieb,einstieg.laenge_mm,einstieg.kofferraum_l,reichweite_max.wltp_km",
+     "url": "https://www.mini.de/de/models/der-vollelektrische-mini-cooper/technische-daten.html/M/J01/11GC/A/M/J01/21GC/A/M/J01/11HF/A/",
+     "titel": "MINI Cooper Electric – Technische Daten / MINI Fahrzeuge vergleichen (Cooper E 29.450 €, Cooper SE 32.950 €, jeweils Gesamtpreis inkl. 19 % MwSt. und 950 € Bereitstellungskosten)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.preis",
+     "url": "https://www.mini.de/de/models/der-vollelektrische-mini-cooper.html",
+     "titel": "Der vollelektrische MINI Cooper – Leasingbeispiel Cooper E: 'Anschaffungspreis 28.500,00 € (zzgl. Überführungs- und Übergabekosten in Höhe von 950,00 €)'",
+     "stand": "10/2026",
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.version (Essential Trim),einstieg.batterie_art,einstieg.sitze",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/329564/",
+     "titel": "ADAC Autokatalog MINI Cooper E Essential Trim (ab 03/24): Batterie 40,7 kWh brutto / 36,6 kWh netto, Sitzanzahl 4",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/mini-cooper-e.webp",
+    "breite": 1000,
+    "hoehe": 643,
+    "alt": {
+     "de": "MINI Cooper Elektro Dreitürer in Rot, Ansicht schräg von vorn",
+     "en": "Red electric MINI Cooper 3-door, front three-quarter view"
+    },
+    "autor": "Ethan Llamas",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Mini_Cooper_S_Electric_J01_Classic_Chili_Red_-_front.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "MINI nennt online den Gesamtpreis inkl. 950 € Bereitstellungskosten (Cooper E 29.450 €). Eingetragen ist der Fahrzeugpreis ohne diese Kosten (28.500 €), wie im Leasingbeispiel als Anschaffungspreis ausgewiesen.",
+     "url": "https://www.mini.de/de/models/der-vollelektrische-mini-cooper/technische-daten.html/M/J01/11GC/A/M/J01/21GC/A/M/J01/11HF/A/"
+    },
+    {
+     "text": "WLTP: Cooper E 290–293 km, 14,3 kWh/100 km; Cooper SE 386–391 km, 14,7–14,6 kWh/100 km, 49,2 kWh, DC 95 kW (10–80 % in 30 min); JCW E 364–371 km, 41.950 € Gesamtpreis.",
+     "url": "https://www.mini.de/de/models/der-vollelektrische-mini-cooper/technische-daten.html/M/J01/11GC/A/M/J01/21GC/A/M/J01/11HF/A/"
+    },
+    {
+     "text": "Kofferraum 210 l bis Oberkante Sitzlehne, 800 l umgeklappt. AC-Laden bis 11 kW (0–100 % in 4:15 h beim Cooper E).",
+     "url": "https://www.mini.de/de/models/der-vollelektrische-mini-cooper/technische-daten.html/M/J01/11GC/A/M/J01/21GC/A/M/J01/11HF/A/"
+    },
+    {
+     "text": "Auf der Modellseite ist der Verbrauch fälschlich als 'km/kWh' beschriftet; die technische Datentabelle nennt 14,3 kWh/100 km.",
+     "url": "https://www.mini.de/de/models/der-vollelektrische-mini-cooper.html"
+    },
+    {
+     "text": "MINI Aceman E (5-türiger Crossover, 5 Sitze) ab 31.950 € Gesamtpreis inkl. 950 € Bereitstellung, also 31.000 € Fahrzeugpreis (ADAC: Aceman E Essential Trim 31.000 €); WLTP 303–307 km.",
+     "url": "https://www.mini.de/de/models/der-vollelektrische-mini-aceman/technische-daten.html/M/J05/31GC/A/M/J05/81GC/A/M/J05/21HF/A/"
+    }
+   ]
+  },
+  {
+   "id": "audi-a6",
+   "marke": "Audi",
+   "name": "A6 e-tron",
+   "segment": "limousine",
+   "kba": 18903,
+   "rang": 9,
+   "version": "A6 Sportback e-tron 210 kW",
+   "preis": 62800,
+   "wltp": 636,
+   "akku": null,
+   "akku_art": null,
+   "verbrauch": 13.3,
+   "dc_kw": null,
+   "dc_option_kw": null,
+   "dc_min": null,
+   "ac_kw": null,
+   "kw": 210,
+   "antrieb": null,
+   "laenge": 4928,
+   "kofferraum": 502,
+   "sitze": null,
+   "max_version": "A6 Sportback e-tron performance 270 kW",
+   "max_preis": 75600,
+   "max_wltp": 777,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis,einstieg.wltp_km,einstieg.verbrauch_kwh_100,einstieg.leistung_kw,reichweite_max.version,reichweite_max.preis",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-sportback-e-tron/konfigurator/",
+     "titel": "Audi A6 Sportback e-tron Konfigurator – Antriebe (e-tron 210 kW 62.800,00 EUR inkl. MwSt., 559–636 km, 15,4–13,3 kWh/100 km; performance 270 kW 75.600,00 EUR; quattro 315 kW 79.800,00 EUR)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.preis,einstieg.laenge_mm,einstieg.kofferraum_l,reichweite_max.wltp_km",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-sportback-e-tron/",
+     "titel": "A6 Sportback e-tron | Audi Deutschland ('ab 62.800,00 EUR inkl. MwSt.'; 'bis zu 777 km (WLTP)' mit Fußnote performance; Länge 4.928 mm; Kofferraum 502 l)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/audi-a6.webp",
+    "breite": 1000,
+    "hoehe": 506,
+    "alt": {
+     "de": "Audi A6 Avant e-tron in Grau, Ansicht schräg von vorn",
+     "en": "Grey Audi A6 Avant e-tron, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Audi_A6_Avant_e-tron_%E2%80%93_f_12102025.jpg",
+    "jahr": "2025"
+   },
+   "hinweise": [
+    {
+     "text": "WLTP-Spanne Einstieg 559–636 km und 15,4–13,3 kWh/100 km laut Konfigurator (hier jeweils der günstigste Wert).",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-sportback-e-tron/konfigurator/"
+    },
+    {
+     "text": "Für den A6 Avant e-tron (210 kW, ab 64.450 €) nennt Audi: Heckantrieb, 83 kWh brutto / 75,8 kWh netto, HPC bis 225 kW, 10–80 % in ca. 21 min, AC 11 kW (optional 22 kW), 523–608 km, 16,3–14,0 kWh/100 km. Für den Sportback sind diese Werte nicht eigens angegeben.",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-avant-e-tron/"
+    },
+    {
+     "text": "Längste Reichweite: performance 270 kW mit 100 kWh brutto / 94,9 kWh netto, DC bis 270 kW, 10–80 % in ca. 21 min, bis 777 km WLTP.",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-sportback-e-tron/"
+    },
+    {
+     "text": "Kofferraum 502 l plus 27 l Frunk, bis 1.330 l umgeklappt; Anhängelast gebremst bis 2.100 kg. Länge 4.928 mm (auf der Seite im Datenblock der performance-Version angegeben).",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-sportback-e-tron/"
+    },
+    {
+     "text": "Audi charging pro im ersten Jahr ohne Grundgebühr für Privatkunden; S line business mit beworbenem Preisvorteil.",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-sportback-e-tron/konfigurator/"
+    }
+   ]
+  },
+  {
+   "id": "audi-q6",
+   "marke": "Audi",
+   "name": "Q6 e-tron",
+   "segment": "suv",
+   "kba": 17469,
+   "rang": 10,
+   "version": "Q6 SUV e-tron 185 kW (Grundmodell)",
+   "preis": 63500,
+   "wltp": 546,
+   "akku": 75.8,
+   "akku_art": "netto",
+   "verbrauch": 15.6,
+   "dc_kw": 225,
+   "dc_option_kw": null,
+   "dc_min": 21,
+   "ac_kw": 11,
+   "kw": 185,
+   "antrieb": "RWD",
+   "laenge": 4771,
+   "kofferraum": 526,
+   "sitze": 5,
+   "max_version": "Q6 SUV e-tron performance 225 kW",
+   "max_preis": 68800,
+   "max_wltp": 662,
+   "quellen": [
+    {
+     "feld": "einstieg.version,einstieg.preis,einstieg.wltp_km,einstieg.verbrauch_kwh_100,einstieg.leistung_kw,reichweite_max.version,reichweite_max.preis",
+     "url": "https://www.audi.de/de/neuwagen/q6-e-tron/q6-suv-e-tron/konfigurator/",
+     "titel": "Audi Q6 SUV e-tron Konfigurator – Antriebe (e-tron 185 kW 63.500,00 EUR inkl. MwSt., 458–546 km, 18,4–15,6 kWh/100 km; performance 225 kW 68.800,00 EUR)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.preis,reichweite_max.wltp_km",
+     "url": "https://www.audi.de/de/neuwagen/q6-e-tron/q6-suv-e-tron/",
+     "titel": "Q6 SUV e-tron | Audi Deutschland ('ab 63.500,00 EUR inkl. MwSt.'; 'bis zu 662 km (WLTP)' mit Fußnote performance)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.batterie_kwh,einstieg.batterie_art,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.antrieb,einstieg.laenge_mm,einstieg.kofferraum_l,einstieg.sitze",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q6-e-tron/gf/336779/",
+     "titel": "ADAC Autokatalog Audi Q6 e-tron (ab 08/24), Grundpreis 63.500 Euro",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/audi-q6.webp",
+    "breite": 1000,
+    "hoehe": 528,
+    "alt": {
+     "de": "Audi Q6 e-tron S line in Grau an einer Ladesäule, Ansicht schräg von vorn",
+     "en": "Grey Audi Q6 e-tron S line at a charging station, front three-quarter view"
+    },
+    "autor": "M 93",
+    "lizenz": "CC BY-SA 3.0 de",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_S_line_%E2%80%93_f_29032026.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "WLTP-Spanne Einstieg laut Konfigurator 458–546 km und 18,4–15,6 kWh/100 km (hier jeweils der günstigste Wert). Der ADAC-Katalog nennt für dieselbe Version 533 km und 16,0 kWh/100 km (vermutlich ältere Homologation).",
+     "url": "https://www.audi.de/de/neuwagen/q6-e-tron/q6-suv-e-tron/konfigurator/"
+    },
+    {
+     "text": "Batterie Einstieg 83 kWh brutto / 75,8 kWh netto, DC bis 225 kW, 10–80 % in 21 min; AC 11 kW, optional 22 kW. performance: 100/94,9 kWh, DC 270 kW.",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q6-e-tron/gf/336779/"
+    },
+    {
+     "text": "Kofferraum 526 l plus 64 l Frunk, 1.529 l umgeklappt.",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q6-e-tron/gf/336779/"
+    },
+    {
+     "text": "Weitere Preise: S line business ab 72.800 €, e-tron quattro 315 kW ab 74.700 €. Audi charging pro im ersten Jahr ohne Grundgebühr für Privatkunden.",
+     "url": "https://www.audi.de/de/neuwagen/q6-e-tron/q6-suv-e-tron/konfigurator/"
+    },
+    {
+     "text": "Der Q6 Sportback e-tron (Coupé-SUV) kostet ab 65.900 €.",
+     "url": "https://www.audi.de/de/neuwagen/a6-e-tron/a6-sportback-e-tron/"
+    }
+   ]
+  },
+  {
    "id": "tesla-model-3",
    "marke": "Tesla",
    "name": "Model 3",
    "segment": "limousine",
    "kba": 17175,
-   "rang": 7,
+   "rang": 11,
    "version": "Model 3 (Standard) Hinterradantrieb",
    "preis": 36990,
    "wltp": 572,
@@ -573,12 +917,100 @@
    ]
   },
   {
+   "id": "mercedes-glc",
+   "marke": "Mercedes-Benz",
+   "name": "GLC",
+   "segment": "suv",
+   "kba": 15852,
+   "rang": 12,
+   "version": "GLC 250 elektrisch Avantgarde",
+   "preis": 64736,
+   "wltp": 650,
+   "akku": 85,
+   "akku_art": "netto",
+   "verbrauch": 15.0,
+   "dc_kw": 320,
+   "dc_option_kw": null,
+   "dc_min": 22,
+   "ac_kw": 11,
+   "kw": 260,
+   "antrieb": "RWD",
+   "laenge": 4845,
+   "kofferraum": 570,
+   "sitze": 5,
+   "max_version": "GLC 400 4MATIC elektrisch Long Range Edition",
+   "max_preis": 75315,
+   "max_wltp": 715,
+   "quellen": [
+    {
+     "feld": "einstieg.wltp_km,einstieg.batterie_kwh,einstieg.batterie_art,einstieg.verbrauch_kwh_100,einstieg.dc_kw,einstieg.dc_10_80_min,einstieg.ac_kw,einstieg.leistung_kw,einstieg.antrieb,einstieg.laenge_mm,einstieg.kofferraum_l,einstieg.sitze,reichweite_max.wltp_km",
+     "url": "https://www.mercedes-benz.de/passengercars/models/suv/glc-electric/overview.html",
+     "titel": "GLC Elektrisch | Mercedes-Benz – Alle technischen Daten (Strom): GLC 250 / 300 4MATIC / 400 4MATIC elektrisch",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "hersteller"
+    },
+    {
+     "feld": "einstieg.version,einstieg.preis,reichweite_max.version,reichweite_max.preis",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/",
+     "titel": "ADAC Autokatalog Mercedes-Benz GLC 540 (GLC 250 elektrisch Avantgarde ab 06/26: 64.736 €; GLC 400 elektrisch Long Range Edition 4MATIC: 75.315 €)",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.wltp_km (Zuordnung Long Range Edition)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/345732/",
+     "titel": "ADAC Autokatalog GLC 400 elektrisch Long Range Edition 4MATIC: Reichweite WLTP 715 km, 94 kWh netto",
+     "stand": null,
+     "gelesen": "2026-12-12",
+     "typ": "adac"
+    }
+   ],
+   "foto": {
+    "datei": "/images/modelle/mercedes-glc.webp",
+    "breite": 1000,
+    "hoehe": 587,
+    "alt": {
+     "de": "Mercedes-Benz GLC mit EQ-Technologie in Silber, Ansicht schräg von vorn",
+     "en": "Silver Mercedes-Benz GLC with EQ Technology, front three-quarter view"
+    },
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLC_with_EQ_Technology_IMG_7650.jpg",
+    "jahr": "2026"
+   },
+   "hinweise": [
+    {
+     "text": "Bestellbar in Deutschland: Die Modellseite verlinkt den Konfigurator (X540) und 'Verfügbare Fahrzeuge'; der Preis wird auf mercedes-benz.de aber nicht ohne JavaScript-Interaktion angezeigt, daher stammt der Preis aus dem ADAC-Katalog.",
+     "url": "https://www.mercedes-benz.de/passengercars/models/suv/glc-electric/overview.html"
+    },
+    {
+     "text": "WLTP-Spanne GLC 250 elektrisch 541–650 km und 15–18,1 kWh/100 km (hier jeweils der günstigste Wert); das Energielabel auf der Seite nennt 647 km und 15,1 kWh/100 km.",
+     "url": "https://www.mercedes-benz.de/passengercars/models/suv/glc-electric/overview.html"
+    },
+    {
+     "text": "Längste Reichweite: GLC 400 4MATIC elektrisch 568–715 km, 94 kWh nutzbar, DC bis 330 kW; die 715 km erreicht laut ADAC die Long Range Edition (75.315 €), die GLC 400 Avantgarde (72.471 €) 673 km.",
+     "url": "https://www.mercedes-benz.de/passengercars/models/suv/glc-electric/overview.html"
+    },
+    {
+     "text": "AC serienmäßig 11 kW, On-board-AC-Lader bis 22 kW optional. Kofferraum 570 l; Anhängelast gebremst 2.200 kg (GLC 250) bzw. 2.400 kg (4MATIC).",
+     "url": "https://www.mercedes-benz.de/passengercars/models/suv/glc-electric/overview.html"
+    },
+    {
+     "text": "Wie beim CLA könnte Mercedes im Direktvertrieb einen niedrigeren 'Fahrzeugpreis' als den Listenpreis anzeigen; für den GLC wurde online kein Preis gelesen.",
+     "url": "https://www.mercedes-benz.de/passengercars/models/saloon/cla-electric/overview.html"
+    }
+   ]
+  },
+  {
    "id": "cupra-tavascan",
    "marke": "Cupra",
    "name": "Tavascan",
    "segment": "suv",
    "kba": 15692,
-   "rang": 8,
+   "rang": 13,
    "version": "Tavascan 140 kW (190 PS) 58 kWh",
    "preis": 49900,
    "wltp": 441,
@@ -650,7 +1082,7 @@
    "name": "Born",
    "segment": "kompakt",
    "kba": 15666,
-   "rang": 9,
+   "rang": 14,
    "version": "Born 140 kW (190 PS) 58 kWh",
    "preis": 39990,
    "wltp": 484,
@@ -722,7 +1154,7 @@
    "name": "ë-C3",
    "segment": "klein",
    "kba": 14761,
-   "rang": 10,
+   "rang": 15,
    "version": "ë-C3 YOU Elektromotor 113 Urban-Range",
    "preis": 20140,
    "wltp": 215,
@@ -806,7 +1238,7 @@
    "name": "Inster",
    "segment": "klein",
    "kba": 12729,
-   "rang": 11,
+   "rang": 16,
    "version": "INSTER Select 42 kWh, 71 kW (97 PS)",
    "preis": 24650,
    "wltp": 327,
@@ -894,7 +1326,7 @@
    "name": "Explorer",
    "segment": "suv",
    "kba": 11055,
-   "rang": 12,
+   "rang": 17,
    "version": "Explorer Style Standard Range RWD (58 kWh)",
    "preis": 39900,
    "wltp": 436,
@@ -970,7 +1402,7 @@
    "name": "Spring",
    "segment": "klein",
    "kba": 10810,
-   "rang": 13,
+   "rang": 18,
    "version": "Spring Expression electric 80",
    "preis": 17900,
    "wltp": 246,
@@ -1082,7 +1514,7 @@
    "name": "500 Elektro",
    "segment": "klein",
    "kba": 9793,
-   "rang": 14,
+   "rang": 19,
    "version": "500 Elektro Pop Limousine 23,8 kWh (21 kWh netto), 70 kW",
    "preis": 25990,
    "wltp": 190,
@@ -1150,7 +1582,7 @@
    "name": "T03",
    "segment": "klein",
    "kba": 9700,
-   "rang": 15,
+   "rang": 20,
    "version": "T03 (einzige Version, 37,3 kWh LFP, 70 kW)",
    "preis": 18900,
    "wltp": 275,
@@ -1222,7 +1654,7 @@
    "name": "EV3",
    "segment": "suv",
    "kba": 9302,
-   "rang": 16,
+   "rang": 21,
    "version": "Air 58,3 kWh, 150 kW, Frontantrieb (17-Zoll)",
    "preis": 36190,
    "wltp": 436,
@@ -1298,7 +1730,7 @@
    "name": "5 E-Tech",
    "segment": "klein",
    "kba": 9116,
-   "rang": 17,
+   "rang": 22,
    "version": "Evolution E-Tech elektrisch 120 Urban Range (40 kWh)",
    "preis": 26490,
    "wltp": 317,
@@ -1382,7 +1814,7 @@
    "name": "EV2",
    "segment": "suv",
    "kba": 8046,
-   "rang": 18,
+   "rang": 23,
    "version": "Light 4-Sitzer 42,2 kWh, 108 kW, Frontantrieb (16-Zoll)",
    "preis": 26600,
    "wltp": 317,
@@ -1458,7 +1890,7 @@
    "name": "Twingo E-Tech",
    "segment": "klein",
    "kba": 8008,
-   "rang": 19,
+   "rang": 24,
    "version": "Evolution 80 Urban Range (27,5 kWh)",
    "preis": 19990,
    "wltp": 251,
@@ -1570,7 +2002,7 @@
    "name": "EX30",
    "segment": "suv",
    "kba": 7714,
-   "rang": 20,
+   "rang": 25,
    "version": "EX30 P3 Electric Essential",
    "preis": 34990,
    "wltp": 335,
@@ -1646,7 +2078,7 @@
    "name": "Corsa Electric",
    "segment": "klein",
    "kba": 7473,
-   "rang": 21,
+   "rang": 26,
    "version": "Start 46 (49) kWh, 100 kW (136 PS)",
    "preis": 29990,
    "wltp": 357,
@@ -1734,7 +2166,7 @@
    "name": "B10",
    "segment": "suv",
    "kba": 6647,
-   "rang": 22,
+   "rang": 27,
    "version": "ProMax EU-LOOK 68,7 kWh, 160 kW",
    "preis": 33400,
    "wltp": 450,
@@ -1801,366 +2233,6 @@
     {
      "text": "Leapmotor nennt eine DC-Spitze von 168 kW (Technikseite) und an anderer Stelle 169 kW (FAQ der Modellseite).",
      "url": "https://www.leapmotor.net/de-de/modelle/b10"
-    }
-   ]
-  },
-  {
-   "id": "ford-puma",
-   "marke": "Ford",
-   "name": "Puma Gen-E",
-   "segment": "suv",
-   "kba": 6480,
-   "rang": 23,
-   "version": "Gen-E 46,8 kWh, 123,5 kW",
-   "preis": 36900,
-   "wltp": 419,
-   "akku": 46.8,
-   "akku_art": "netto",
-   "verbrauch": 13.0,
-   "dc_kw": 100,
-   "dc_option_kw": null,
-   "dc_min": 26,
-   "ac_kw": null,
-   "kw": 123.5,
-   "antrieb": "FWD",
-   "laenge": 4214,
-   "kofferraum": 523,
-   "sitze": 5,
-   "max_version": "Gen-E (alle Versionen gleiche Batterie; Basis mit größtem WLTP-Wert)",
-   "max_preis": 36900,
-   "max_wltp": 419,
-   "quellen": [
-    {
-     "feld": "preis,batterie_kwh,batterie_art,leistung_kw,antrieb,verbrauch_kwh_100,wltp_km,reichweite_max (S. 3 Motoren und Modellpreise; 'Nutzbare Batteriekapazität'; gültig ab 16.07.2026)",
-     "url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_pumaGen-E-16.07.2026.pdf",
-     "titel": "Der Ford Puma Gen-E – Preisliste",
-     "stand": "16.07.2026",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    },
-    {
-     "feld": "dc_kw,dc_10_80_min,laenge_mm,kofferraum_l,sitze (S. 2–3; Länge ohne Anhängevorrichtung 4.214 mm; Ladevolumen bis zur Gepäckablage 523 l, bis zum Dach 574 l, Frunk 43 l)",
-     "url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/Technische_Daten_des_vollelektrischen_Ford_Puma_Gen-E_zur_Preisliste_vom_11.02.2026_s.pdf",
-     "titel": "Technische Daten Puma Gen-E (Markt Deutschland, Modelljahr 2027)",
-     "stand": "veröffentlicht 2026-07-16",
-     "gelesen": "2026-12-12",
-     "typ": "hersteller"
-    }
-   ],
-   "foto": {
-    "datei": "/images/modelle/ford-puma.webp",
-    "breite": 1000,
-    "hoehe": 568,
-    "alt": {
-     "de": "Ford Puma Gen-E in Gelb, Ansicht schräg von vorn",
-     "en": "Yellow Ford Puma Gen-E, front three-quarter view"
-    },
-    "autor": "M 93",
-    "lizenz": "CC BY-SA 3.0 de",
-    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
-    "quelle": "https://commons.wikimedia.org/wiki/File:Ford_Puma_Gen-E_Premium_%E2%80%93_f_22062025.jpg",
-    "jahr": "2025"
-   },
-   "hinweise": [
-    {
-     "text": "Ford gibt Spannen an: WLTP 386–419 km und 14,6–13,0 kWh/100 km für den Gen-E; hier der jeweils günstigste Wert (passend zu 419 km).",
-     "url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_pumaGen-E-16.07.2026.pdf"
-    },
-    {
-     "text": "Die Preisliste vom 16.07.2026 ist die auf ford.de verlinkte aktuelle Liste (daneben eine Liste für Lagerfahrzeuge).",
-     "url": "https://www.ford.de/fahrzeuge/ford-puma-gen-e/pricelist"
-    }
-   ]
-  },
-  {
-   "id": "byd-dolphin-surf",
-   "marke": "BYD",
-   "name": "Dolphin Surf",
-   "segment": "klein",
-   "kba": 6415,
-   "rang": 24,
-   "version": "Active 30 kWh, 65 kW",
-   "preis": 23490,
-   "wltp": 220,
-   "akku": 30,
-   "akku_art": null,
-   "verbrauch": 15.5,
-   "dc_kw": 65,
-   "dc_option_kw": null,
-   "dc_min": 29,
-   "ac_kw": 11,
-   "kw": 65,
-   "antrieb": "FWD",
-   "laenge": 3990,
-   "kofferraum": 308,
-   "sitze": 4,
-   "max_version": "Boost 43,2 kWh, 65 kW",
-   "max_preis": 27490,
-   "max_wltp": 322,
-   "quellen": [
-    {
-     "feld": "preis (UVP Active 23.490 €, Boost 27.490 €, Comfort 31.490 €),reichweite_max",
-     "url": "https://www.byd.com/de/konfiguration/dolphin-surf",
-     "titel": "BYD DOLPHIN SURF 2026 konfigurieren",
-     "stand": null,
-     "gelesen": "2026-12-12",
-     "typ": "hersteller"
-    },
-    {
-     "feld": "wltp_km,batterie_kwh,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze ('4-Sitzer' für alle Versionen),reichweite_max.wltp_km",
-     "url": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf",
-     "titel": "BYD DOLPHIN SURF Informationsblatt (Brochure DE 2026)",
-     "stand": null,
-     "gelesen": "2026-12-12",
-     "typ": "hersteller"
-    }
-   ],
-   "foto": {
-    "datei": "/images/modelle/byd-dolphin-surf.webp",
-    "breite": 1000,
-    "hoehe": 669,
-    "alt": {
-     "de": "BYD Dolphin Surf in Limettengrün, Ansicht schräg von vorn",
-     "en": "Lime green BYD Dolphin Surf, front three-quarter view"
-    },
-    "autor": "Alexander-93",
-    "lizenz": "CC BY-SA 4.0",
-    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IAA_2025_DSC_2256.jpg",
-    "jahr": "2025"
-   },
-   "hinweise": [
-    {
-     "text": "Laut Ausstattungsliste sind alle Versionen 4-Sitzer.",
-     "url": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf"
-    },
-    {
-     "text": "Aktion: Barkauf Active ab 13.990 € = UVP abzüglich BYD E-Bonus und angenommener staatlicher E-Auto-Prämie bis 6.000 € (nur bei Förderberechtigung).",
-     "url": "https://www.byd.com/de/angebot-2026/dolphin-surf"
-    }
-   ]
-  },
-  {
-   "id": "hyundai-kona",
-   "marke": "Hyundai",
-   "name": "Kona Elektro",
-   "segment": "suv",
-   "kba": 6260,
-   "rang": 25,
-   "version": "Select 49 kWh, 99 kW, Frontantrieb (17-Zoll)",
-   "preis": 38340,
-   "wltp": 380,
-   "akku": 49,
-   "akku_art": null,
-   "verbrauch": 14.6,
-   "dc_kw": 74,
-   "dc_option_kw": null,
-   "dc_min": 38.5,
-   "ac_kw": 11,
-   "kw": 99,
-   "antrieb": "FWD",
-   "laenge": 4355,
-   "kofferraum": 466,
-   "sitze": null,
-   "max_version": "Select 65 kWh, 150 kW, Frontantrieb (17-Zoll)",
-   "max_preis": 41340,
-   "max_wltp": 510,
-   "quellen": [
-    {
-     "feld": "preis,reichweite_max.preis (S. 3 Fahrzeugpreise, UPE)",
-     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
-     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
-     "stand": "Dezember 2026",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    },
-    {
-     "feld": "batterie_kwh,ac_kw,dc_kw,dc_10_80_min,leistung_kw,antrieb (S. 19 Technische Daten 1/6; DC 10–80 % 'ca. 38,5 Min.' an 350-kW-Säule)",
-     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
-     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
-     "stand": "Dezember 2026",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    },
-    {
-     "feld": "laenge_mm,kofferraum_l (S. 20; Kofferraum min. 466 l, max. 1.300 l, Frunk 27 l)",
-     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
-     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
-     "stand": "Dezember 2026",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    },
-    {
-     "feld": "verbrauch_kwh_100,wltp_km,reichweite_max.wltp_km (S. 22; 65 kWh 17-Zoll 510 km)",
-     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf",
-     "titel": "Preise und Ausstattung Hyundai KONA Elektro (Preisliste MY27)",
-     "stand": "Dezember 2026",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    },
-    {
-     "feld": "reichweite_max.version (Select 65 kWh mit 17-Zoll-Felgen bis zu 510 km)",
-     "url": "https://www.hyundai.com/de/de/modelle/kona-elektro.html",
-     "titel": "Hyundai KONA Elektro – Modellseite",
-     "stand": null,
-     "gelesen": "2026-12-12",
-     "typ": "hersteller"
-    }
-   ],
-   "foto": {
-    "datei": "/images/modelle/hyundai-kona.webp",
-    "breite": 1000,
-    "hoehe": 532,
-    "alt": {
-     "de": "Hyundai Kona Elektro in Silber, Ansicht schräg von vorn",
-     "en": "Silver Hyundai Kona Electric, front three-quarter view"
-    },
-    "autor": "M 93",
-    "lizenz": "CC BY-SA 3.0 de",
-    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
-    "quelle": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_Elektro_Prime_%28II%29_%E2%80%93_f_22082025.jpg",
-    "jahr": "2025"
-   },
-   "hinweise": [
-    {
-     "text": "Wärmepumpe nur im Elektro-Komfort-Paket (1.200 € bei Select). DC-Ladedauer 10–80 % gibt Hyundai für beide Batterien mit ca. 38,5 Min. an.",
-     "url": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/kona-elektro/hyundai_Kona_elektro_preisliste_MY27.pdf"
-    }
-   ]
-  },
-  {
-   "id": "kia-ev4",
-   "marke": "Kia",
-   "name": "EV4",
-   "segment": "limousine",
-   "kba": 5624,
-   "rang": 26,
-   "version": "Air 58,3 kWh, 150 kW, Frontantrieb (17-Zoll)",
-   "preis": 37590,
-   "wltp": 440,
-   "akku": 58.3,
-   "akku_art": null,
-   "verbrauch": 14.7,
-   "dc_kw": 101,
-   "dc_option_kw": null,
-   "dc_min": 29,
-   "ac_kw": 11,
-   "kw": 150,
-   "antrieb": "FWD",
-   "laenge": 4430,
-   "kofferraum": 435,
-   "sitze": 5,
-   "max_version": "Air 81,4 kWh, 150 kW, Frontantrieb (17-Zoll)",
-   "max_preis": 43240,
-   "max_wltp": 625,
-   "quellen": [
-    {
-     "feld": "preis,wltp_km,verbrauch_kwh_100,reichweite_max (S. 4 Preistabelle, UVP inkl. 19 % MwSt.)",
-     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf",
-     "titel": "Der Kia EV4. Preise / Daten (Preisliste)",
-     "stand": "16. November 2026 (Modelljahr 2027)",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    },
-    {
-     "feld": "batterie_kwh,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,sitze (S. 13 Technische Daten; 10–80 % an 350-kW-Säule)",
-     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf",
-     "titel": "Der Kia EV4. Preise / Daten (Preisliste)",
-     "stand": "16. November 2026 (Modelljahr 2027)",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    },
-    {
-     "feld": "laenge_mm,kofferraum_l (S. 14; Länge 4.430 mm, GT-Line 4.450 mm; 435 l FWD, 390 l AWD)",
-     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf",
-     "titel": "Der Kia EV4. Preise / Daten (Preisliste)",
-     "stand": "16. November 2026 (Modelljahr 2027)",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    }
-   ],
-   "foto": {
-    "datei": "/images/modelle/kia-ev4.webp",
-    "breite": 1000,
-    "hoehe": 672,
-    "alt": {
-     "de": "Kia EV4 in Grau, Ansicht schräg von vorn",
-     "en": "Grey Kia EV4, front three-quarter view"
-    },
-    "autor": "Alexander Migl",
-    "lizenz": "CC BY-SA 4.0",
-    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "quelle": "https://commons.wikimedia.org/wiki/File:Kia_EV4_GT-Line_Automesse_Ludwigsburg_2025_DSC_2534.jpg",
-    "jahr": "2025"
-   },
-   "hinweise": [
-    {
-     "text": "Die Preisliste MJ 2027 enthält auch eine Allradversion 81,4 kWh, 195 kW (Black Edition ab 48.730 €, GT-Line ab 51.940 €). EV4 Fastback (ab 41.490 €) und EV4 GT haben eigene Preislisten.",
-     "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf"
-    }
-   ]
-  },
-  {
-   "id": "fiat-grande-panda",
-   "marke": "Fiat",
-   "name": "Grande Panda Elektro",
-   "segment": "klein",
-   "kba": 5117,
-   "rang": 27,
-   "version": "Grande Panda Elektro POP 44 kWh (43,8 kWh netto), 83 kW",
-   "preis": 25990,
-   "wltp": 320,
-   "akku": 43.8,
-   "akku_art": "netto",
-   "verbrauch": 16.8,
-   "dc_kw": 100,
-   "dc_option_kw": null,
-   "dc_min": null,
-   "ac_kw": 11,
-   "kw": 83,
-   "antrieb": "FWD",
-   "laenge": 3999,
-   "kofferraum": 361,
-   "sitze": 5,
-   "max_version": "Grande Panda Elektro ICON 54 kWh (52,8 kWh netto)",
-   "max_preis": 30990,
-   "max_wltp": 400,
-   "quellen": [
-    {
-     "feld": "preis,version,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze,reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
-     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf",
-     "titel": "Fiat Grande Panda – Preise & Ausstattungen",
-     "stand": "November 2026",
-     "gelesen": "2026-12-12",
-     "typ": "preisliste"
-    }
-   ],
-   "foto": {
-    "datei": "/images/modelle/fiat-grande-panda.webp",
-    "breite": 1000,
-    "hoehe": 573,
-    "alt": {
-     "de": "Fiat Grande Panda Elektro in Bronze, Ansicht schräg von vorn",
-     "en": "Bronze Fiat Grande Panda Elektro, front three-quarter view"
-    },
-    "autor": "M 93",
-    "lizenz": "CC BY-SA 3.0 de",
-    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
-    "quelle": "https://commons.wikimedia.org/wiki/File:Fiat_Grande_Panda_Elektro_La_Prima_%E2%80%93_f_19072025.jpg",
-    "jahr": "2025"
-   },
-   "hinweise": [
-    {
-     "text": "Neu: 54-kWh-Batterie (52,8 netto, LFP) bis 400 km WLTP, ab POP 28.990 € (POP 392 km, ICON 400 km, LA PRIMA 397 km).",
-     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf"
-    },
-    {
-     "text": "DC 20-80 % ca. 27 Min. (44 kWh) bzw. 28 Min. (54 kWh) an 100-kW-Säule; AC 11 kW serienmäßig (7 kW einphasig mit optionalem Spiralkabel).",
-     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf"
-    },
-    {
-     "text": "Brutto 44 kWh / netto 43,8 kWh (Einstieg).",
-     "url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-Grande-Panda.pdf"
     }
    ]
   }

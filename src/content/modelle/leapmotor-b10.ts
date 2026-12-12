@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'leapmotor-b10', related: ['leapmotor-t03', 'hyundai-kona', 'elektro-suv', 'elektroauto-laden-kosten'], sources: ['kba', 'ionity', 'enbw', 'adacWinter'],
+  id: 'leapmotor-b10', related: ['leapmotor-t03', 'kia-ev3', 'elektro-suv', 'elektroauto-laden-kosten'], sources: ['kba', 'ionity', 'enbw', 'adacWinter'],
   de: {
     title: 'Leapmotor B10 2026: Preis, großer Akku und Schnellladen',
     description: 'Leapmotor B10 2026 in Deutschland: nur noch eine Batterie, Listenpreis, WLTP-Reichweite, Ladezeit an der Schnellladesäule und Kosten je Kilowattstunde Akku.',
@@ -20,13 +20,13 @@ export default defineModel({
     body: (h, m) => {
       const suv = h.M.auswahl({ segment: 'suv' });
       const med = h.M.mediaan(suv.map((x) => x.preis));
-      const kona = h.m('hyundai-kona');
+      const kona = h.m('kia-ev3');
       const t03 = h.m('leapmotor-t03');
       return `
 <h2>Leapmotor B10 im Preisvergleich der Elektro-SUV</h2>
-<p>Unter den ${h.num(suv.length)} meistgekauften Elektro-SUV unserer Liste liegt der mittlere Einstiegspreis bei ${h.eur(med)}. Der B10 bleibt mit ${h.eur(m.preis)} darunter und hat trotzdem einen der größeren Akkus. Ein Beispiel aus derselben Größenklasse: Der ${h.a('hyundai-kona', 'Hyundai Kona Elektro')} startet bei ${h.eur(kona.preis)} mit ${h.num(kona.akku ?? 0)} kWh und ${h.num(kona.wltp)} km. Beim B10 sind es ${h.num(m.akku ?? 0, 1)} kWh und ${h.num(m.wltp)} km für weniger Geld. Wie die übrigen SUV abschneiden, zeigt ${h.a('elektro-suv', 'unsere SUV-Übersicht')}.</p>
+<p>Unter den ${h.num(suv.length)} meistgekauften Elektro-SUV unserer Liste liegt der mittlere Einstiegspreis bei ${h.eur(med)}. Der B10 bleibt mit ${h.eur(m.preis)} darunter und hat trotzdem einen der größeren Akkus. Ein Beispiel aus derselben Größenklasse: Der ${h.a('kia-ev3', 'Kia EV3')} startet bei ${h.eur(kona.preis)} mit ${h.num(kona.akku ?? 0)} kWh und ${h.num(kona.wltp)} km. Beim B10 sind es ${h.num(m.akku ?? 0, 1)} kWh und ${h.num(m.wltp)} km für weniger Geld. Wie die übrigen SUV abschneiden, zeigt ${h.a('elektro-suv', 'unsere SUV-Übersicht')}.</p>
 <h2>Der Haken: Verbrauch über dem Durchschnitt</h2>
-<p>Leapmotor nennt ${h.num(m.verbrauch ?? 0, 1)} kWh je 100 km. Der Kona kommt laut Hyundai mit ${h.num(kona.verbrauch ?? 0, 1)} kWh aus. Ein Teil des Akkuvorteils geht also an den höheren Verbrauch. Für Ihre Stromrechnung heißt das: Auf ${h.num(h.P.exemple.valeurs.km)} km im Jahr braucht der B10 nach Norm rund ${h.num(Math.round((m.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh, der Kona ${h.num(Math.round((kona.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh. Was eine Kilowattstunde zu Hause und unterwegs kostet, steht auf ${h.a('elektroauto-laden-kosten', 'der Seite zu den Ladekosten')}.</p>
+<p>Leapmotor nennt ${h.num(m.verbrauch ?? 0, 1)} kWh je 100 km. Der Kia EV3 kommt laut Kia mit ${h.num(kona.verbrauch ?? 0, 1)} kWh aus. Ein Teil des Akkuvorteils geht also an den höheren Verbrauch. Für Ihre Stromrechnung heißt das: Auf ${h.num(h.P.exemple.valeurs.km)} km im Jahr braucht der B10 nach Norm rund ${h.num(Math.round((m.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh, der Kona ${h.num(Math.round((kona.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh. Was eine Kilowattstunde zu Hause und unterwegs kostet, steht auf ${h.a('elektroauto-laden-kosten', 'der Seite zu den Ladekosten')}.</p>
 <h2>Vom T03 zum B10: der Sprung innerhalb der Marke</h2>
 <p>Der kleine ${h.a('leapmotor-t03', 'Leapmotor T03')} kostet ${h.eur(t03.preis)}, also ${h.eur(m.preis - t03.preis)} weniger. Dafür hat er ${h.num(t03.akku ?? 0, 1)} kWh Akku und ${h.num(t03.wltp)} km WLTP. Der B10 ist mit ${h.num(m.laenge ?? 0)} mm deutlich länger, fasst ${h.num(m.kofferraum ?? 0)} Liter im Kofferraum und hat Hinterradantrieb mit ${h.num(m.kw ?? 0)} kW. Wer mit dem T03 liebäugelt, aber regelmäßig Autobahn fährt, sollte beide nebeneinanderlegen: Beim Schnellladen trennen sie Welten, ${h.num(t03.dc_kw ?? 0)} kW gegen ${h.num(m.dc_kw ?? 0)} kW.</p>
 <h2>Winter und Langstrecke</h2>
@@ -52,13 +52,13 @@ export default defineModel({
     body: (h, m) => {
       const suv = h.M.auswahl({ segment: 'suv' });
       const med = h.M.mediaan(suv.map((x) => x.preis));
-      const kona = h.m('hyundai-kona');
+      const kona = h.m('kia-ev3');
       const t03 = h.m('leapmotor-t03');
       return `
 <h2>Leapmotor B10 against other electric SUVs</h2>
-<p>Across the ${h.num(suv.length)} best-selling electric SUVs on our list, the median entry price is ${h.eur(med)}. The B10 undercuts that at ${h.eur(m.preis)} and still carries one of the larger batteries. Take the ${h.a('hyundai-kona', 'Hyundai Kona Elektro')}: it starts at ${h.eur(kona.preis)} with ${h.num(kona.akku ?? 0)} kWh and ${h.num(kona.wltp)} km. The B10 offers ${h.num(m.akku ?? 0, 1)} kWh and ${h.num(m.wltp)} km for less money. The rest of the field is in ${h.a('elektro-suv', 'our electric SUV overview')}.</p>
+<p>Across the ${h.num(suv.length)} best-selling electric SUVs on our list, the median entry price is ${h.eur(med)}. The B10 undercuts that at ${h.eur(m.preis)} and still carries one of the larger batteries. Take the ${h.a('kia-ev3', 'Kia EV3')}: it starts at ${h.eur(kona.preis)} with ${h.num(kona.akku ?? 0)} kWh and ${h.num(kona.wltp)} km. The B10 offers ${h.num(m.akku ?? 0, 1)} kWh and ${h.num(m.wltp)} km for less money. The rest of the field is in ${h.a('elektro-suv', 'our electric SUV overview')}.</p>
 <h2>The catch: higher consumption</h2>
-<p>Leapmotor quotes ${h.num(m.verbrauch ?? 0, 1)} kWh per 100 km; Hyundai gives the Kona ${h.num(kona.verbrauch ?? 0, 1)} kWh. Part of the battery advantage is eaten up by that. Over ${h.num(h.P.exemple.valeurs.km)} km a year the B10 uses about ${h.num(Math.round((m.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh on paper, the Kona ${h.num(Math.round((kona.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh. What a kWh costs at home and on the road is covered on ${h.a('elektroauto-laden-kosten', 'our charging cost page')}.</p>
+<p>Leapmotor quotes ${h.num(m.verbrauch ?? 0, 1)} kWh per 100 km; Kia gives the EV3 ${h.num(kona.verbrauch ?? 0, 1)} kWh. Part of the battery advantage is eaten up by that. Over ${h.num(h.P.exemple.valeurs.km)} km a year the B10 uses about ${h.num(Math.round((m.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh on paper, the Kona ${h.num(Math.round((kona.verbrauch ?? 0) * h.P.exemple.valeurs.km / 100))} kWh. What a kWh costs at home and on the road is covered on ${h.a('elektroauto-laden-kosten', 'our charging cost page')}.</p>
 <h2>From T03 to B10 within the brand</h2>
 <p>The small ${h.a('leapmotor-t03', 'Leapmotor T03')} costs ${h.eur(t03.preis)}, which is ${h.eur(m.preis - t03.preis)} less, with ${h.num(t03.akku ?? 0, 1)} kWh and ${h.num(t03.wltp)} km WLTP. The B10 is much longer at ${h.num(m.laenge ?? 0)} mm, holds ${h.num(m.kofferraum ?? 0)} litres in the boot and drives the rear wheels with ${h.num(m.kw ?? 0)} kW. If you are tempted by the T03 but use the Autobahn a lot, compare the two side by side: at rapid chargers it is ${h.num(t03.dc_kw ?? 0)} kW against ${h.num(m.dc_kw ?? 0)} kW.</p>
 <h2>Winter and long trips</h2>

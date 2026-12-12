@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'opel-corsa', related: ['renault-5', 'fiat-grande-panda', 'wallbox', 'elektroauto-kleinwagen'], sources: ['kba', 'adacWallbox', 'bdew', 'bafaVoraussetzungen'],
+  id: 'opel-corsa', related: ['renault-5', 'kia-ev2', 'wallbox', 'elektroauto-kleinwagen'], sources: ['kba', 'adacWallbox', 'bdew', 'bafaVoraussetzungen'],
   de: {
     title: 'Opel Corsa Electric 2026: Preis, Akku und Laden zu Hause',
     description: 'Opel Corsa Electric 2026: Listenpreis des Start, WLTP-Reichweite beider Akkus, einphasiges Laden ab Werk und ein Widerspruch zur Akkugröße in der Preisliste.',
@@ -17,7 +17,6 @@ export default defineModel({
       { q: 'Wie weit fährt der Opel Corsa Electric bei Frost?', a: `Um 0 °C rechnen wir mit rund ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') / 5) * 5)} km statt ${h.num(m.wltp)} km für den Start. Die Version mit dem größeren Akku kommt in derselben Rechnung auf etwa ${h.num(Math.round(h.M.alltagsReichweite(m.max_wltp ?? 0, 'winter') / 5) * 5)} km. Grundlage ist der Mehrverbrauch von bis zu ${h.num(h.P.reichweite.mehrverbrauch_0grad_pct)} %, den der ADAC bei Kälte gemessen hat.` },
     ],
     body: (h, m) => {
-      const gp = h.m('fiat-grande-panda');
       const r5 = h.m('renault-5');
       return `
 <h2>Laden zu Hause: was der Bordlader des Corsa Electric ausmacht</h2>
@@ -27,7 +26,7 @@ export default defineModel({
 <h2>Kleiner oder großer Akku im Opel Corsa Electric?</h2>
 <p>Zwischen den beiden Start-Versionen liegen ${h.eur((m.max_preis ?? 0) - m.preis)}. Dafür bekommen Sie ${h.num((m.max_wltp ?? 0) - m.wltp)} km mehr WLTP-Reichweite und mehr Motorleistung. Wer vor allem in der Stadt und im Umland unterwegs ist, kommt mit ${h.num(m.wltp)} km gut aus. Bei regelmäßigen Strecken über 150 km am Stück spricht mehr für den größeren Akku, gerade im Winter.</p>
 <h2>Kofferraum: der Corsa ist hier knapp</h2>
-<p>Mit ${h.num(m.kofferraum ?? 0)} Litern ist der Gepäckraum kleiner als beim ${h.a('fiat-grande-panda', 'Fiat Grande Panda')} (${h.num(gp.kofferraum ?? 0)} l) und beim ${h.a('renault-5', 'Renault 5')} (${h.num(r5.kofferraum ?? 0)} l). Die Außenlänge beträgt ${h.num(m.laenge ?? 0)} mm. Wer oft sperrige Dinge transportiert, sollte das vor dem Kauf ausprobieren; weitere Stadtautos zeigt ${h.a('elektroauto-kleinwagen', 'der Überblick über elektrische Kleinwagen')}.</p>`;
+<p>Mit ${h.num(m.kofferraum ?? 0)} Litern ist der Gepäckraum kleiner als beim ${h.a('renault-5', 'Renault 5')} (${h.num(r5.kofferraum ?? 0)} l). Die Außenlänge beträgt ${h.num(m.laenge ?? 0)} mm. Wer oft sperrige Dinge transportiert, sollte das vor dem Kauf ausprobieren; weitere Stadtautos zeigt ${h.a('elektroauto-kleinwagen', 'der Überblick über elektrische Kleinwagen')}.</p>`;
     },
   },
   en: {
@@ -46,7 +45,6 @@ export default defineModel({
       { q: 'How far does the Opel Corsa Electric go in freezing weather?', a: `Around 0 °C we estimate about ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') / 5) * 5)} km instead of ${h.num(m.wltp)} km for the Start. The larger-battery version comes out at roughly ${h.num(Math.round(h.M.alltagsReichweite(m.max_wltp ?? 0, 'winter') / 5) * 5)} km on the same basis. The estimate uses the up to ${h.num(h.P.reichweite.mehrverbrauch_0grad_pct)}% extra consumption that ADAC, Germany’s motoring club, measured in the cold.` },
     ],
     body: (h, m) => {
-      const gp = h.m('fiat-grande-panda');
       const r5 = h.m('renault-5');
       return `
 <h2>Home charging: why the Corsa Electric’s on-board charger matters</h2>
@@ -56,7 +54,7 @@ export default defineModel({
 <h2>Small or large battery in the Opel Corsa Electric?</h2>
 <p>The two Start versions are ${h.eur((m.max_preis ?? 0) - m.preis)} apart. The extra money buys ${h.num((m.max_wltp ?? 0) - m.wltp)} km more WLTP range and a stronger motor. If you mostly drive in town and the suburbs, ${h.num(m.wltp)} km is plenty. Regular trips of more than 150 km in one go, especially in winter, make a better case for the bigger battery.</p>
 <h2>Boot space: tight for the class</h2>
-<p>At ${h.num(m.kofferraum ?? 0)} litres the boot is smaller than in the ${h.a('fiat-grande-panda', 'Fiat Grande Panda')} (${h.num(gp.kofferraum ?? 0)} l) or the ${h.a('renault-5', 'Renault 5')} (${h.num(r5.kofferraum ?? 0)} l). The car is ${h.num(m.laenge ?? 0)} mm long. If you often carry bulky items, check them at the dealer; more city cars are listed in ${h.a('elektroauto-kleinwagen', 'our overview of small electric cars')}.</p>`;
+<p>At ${h.num(m.kofferraum ?? 0)} litres the boot is smaller than in the ${h.a('renault-5', 'Renault 5')} (${h.num(r5.kofferraum ?? 0)} l). The car is ${h.num(m.laenge ?? 0)} mm long. If you often carry bulky items, check them at the dealer; more city cars are listed in ${h.a('elektroauto-kleinwagen', 'our overview of small electric cars')}.</p>`;
     },
   },
 });

@@ -9,14 +9,14 @@ sys.argv = [a for a in sys.argv if a != '--test']
 W = sys.argv[1] if len(sys.argv) > 1 else '/Users/mottalib/Documents/GitHub/reports/etude-ve-velo-pays-2026-12-12/construction/de-eauto-travail'
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KBA = json.load(open(os.path.join(W, 'kba-2026.json')))
-SEG = {'klein': ['dacia-spring', 'leapmotor-t03', 'hyundai-inster', 'citroen-e-c3', 'fiat-500e', 'renault-5', 'renault-twingo', 'fiat-grande-panda', 'byd-dolphin-surf', 'opel-corsa'],
-       'kompakt': ['vw-id3', 'cupra-born', 'mg4-urban'], 'limousine': ['tesla-model-3', 'vw-id7', 'kia-ev4']}
+SEG = {'klein': ['dacia-spring', 'leapmotor-t03', 'hyundai-inster', 'citroen-e-c3', 'fiat-500e', 'renault-5', 'renault-twingo', 'fiat-grande-panda', 'byd-dolphin-surf', 'opel-corsa', 'mini-cooper-e'],
+       'kompakt': ['vw-id3', 'cupra-born', 'mg4-urban'], 'limousine': ['tesla-model-3', 'vw-id7', 'kia-ev4', 'mercedes-cla', 'audi-a6']}
 seg = lambda i: next((k for k, v in SEG.items() if i in v), 'suv')
 fotos = {}
 for f in glob.glob(os.path.join(W, 'photos', 'meta-*.json')):
     fotos.update({k: v for k, v in json.load(open(f)).items() if k != 'manquants'})
 # Anzeigename : Schreibweise des Herstellers gekürzt (Menü-Auswahl, check-rendu « choix coupé »).
-NAMEN = {'renault-5': '5 E-Tech', 'renault-twingo': 'Twingo E-Tech', 'hyundai-inster': 'Inster'}
+NAMEN = {'mercedes-cla': 'CLA', 'mercedes-glc': 'GLC', 'audi-q6': 'Q6 e-tron', 'audi-a6': 'A6 e-tron', 'mini-cooper-e': 'Cooper E', 'renault-5': '5 E-Tech', 'renault-twingo': 'Twingo E-Tech', 'hyundai-inster': 'Inster'}
 out, fehlt = [], []
 for f in sorted(glob.glob(os.path.join(W, 'specs', '*.json'))):
     s = json.load(open(f)); i = s['id']; e = s['einstieg']; x = s.get('reichweite_max') or {}
