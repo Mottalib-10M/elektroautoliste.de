@@ -24,12 +24,14 @@ const SITUATIONEN: Record<Locale, Array<{ label: string; sub: string; group: str
   ],
 };
 export const navCategories = (lang: Locale): Array<NavCategory & { sub: string }> => SITUATIONEN[lang].map((c) => ({ label: c.label, sub: c.sub,
-  links: [...(c.group === 'waehlen' && lang === 'de' ? [link('alle-modelle', lang)] : []), ...PAGES.filter((p) => p.group === c.group && !p.noindex).map((p) => ({ href: route(p.id, lang), label: p[lang].menu })),
+  links: [...(c.group === 'waehlen' && lang === 'de' ? [link('alle-modelle', lang)] : []), ...PAGES.filter((p) => !(lang === 'de' && p.id === 'elektroauto-gebraucht') && p.group === c.group && !p.noindex && !(p.nurDe && lang === 'en')).map((p) => ({ href: route(p.id, lang), label: p[lang].menu })),
     ...(c.group === 'kosten' ? [link('praemie-rechner', lang)] : []),
-    ...(lang === 'de' && c.group === 'waehlen' ? DE_PAGES.filter((p) => p.kind === 'liste').map((p) => link(p.id, lang)) : []),
+    ...(lang === 'de' && c.group === 'waehlen' ? LISTEN.map((id) => link(id, lang)) : []),
     ...(lang === 'de' && c.group === 'vergleich' ? [link('eigener-vergleich', lang), ...BELIEBT.map((id) => link(id, lang))] : [])].slice(0, 7) }));
+/** Listen im Menü (Platz für sieben Links je Rubrik ; Gebraucht und Familienauto stehen auf der Startseite). */
+const LISTEN = ['elektroauto-unter-30000-euro', 'chinesische-elektroautos'];
 /** Meistgesuchte Paare (Suchvolumen, dann KBA) : im Menü und auf der Startseite zuerst. */
-export const BELIEBT = ['tesla-model-y-vs-skoda-elroq', 'skoda-elroq-vs-skoda-enyaq', 'renault-5-vs-dacia-spring'].filter((id) => DE_PAGES.some((p) => p.id === id));
+export const BELIEBT = ['tesla-model-y-vs-skoda-elroq', 'dacia-spring-vs-leapmotor-t03', 'skoda-elroq-vs-skoda-epiq', 'renault-5-vs-vw-id-polo', 'vw-id3-vs-cupra-born'].filter((id) => DE_PAGES.some((p) => p.id === id));
 export const navDirect = (_lang: Locale): NavLink[] => [];
 /** Auswahl « Ihr Modell » im Menü : jede Modellseite, nach Marke sortiert. */
 export const navChoix = (lang: Locale) => ({ label: lang === 'de' ? 'Ihr Modell' : 'Your model', choisir: lang === 'de' ? 'Modell wählen' : 'Choose a model',

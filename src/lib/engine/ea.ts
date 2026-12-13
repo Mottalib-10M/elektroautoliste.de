@@ -10,6 +10,8 @@ export const MODELLE: Modell[] = [...KBA.modelle].sort((a, b) => a.rang - b.rang
 export const name = (m: Modell) => `${m.marke} ${m.name}`;
 /** Adresse eines Modells : eigene Seite, sonst seine Karte auf « Alle Modelle » (ohne i18n/routes : läuft auch im Browser). */
 export const modellHref = (m: Modell) => (m.seite ? `/de/${m.id}/` : `/de/alle-modelle/#${m.id}`);
+/** Modelle, deren Listenpreis aus dem ADAC-Autokatalog stammt (sonst Preisliste oder Website des Herstellers). */
+export const ADAC_PREISE = MODELLE.filter((m) => m.quellen.some((q) => q.typ === 'adac' && q.feld.split(',').some((f) => f === 'preis' || f === 'einstieg.preis'))).length;
 export const modellById = (id: string) => MODELLE.find((m) => m.id === id);
 /** Modell nach Rang (1 = meistzugelassen) ; außerhalb der Liste : das erste. */
 export const modell = (rang: number): Modell => MODELLE.find((m) => m.rang === Math.round(rang)) ?? MODELLE[0];
@@ -106,4 +108,22 @@ export function wallbox(o: { kosten: number; kmJahr: number; verbrauch: number; 
   const anteil = Math.min(Math.max(o.zuhausePct, 0), 100) / 100;
   const ersparnis = kwh * anteil * (mixPreis(0) - o.zuhause);
   return { kwh, ersparnis, jahre: ersparnis > 0 ? o.kosten / ersparnis : Infinity };
+}
+
+// ---------- Dienstwagen ----------
+/** Geldwerter Vorteil eines elektrischen Dienstwagens im Monat (§ 8 Abs. 2 mit § 6 Abs. 1 Nr. 4 EStG) : 1 % des Listenpreises
+ *  plus 0,03 % je Entfernungskilometer, vom Viertel des Preises (bis zur Grenze) oder von der Hälfte. Anschaffung nach dem
+ *  30.06.2025. Ohne Abrundung des Listenpreises, das Finanzamt kann minimal niedriger liegen. */
+export function dienstwagen(o: { blp: number; km: number; steuersatzPct: number }) {
+  const D = P.dienstwagen, anteil = o.blp <= D.grenze_blp ? D.anteil_bis_grenze : D.anteil_darueber;
+  const monat = (a: number) => { const basis = o.blp * a; return { privat: (basis * D.satz_monat_pct) / 100, weg: (basis * D.satz_weg_pct * o.km) / 100 }; };
+  const e = monat(anteil), b = monat(1), vorteil = e.privat + e.weg, vorteilBenziner = b.privat + b.weg, t = o.steuersatzPct / 100;
+  return { anteil, privat: e.privat, weg: e.weg, vorteil, steuer: vorteil * t, vorteilBenziner, steuerBenziner: vorteilBenziner * t };
+}
+
+// ---------- Alle Vorteile zusammen ----------
+/** Was ein Privathaushalt in `jahre` Jahren spart : Prämie einmal, Kfz-Steuer eines Benziners, THG-Erlös (vorsichtiger Marktwert). */
+export function vorteile(o: { zve: number; kinder: number; jahre: number; ccm: number; co2: number }) {
+  const praemie = praemieBetrag(o.zve, o.kinder), steuer = kfzVerbrenner(o.ccm, o.co2, false) * o.jahre, thg = P.thg.markt_ohne_bonus_ab_eur * o.jahre;
+  return { praemie, steuer, thg, summe: praemie + steuer + thg };
 }

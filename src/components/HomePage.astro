@@ -25,7 +25,7 @@ const path = route('home', lang);
 const faqs = x.faqs(H).map((f) => ({ q: f.q, a: f.a.replace(/<[^>]+>/g, '') })); // FAQ en texte seul : le balisage FAQPage reprend la réponse visible mot pour mot (§7)
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 /** Meistgesucht : gemessenes Suchvolumen (Keyword Planner, 12.12.2026), dann Neuzulassungen. */
-const GESUCHT = ['skoda-elroq', 'tesla-model-y', 'dacia-spring', 'vw-id3', 'renault-5', 'vw-id7', 'skoda-enyaq', 'mercedes-cla'].map((id) => modellById(id)!);
+const GESUCHT = ['skoda-elroq', 'tesla-model-y', 'dacia-spring', 'vw-id3', 'renault-5', 'vw-id7', 'skoda-enyaq', 'leapmotor-t03'].map((id) => modellById(id)!);
 const BILLIG = [...MODELLE].sort((a, b) => a.preis - b.preis).slice(0, 4);
 const bedarf: Array<[string, string]> = [
   ...(de && ROUTES.some((r) => r.id === 'elektroauto-unter-30000-euro') ? [[route('elektroauto-unter-30000-euro', lang), 'Unter 30.000 €'] as [string, string]] : []),
@@ -33,6 +33,7 @@ const bedarf: Array<[string, string]> = [
   ...(de && ROUTES.some((r) => r.id === 'familien-elektroauto') ? [[route('familien-elektroauto', lang), 'Für Familien'] as [string, string]] : []),
   [route('elektro-suv', lang), de ? 'SUV' : 'SUV'],
   [route('elektroauto-kleinwagen', lang), de ? 'Kleinwagen' : 'Small cars'],
+  ...(de ? [[route('chinesische-elektroautos', lang), 'Aus China'] as [string, string]] : []),
   [route('elektroauto-reichweite', lang), de ? 'Große Reichweite' : 'Long range'],
 ];
 const alle = [...MODELLE].sort((a, b) => name(a).localeCompare(name(b), 'de'));
@@ -40,7 +41,7 @@ const beliebt = [...BELIEBT.map((id) => VERGLEICHE.find((v) => v.id === id)!), .
 const marken: Array<[string, string]> = [...new Set(MODELLE.map((m) => m.marke))].sort((a, b) => a.localeCompare(b, 'de')).map((mk) => {
   const seite = DE_PAGES.find((p) => p.kind === 'marke' && p.modelle.every((id) => modellById(id)!.marke === mk));
   const ms = MODELLE.filter((m) => m.marke === mk);
-  return [mk, seite ? route(seite.id, lang) : ms[0].seite ? route(ms[0].id, lang) : `${route('alle-modelle', lang)}?marke=${encodeURIComponent(mk)}`];
+  return [mk, seite ? route(seite.id, lang) : ms.length === 1 && ms[0].seite ? route(ms[0].id, lang) : `${route('alle-modelle', lang)}?marke=${encodeURIComponent(mk)}`];
 });
 const kachel = (id: string, foto: string, titel: string, sub: string) => ({ href: route(id, lang), m: modellById(foto)!, titel, sub });
 const KACHELN = [
@@ -95,6 +96,9 @@ const RATGEBER = ['elektroauto-kosten', 'elektroauto-laden-kosten', 'wallbox', '
     <div class="werkzeuge">
       <a href={route('praemie-rechner', lang)}><strong>{de ? 'E-Auto-Prämie' : 'EV grant'}</strong><small>{de ? 'Ihr Betrag nach Einkommen und Kindern, und der Preis danach' : 'Your amount by income and children, and the price after it'}</small></a>
       <a href={route('elektroauto-kosten', lang)}><strong>{de ? 'Kosten gegen Benziner' : 'Costs against petrol'}</strong><small>{de ? 'Strom, Sprit, Kfz-Steuer und THG-Quote im Jahr' : 'Electricity, fuel, vehicle tax and GHG quota a year'}</small></a>
+      {de && <a href={route('elektroauto-vorteile', lang)}><strong>Alle Vorteile</strong><small>Prämie, Kfz-Steuer und THG-Quote zusammen</small></a>}
+      {de && <a href={route('elektroauto-dienstwagen', lang)}><strong>E-Auto als Dienstwagen</strong><small>Ihre Steuer im Monat nach der 0,25-%-Regel</small></a>}
+      {de && <a href={route('elektroauto-leasing', lang)}><strong>Leasingangebot prüfen</strong><small>Leasingfaktor, Gesamtkosten und Vergleich mit dem Kauf</small></a>}
       <a href={route('eigener-vergleich', lang)}><strong>{de ? 'Eigener Vergleich' : 'Your own comparison (German)'}</strong><small>{de ? 'Zwei oder drei Modelle nebeneinander' : 'Two or three models side by side'}</small></a>
     </div>
   </section>

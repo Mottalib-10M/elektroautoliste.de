@@ -17,6 +17,7 @@ import { vergleicheMit, VERGLEICHE } from '../lib/vergleiche-index';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema } from '../lib/seo';
 import type { DeSeiteDef } from '../lib/guide-types';
 import { modellById, name, MODELLE, BEISPIEL_HAUSHALT } from '../lib/engine/ea';
+import { extra as zusatz } from '../lib/duo';
 import { displayDate } from '../lib/format';
 import { LANG_TAGS } from '../data/site-config';
 interface Props { page: DeSeiteDef }
@@ -31,12 +32,14 @@ const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, l
 const card = (id: string) => pageById(id)?.de.card ?? dePageById(id)?.de.card ?? (() => { const o = modellById(id); return o ? `ab ${H.eur(o.preis)} · ${H.num(o.wltp)} km WLTP` : ''; })();
 const related = [...(page.kind === 'vergleich' ? [] : ['praemie-rechner']), ...page.related].filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: card(id) }));
 const extra = page.kind === 'vergleich' ? ms.flatMap((m) => m.quellen).filter((q, i, a) => a.findIndex((z) => z.url === q.url) === i).map((q) => ({ name: `${q.titel} (${q.stand ? `Stand ${q.stand}` : 'ohne Datum'}, gelesen am ${displayDate(q.gelesen, LANG_TAGS[lang])})`, url: q.url })) : [];
+/** Vergleiche mit der Tabelle « Weitere Daten laut ADAC » nennen auch diese Seiten als Quelle. */
+const adacSeiten = x.body(H, ms).includes('Weitere Daten laut ADAC') ? ms.map((m) => ({ name: `ADAC-Autokatalog: ${name(m)}, weitere Daten (gelesen am ${displayDate('2026-12-13', LANG_TAGS[lang])})`, url: zusatz(m).url })).filter((q) => !extra.some((e) => e.url === q.url)) : [];
 const andere = MODELLE.filter((m) => !page.modelle.includes(m.id)).sort((a, b) => name(a).localeCompare(name(b), 'de'));
 const vergleiche = page.kind === 'vergleich' ? [...VERGLEICHE.filter((v) => v.id !== page.id && v.modelle.some((id) => page.modelle.includes(id))), ...VERGLEICHE.filter((v) => v.id !== page.id && !v.modelle.some((id) => page.modelle.includes(id)))].slice(0, 6) : [...new Map(ms.flatMap((m) => vergleicheMit(m.id)).map((v) => [v.id, v])).values()];
 const weitere = page.kind === 'marke' ? MODELLE.filter((m) => m.marke === ms[0].marke && !page.modelle.includes(m.id)) : [];
 const eigen = `${route('eigener-vergleich', lang)}?${ms.slice(0, 3).map((m, i) => `${'abc'[i]}=${m.id}`).join('&')}`;
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang, extra)} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang, [...extra, ...adacSeiten])} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <article>
     <Kop lang={lang} resume={x.resume(H, ms)} id={page.id}>
       {page.kind === 'vergleich' ? (

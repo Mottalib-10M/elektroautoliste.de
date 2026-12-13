@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'leapmotor-t03', related: ['dacia-spring', 'citroen-e-c3', 'vergleich-spring-t03-ec3', 'elektroauto-leasing'], sources: ['kba', 'bdew', 'adacLaden', 'adacWinter'],
+  id: 'leapmotor-t03', related: ['dacia-spring', 'citroen-e-c3', 'dacia-spring-vs-leapmotor-t03', 'elektroauto-leasing'], sources: ['kba', 'bdew', 'adacLaden', 'adacWinter'],
   de: {
     title: 'Leapmotor T03 2026: Preis, Akku, Reichweite und Ladezeit',
     description: 'Leapmotor T03 in Deutschland 2026: nur eine Version, Listenpreis, 37,3-kWh-Akku, WLTP-Reichweite, langsames Gleichstromladen und Stromkosten im Monat.',
@@ -22,7 +22,7 @@ export default defineModel({
 <h2>Kurz gebaut, Verbrauch über dem Spring</h2>
 <p>Mit ${h.num(m.laenge ?? 0)} mm ist der T03 das kürzeste Modell unter den meistgekauften Elektroautos. Der Kofferraum fasst ${h.num(m.kofferraum ?? 0)} Liter. Der Normverbrauch liegt bei ${h.num(m.verbrauch ?? 0, 1)} kWh je 100 km und damit über dem des Spring mit ${h.num(sp.verbrauch ?? 0, 1)} kWh. Im Winter bleiben von ${h.num(m.wltp)} km rechnerisch etwa ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') / 5) * 5)} km, was für Pendler im Umland noch gut reicht.</p>
 <h2>Kaufen oder leasen</h2>
-<p>Bis zum 31. Dezember 2026 bietet Leapmotor den T03 mit einer Leasingaktion an. Ob sich das lohnt, hängt von Sonderzahlung, Laufzeit und Kilometern ab; mit dem Rechner auf ${h.a('elektroauto-leasing', 'Elektroauto leasen')} rechnen Sie die Gesamtkosten des Angebots nach. Wer kaufen will, vergleicht den T03 am besten mit Spring und ë-C3 unter ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 und ë-C3 im Vergleich')}.</p>`;
+<p>Bis zum 31. Dezember 2026 bietet Leapmotor den T03 mit einer Leasingaktion an. Ob sich das lohnt, hängt von Sonderzahlung, Laufzeit und Kilometern ab; mit dem Rechner auf ${h.a('elektroauto-leasing', 'Elektroauto leasen')} rechnen Sie die Gesamtkosten des Angebots nach. Wer kaufen will, vergleicht den T03 am besten mit dem Spring unter ${h.a('dacia-spring-vs-leapmotor-t03', 'Spring gegen T03')}.</p>`;
     },
   },
   en: {
@@ -46,7 +46,7 @@ export default defineModel({
 <h2>Short body, thirstier than the Spring</h2>
 <p>At ${h.num(m.laenge ?? 0)} mm, the T03 is the shortest of Germany’s best-selling EVs. The boot holds ${h.num(m.kofferraum ?? 0)} litres. Rated consumption is ${h.num(m.verbrauch ?? 0, 1)} kWh per 100 km, higher than the Spring’s ${h.num(sp.verbrauch ?? 0, 1)} kWh. In winter the ${h.num(m.wltp)} km shrink to roughly ${h.num(Math.round(h.M.alltagsReichweite(m.wltp, 'winter') / 5) * 5)} km, still plenty for a suburban commute.</p>
 <h2>Buy or lease</h2>
-<p>Until 31 December 2026 Leapmotor offers the T03 with a lease promotion. Whether it pays depends on the down payment, term and mileage; the calculator on ${h.a('elektroauto-leasing', 'Leasing an EV in Germany')} lets you work out the total cost of an offer. If you would rather buy, compare the T03 with the Spring and ë-C3 on ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 and ë-C3 compared')}.</p>`;
+<p>Until 31 December 2026 Leapmotor offers the T03 with a lease promotion. Whether it pays depends on the down payment, term and mileage; the calculator on ${h.a('elektroauto-leasing', 'Leasing an EV in Germany')} lets you work out the total cost of an offer. If you would rather buy, compare the T03 with the Spring and ë-C3 on ${h.a('dacia-spring-vs-leapmotor-t03', 'Spring vs T03 (in German)')}.</p>`;
     },
   },
 });

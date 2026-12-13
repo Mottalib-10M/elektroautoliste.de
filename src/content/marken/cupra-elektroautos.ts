@@ -13,7 +13,7 @@ const c = (h: Helpers, ms: Modell[]) => {
 
 export default defineDe({
   id: 'cupra-elektroautos', kind: 'marke', modelle: ['cupra-tavascan', 'cupra-born'],
-  related: ['cupra-born', 'cupra-tavascan', 'vergleich-elroq-id3-born', 'elektro-suv'],
+  related: ['cupra-born', 'cupra-tavascan', 'vw-id3-vs-cupra-born', 'elektro-suv'],
   sources: ['kba', 'adacWinter', 'bdew'],
   de: {
     title: 'Cupra Elektroauto 2026: Born und Tavascan im Überblick',
@@ -37,6 +37,6 @@ export default defineDe({
 <h2>Endurance und VZ: die langen Versionen</h2>
 <p>Mit größerem Akku kommt der ${x.b.max_version} auf ${h.num(x.b.max_wltp ?? 0)} km und kostet ${h.eur(x.b.max_preis ?? 0)}. Der ${x.t.max_version} schafft ${h.num(x.t.max_wltp ?? 0)} km für ${h.eur(x.t.max_preis ?? 0)}. ${(x.b.max_wltp ?? 0) > (x.t.max_wltp ?? 0) ? `Auch hier fährt der Born weiter, diesmal ${h.num((x.b.max_wltp ?? 0) - (x.t.max_wltp ?? 0))} km.` : ''} Cupra hat den Born 2026 überarbeitet, mit neuer Front und neuem Cockpit-Display; der Born Endurance liegt laut Preisliste unter dem VZ und erreicht fast dieselbe Reichweite.</p>
 <h2>Cupra und die Konzernverwandten</h2>
-<p>${x.b.akku === h.m('skoda-elroq').akku && x.b.dc_kw === h.m('skoda-elroq').dc_kw ? `Der Born hat denselben ${h.num(x.b.akku ?? 0)}-kWh-Akku und dieselbe Ladeleistung wie der Skoda Elroq, der VW ID.3 Neo startet mit ${h.num(h.m('vw-id3').akku ?? 0)} kWh` : 'Born, Skoda Elroq und VW ID.3 Neo stammen aus demselben Konzern'}; alle drei stehen in ${h.a('vergleich-elroq-id3-born', 'Elroq, ID.3 und Born im Vergleich')}. Für den Tavascan gibt es noch keinen direkten Vergleich auf dieser Seite. Wer ein ähnlich großes Elektroauto sucht, findet die Alternativen bei den ${h.a('elektro-suv', 'Elektro-SUV')}, sortiert nach Preis und Kofferraum.</p>`; },
+<p>${x.b.akku === h.m('skoda-elroq').akku && x.b.dc_kw === h.m('skoda-elroq').dc_kw ? `Der Born hat denselben ${h.num(x.b.akku ?? 0)}-kWh-Akku und dieselbe Ladeleistung wie der Skoda Elroq, der VW ID.3 Neo startet mit ${h.num(h.m('vw-id3').akku ?? 0)} kWh` : 'Born, Skoda Elroq und VW ID.3 Neo stammen aus demselben Konzern'}; was den Born vom VW trennt, zeigt ${h.a('vw-id3-vs-cupra-born', 'ID.3 gegen Born')}. Der kleinere Raval tritt in ${h.a('vw-id-polo-vs-cupra-raval', 'ID. Polo gegen Raval')} an. Für den Tavascan gibt es noch keinen direkten Vergleich auf dieser Seite. Wer ein ähnlich großes Elektroauto sucht, findet die Alternativen bei den ${h.a('elektro-suv', 'Elektro-SUV')}, sortiert nach Preis und Kofferraum.</p>`; },
   },
 });

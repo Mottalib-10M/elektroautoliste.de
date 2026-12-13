@@ -1,7 +1,7 @@
 import { defineModel } from '../../lib/guide-types';
 // Kein DC serienmäßig (m.dc_kw leer) : die DC-Option steht im Hinweis der Preisliste, nicht in m.dc_kw.
 export default defineModel({
-  id: 'citroen-e-c3', related: ['vergleich-spring-t03-ec3', 'dacia-spring', 'leapmotor-t03', 'guenstige-elektroautos'], sources: ['kba', 'bafaVoraussetzungen', 'bdew', 'adacWallbox'],
+  id: 'citroen-e-c3', related: ['dacia-spring-vs-leapmotor-t03', 'dacia-spring', 'leapmotor-t03', 'guenstige-elektroautos'], sources: ['kba', 'bafaVoraussetzungen', 'bdew', 'adacWallbox'],
   de: {
     title: 'Citroën ë-C3 2026: Preis, Urban- oder Standard-Range, Laden',
     description: 'Citroën ë-C3 2026: Listenpreis Urban-Range und Standard-Range laut Preisliste vom 10.11.2026, WLTP-Reichweite, Schnellladen nur gegen Aufpreis, Citroën-Prämie.',
@@ -21,7 +21,7 @@ export default defineModel({
 <h2>Was hinter „ab 17.140 €“ steckt</h2>
 <p>Citroën bewirbt den ë-C3 mit einem Preis unter dem Listenpreis. Die Rechnung: ${h.eur(m.preis)} minus ${h.eur(3000)} garantierte Citroën-Förderprämie, gültig bis 31. Dezember 2026 für alle Privatkunden. Wer laut BAFA mehr staatliche Förderung bekäme, erhält die Differenz bis zu weiteren ${h.eur(3000)}. Die staatliche Prämie selbst reicht von ${h.eur(h.M.PRAEMIE.min)} bis ${h.eur(h.M.PRAEMIE.max)} und gilt für Neuwagen mit Erstzulassung ab ${h.date(h.P.praemie.erstzulassung_ab)} (${h.src('bafaVoraussetzungen', 'Voraussetzungen')}). Klären Sie im Kaufvertrag, welcher Betrag woher kommt.</p>
 <h2>ë-C3, Dacia Spring und Leapmotor T03</h2>
-<p>Unter den günstigen Kleinwagen der Liste ist der ë-C3 mit ${h.num((m.laenge ?? 0) / 1000, 2)} m der längste und hat ${h.num(m.kofferraum ?? 0)} Liter Kofferraum laut technischen Daten (die Modellseite nennt 310 Liter unter der Hutablage). Der ${h.a('dacia-spring', 'Dacia Spring')} kostet ${h.eur(h.m('dacia-spring').preis)}, der ${h.a('leapmotor-t03', 'Leapmotor T03')} ${h.eur(h.m('leapmotor-t03').preis)}. Beim WLTP-Verbrauch liegt der Citroën mit ${h.num(m.verbrauch ?? 0, 1)} kWh je 100 km über beiden. Der ausführliche Vergleich steht unter ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 und ë-C3')}.</p>`,
+<p>Unter den günstigen Kleinwagen der Liste ist der ë-C3 mit ${h.num((m.laenge ?? 0) / 1000, 2)} m der längste und hat ${h.num(m.kofferraum ?? 0)} Liter Kofferraum laut technischen Daten (die Modellseite nennt 310 Liter unter der Hutablage). Der ${h.a('dacia-spring', 'Dacia Spring')} kostet ${h.eur(h.m('dacia-spring').preis)}, der ${h.a('leapmotor-t03', 'Leapmotor T03')} ${h.eur(h.m('leapmotor-t03').preis)}. Beim WLTP-Verbrauch liegt der Citroën mit ${h.num(m.verbrauch ?? 0, 1)} kWh je 100 km über beiden. Der ausführliche Vergleich steht unter ${h.a('dacia-spring-vs-leapmotor-t03', 'Spring gegen T03')}.</p>`,
   },
   en: {
     title: 'Citroën ë-C3 Germany 2026: Price, Urban or Standard Range',
@@ -42,6 +42,6 @@ export default defineModel({
 <h2>Behind the “from €17,140” headline</h2>
 <p>Citroën advertises the ë-C3 below list price. The sum: ${h.eur(m.preis)} minus a guaranteed ${h.eur(3000)} Citroën bonus, valid until 31 December 2026 for all private buyers. If BAFA, the federal office that runs the EV grant, would pay you more, Citroën adds the difference up to a further ${h.eur(3000)}. The federal grant itself runs from ${h.eur(h.M.PRAEMIE.min)} to ${h.eur(h.M.PRAEMIE.max)} for new cars first registered from ${h.date(h.P.praemie.erstzulassung_ab)} (${h.src('bafaVoraussetzungen', 'eligibility rules, in German')}). Get the contract to spell out which amount comes from whom.</p>
 <h2>ë-C3, Dacia Spring and Leapmotor T03</h2>
-<p>Among the budget small cars in our list, the ë-C3 is the longest at ${h.num((m.laenge ?? 0) / 1000, 2)} m, with ${h.num(m.kofferraum ?? 0)} litres of boot according to the technical data (the model page says 310 litres below the parcel shelf). The ${h.a('dacia-spring', 'Dacia Spring')} costs ${h.eur(h.m('dacia-spring').preis)} and the ${h.a('leapmotor-t03', 'Leapmotor T03')} ${h.eur(h.m('leapmotor-t03').preis)}. On WLTP consumption the Citroën, at ${h.num(m.verbrauch ?? 0, 1)} kWh per 100 km, uses more than both. The full comparison is in ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 and ë-C3 compared')}.</p>`,
+<p>Among the budget small cars in our list, the ë-C3 is the longest at ${h.num((m.laenge ?? 0) / 1000, 2)} m, with ${h.num(m.kofferraum ?? 0)} litres of boot according to the technical data (the model page says 310 litres below the parcel shelf). The ${h.a('dacia-spring', 'Dacia Spring')} costs ${h.eur(h.m('dacia-spring').preis)} and the ${h.a('leapmotor-t03', 'Leapmotor T03')} ${h.eur(h.m('leapmotor-t03').preis)}. On WLTP consumption the Citroën, at ${h.num(m.verbrauch ?? 0, 1)} kWh per 100 km, uses more than both. The full comparison is in ${h.a('dacia-spring-vs-leapmotor-t03', 'Spring vs T03 (in German)')}.</p>`,
   },
 });

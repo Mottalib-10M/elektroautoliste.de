@@ -18,7 +18,7 @@ const v = (h: Helpers, [i, r]: Modell[]) => {
 
 export default defineDe({
   id: 'vw-id3-vs-renault-5', kind: 'vergleich', modelle: ['vw-id3', 'renault-5'],
-  related: ['vw-id3', 'renault-5', 'renault-5-vs-dacia-spring', 'renault-5-vs-mini-cooper-e'],
+  related: ['vw-id3', 'renault-5', 'renault-5-vs-dacia-spring', 'renault-5-vs-vw-id-polo'],
   sources: ['kba', 'adacWinter', 'ionity', 'bdew'],
   de: {
     title: 'ID.3 vs Renault 5 2026: Stadtauto oder Kompaktwagen?',

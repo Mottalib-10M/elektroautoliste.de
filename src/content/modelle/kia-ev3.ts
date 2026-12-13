@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'kia-ev3', related: ['ford-explorer', 'skoda-elroq', 'elektro-suv', 'vergleich-elroq-id3-born'], sources: ['kba', 'adacWinter', 'bdew', 'ionity'],
+  id: 'kia-ev3', related: ['ford-explorer', 'skoda-elroq', 'elektro-suv', 'vw-id3-vs-cupra-born'], sources: ['kba', 'adacWinter', 'bdew', 'ionity'],
   de: {
     title: 'Kia EV3 2026: Preis je Kilometer, Akkus und Felgengröße',
     description: 'Kia EV3 Modelljahr 2027 in Deutschland: Preise mit 58,3 oder 81,4 kWh, WLTP-Reichweite je Felgengröße, Ladezeit, Kofferraum und Vergleich mit dem Explorer.',

@@ -14,7 +14,7 @@ const aufzaehlen = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(',
 
 export default defineDe({
   id: 'audi-elektroautos', kind: 'marke', modelle: ['audi-a6', 'audi-q6'],
-  related: ['audi-a6', 'audi-q6', 'mercedes-glc-vs-audi-q6', 'mercedes-cla-vs-audi-a6', 'elektroauto-reichweite'],
+  related: ['audi-a6', 'audi-q6', 'mercedes-glc-vs-audi-q6', 'bmw-ix3-vs-mercedes-glc', 'elektroauto-reichweite'],
   sources: ['kba', 'adacWinter', 'bdew'],
   de: {
     title: 'Audi Elektroauto 2026: A6 e-tron und Q6 e-tron im Check',
@@ -38,6 +38,6 @@ export default defineDe({
 <h2>Q6 e-tron: Platz und Ladetempo</h2>
 <p>Der Q6 hat ${h.num((x.q6.kofferraum ?? 0) - (x.a6.kofferraum ?? 0))} Liter mehr Kofferraum als der A6 und dazu laut Audi ein Fach unter der vorderen Haube. Er lädt an Schnellladesäulen mit bis zu ${h.num(x.q6.dc_kw ?? 0)} kW. Wer oft mit Familie und Gepäck reist und an Hochleistungssäulen lädt, findet im Q6 das passendere Audi Elektroauto. Der ADAC-Katalog nennt für dieselbe Version etwas niedrigere WLTP-Werte, vermutlich aus einer älteren Messung; wir verwenden den Konfigurator.</p>
 <h2>Audi gegen Mercedes und Tesla</h2>
-<p>Beide Audi haben in unserer Liste einen Gegner von Mercedes: den CLA in ${h.a('mercedes-cla-vs-audi-a6', 'CLA gegen A6 e-tron')} und den GLC in ${h.a('mercedes-glc-vs-audi-q6', 'GLC gegen Q6 e-tron')}. Der Q6 tritt außerdem gegen das ${h.eur(Math.abs(x.q6.preis - h.m('tesla-model-y').preis))} ${h.m('tesla-model-y').preis < x.q6.preis ? 'günstigere' : 'teurere'} Tesla Model Y an, in ${h.a('tesla-model-y-vs-audi-q6', 'Model Y gegen Q6 e-tron')}.</p>`; },
+<p>Dem Q6 stellen wir den Mercedes gegenüber, in ${h.a('mercedes-glc-vs-audi-q6', 'GLC gegen Q6 e-tron')}. Den A6 vergleichen Sie im ${h.a('eigener-vergleich', 'eigenen Vergleich')} mit CLA oder ID.7. Preislich steht der Q6 neben dem ${h.eur(Math.abs(x.q6.preis - h.m('tesla-model-y').preis))} ${h.m('tesla-model-y').preis < x.q6.preis ? 'günstigere' : 'teurere'} Tesla Model Y, das in Europa viele Käufer ebenfalls prüfen.</p>`; },
   },
 });

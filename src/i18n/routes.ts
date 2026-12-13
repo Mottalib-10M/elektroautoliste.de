@@ -18,6 +18,6 @@ const CORE: RouteDef<Locale>[] = [
   R('terms', 'impressum', 'legal-notice', true),
   R('cookies', 'cookies', 'cookies', true),
 ];
-export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...PAGES.map((p) => R(p.id, p.de.slug, p.en.slug, p.noindex)), ...MODEL_PAGES.map((m) => ({ id: m.id, paths: { de: `/de/${m.id}/` } })), ...DE_PAGES.map((p) => ({ id: p.id, paths: { de: `/de/${p.id}/` } })), ...CORE.slice(1)];
+export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...PAGES.map((p) => (p.nurDe ? { id: p.id, paths: { de: `/de/${p.de.slug}/` }, ...(p.noindex ? { noindex: true } : {}) } : R(p.id, p.de.slug, p.en.slug, p.noindex))), ...MODEL_PAGES.map((m) => ({ id: m.id, paths: { de: `/de/${m.id}/` } })), ...DE_PAGES.map((p) => ({ id: p.id, paths: { de: `/de/${p.id}/` } })), ...CORE.slice(1)];
 export const { NOINDEX_PATHS, route, altPaths } = makeRouter(LOCALES, ROUTES);
 export const hatSeite = (id: string) => ROUTES.some((r) => r.id === id);

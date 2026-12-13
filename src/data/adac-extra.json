@@ -1,0 +1,784 @@
+{
+ "gelesen": "2026-12-13",
+ "modelle": {
+  "dacia-spring": {
+   "null100": 12.1,
+   "vmax": 130,
+   "breite": 1722,
+   "hoehe": 1519,
+   "wendekreis": 9.9,
+   "zuladung": 303,
+   "anhaenger": null,
+   "dachlast": null,
+   "gewicht": 1287,
+   "kofferMax": 1283,
+   "frunk": 18,
+   "city": 373,
+   "garantie": [
+    3,
+    100000
+   ],
+   "akkuGarantie": [
+    8,
+    120000,
+    75
+   ],
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": "Paket",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/spring/2generation/352644/"
+  },
+  "leapmotor-t03": {
+   "null100": 12.7,
+   "vmax": 130,
+   "breite": 1652,
+   "hoehe": 1577,
+   "wendekreis": 9.7,
+   "zuladung": 300,
+   "anhaenger": null,
+   "dachlast": null,
+   "gewicht": 1175,
+   "kofferMax": 880,
+   "frunk": null,
+   "city": 391,
+   "garantie": [
+    3,
+    100000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    80
+   ],
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": null,
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/t03/1generation/337001/"
+  },
+  "citroen-e-c3": {
+   "null100": 12.0,
+   "vmax": 125,
+   "breite": 1813,
+   "hoehe": 1577,
+   "wendekreis": 10.9,
+   "zuladung": 397,
+   "anhaenger": null,
+   "dachlast": 70,
+   "gewicht": 1413,
+   "kofferMax": 1200,
+   "frunk": null,
+   "city": 304,
+   "garantie": [
+    2,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": null,
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3/4generation/344457/"
+  },
+  "renault-5": {
+   "null100": 9.0,
+   "vmax": 150,
+   "breite": 1744,
+   "hoehe": 1498,
+   "wendekreis": 10.3,
+   "zuladung": 418,
+   "anhaenger": 500,
+   "dachlast": null,
+   "gewicht": 1447,
+   "kofferMax": 1106,
+   "frunk": null,
+   "city": 443,
+   "garantie": [
+    2,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "NMC",
+   "waermepumpe": "Serie",
+   "v2l": "200 Euro",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r5/iii/335656/"
+  },
+  "vw-id-polo": {
+   "null100": 10.6,
+   "vmax": 160,
+   "breite": 1816,
+   "hoehe": 1530,
+   "wendekreis": 10.9,
+   "zuladung": 431,
+   "anhaenger": 500,
+   "dachlast": 75,
+   "gewicht": 1569,
+   "kofferMax": 1240,
+   "frunk": null,
+   "city": 458,
+   "garantie": [
+    2,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "990 Euro",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350931/"
+  },
+  "skoda-epiq": {
+   "null100": 11.0,
+   "vmax": 160,
+   "breite": 1798,
+   "hoehe": 1581,
+   "wendekreis": 10.9,
+   "zuladung": 456,
+   "anhaenger": 750,
+   "dachlast": 75,
+   "gewicht": 1614,
+   "kofferMax": 1345,
+   "frunk": 25,
+   "city": null,
+   "garantie": [
+    2,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/epiq/1generation/353559/"
+  },
+  "skoda-elroq": {
+   "null100": 8.5,
+   "vmax": 160,
+   "breite": 1884,
+   "hoehe": 1625,
+   "wendekreis": 9.3,
+   "zuladung": 549,
+   "anhaenger": 1000,
+   "dachlast": 75,
+   "gewicht": 2036,
+   "kofferMax": 1580,
+   "frunk": 21,
+   "city": null,
+   "garantie": [
+    2,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "1110 Euro",
+   "v2l": null,
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/350845/"
+  },
+  "vw-id3": {
+   "null100": 8.6,
+   "vmax": 160,
+   "breite": 1809,
+   "hoehe": 1561,
+   "wendekreis": 10.2,
+   "zuladung": 425,
+   "anhaenger": null,
+   "dachlast": null,
+   "gewicht": 1885,
+   "kofferMax": 1336,
+   "frunk": null,
+   "city": 551,
+   "garantie": [
+    2,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "1090 Euro",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift-2/350739/"
+  },
+  "cupra-born": {
+   "null100": 8.0,
+   "vmax": 160,
+   "breite": 1809,
+   "hoehe": 1543,
+   "wendekreis": 10.5,
+   "zuladung": 461,
+   "anhaenger": null,
+   "dachlast": null,
+   "gewicht": 1899,
+   "kofferMax": 1267,
+   "frunk": null,
+   "city": 646,
+   "garantie": [
+    5,
+    150000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "1080 Euro",
+   "v2l": "Paket",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/born/1generation-facelift/350014/"
+  },
+  "leapmotor-b10": {
+   "null100": 7.5,
+   "vmax": 170,
+   "breite": 1885,
+   "hoehe": 1655,
+   "wendekreis": 10.7,
+   "zuladung": 380,
+   "anhaenger": null,
+   "dachlast": 75,
+   "gewicht": 1920,
+   "kofferMax": 1475,
+   "frunk": 25,
+   "city": 633,
+   "garantie": [
+    4,
+    100000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    80
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b10/1generation/353987/"
+  },
+  "tesla-model-y": {
+   "null100": 7.2,
+   "vmax": 201,
+   "breite": 1920,
+   "hoehe": 1621,
+   "wendekreis": 12.1,
+   "zuladung": 435,
+   "anhaenger": 1600,
+   "dachlast": 75,
+   "gewicht": 1981,
+   "kofferMax": 2118,
+   "frunk": 114,
+   "city": null,
+   "garantie": [
+    4,
+    80000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": null,
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345381/"
+  },
+  "xpeng-g6": {
+   "null100": 6.9,
+   "vmax": 202,
+   "breite": 1920,
+   "hoehe": 1650,
+   "wendekreis": 11.6,
+   "zuladung": 470,
+   "anhaenger": 1500,
+   "dachlast": 75,
+   "gewicht": 2065,
+   "kofferMax": 1374,
+   "frunk": null,
+   "city": null,
+   "garantie": [
+    7,
+    160000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    null
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g6/1generation-facelift/347717/"
+  },
+  "byd-sealion-7": {
+   "null100": 6.7,
+   "vmax": 215,
+   "breite": 1925,
+   "hoehe": 1620,
+   "wendekreis": 11.7,
+   "zuladung": 410,
+   "anhaenger": 750,
+   "dachlast": 75,
+   "gewicht": 2225,
+   "kofferMax": 1789,
+   "frunk": 58,
+   "city": 631,
+   "garantie": [
+    6,
+    150000
+   ],
+   "akkuGarantie": [
+    8,
+    200000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337793/"
+  },
+  "byd-atto-3": {
+   "null100": 5.5,
+   "vmax": 180,
+   "breite": 1875,
+   "hoehe": 1615,
+   "wendekreis": 10.8,
+   "zuladung": 530,
+   "anhaenger": 1500,
+   "dachlast": 50,
+   "gewicht": 1880,
+   "kofferMax": 1360,
+   "frunk": 95,
+   "city": 710,
+   "garantie": [
+    6,
+    150000
+   ],
+   "akkuGarantie": [
+    8,
+    250000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-3/1generation-facelift/349392/"
+  },
+  "byd-dolphin-surf": {
+   "null100": 11.1,
+   "vmax": 150,
+   "breite": 1720,
+   "hoehe": 1590,
+   "wendekreis": 9.9,
+   "zuladung": 344,
+   "anhaenger": null,
+   "dachlast": 50,
+   "gewicht": 1294,
+   "kofferMax": 1037,
+   "frunk": null,
+   "city": 356,
+   "garantie": [
+    6,
+    150000
+   ],
+   "akkuGarantie": [
+    8,
+    200000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/353140/"
+  },
+  "mg4-urban": {
+   "null100": 9.6,
+   "vmax": 160,
+   "breite": 1842,
+   "hoehe": 1549,
+   "wendekreis": 10.5,
+   "zuladung": 450,
+   "anhaenger": 500,
+   "dachlast": 75,
+   "gewicht": 1460,
+   "kofferMax": 1364,
+   "frunk": null,
+   "city": 478,
+   "garantie": [
+    7,
+    150000
+   ],
+   "akkuGarantie": [
+    7,
+    150000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": null,
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mg4-urban/1generation/350629/"
+  },
+  "cupra-raval": {
+   "null100": 9.5,
+   "vmax": 160,
+   "breite": 1784,
+   "hoehe": 1514,
+   "wendekreis": 10.9,
+   "zuladung": 461,
+   "anhaenger": 500,
+   "dachlast": 75,
+   "gewicht": 1589,
+   "kofferMax": null,
+   "frunk": null,
+   "city": 438,
+   "garantie": [
+    5,
+    150000
+   ],
+   "akkuGarantie": null,
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": "Paket",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/raval/1generation/350704/"
+  },
+  "hyundai-inster": {
+   "null100": 11.7,
+   "vmax": 140,
+   "breite": 1610,
+   "hoehe": 1575,
+   "wendekreis": 10.6,
+   "zuladung": 350,
+   "anhaenger": null,
+   "dachlast": 100,
+   "gewicht": 1380,
+   "kofferMax": 1059,
+   "frunk": null,
+   "city": 473,
+   "garantie": [
+    5,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "NMC",
+   "waermepumpe": "Paket",
+   "v2l": null,
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337912/"
+  },
+  "kia-ev2": {
+   "null100": 8.7,
+   "vmax": 161,
+   "breite": 1800,
+   "hoehe": 1575,
+   "wendekreis": 10.0,
+   "zuladung": 295,
+   "anhaenger": null,
+   "dachlast": 70,
+   "gewicht": 1615,
+   "kofferMax": 1201,
+   "frunk": 15,
+   "city": 435,
+   "garantie": [
+    7,
+    150000
+   ],
+   "akkuGarantie": [
+    7,
+    150000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": null,
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev2/1generation/348213/"
+  },
+  "bmw-ix3": {
+   "null100": 5.9,
+   "vmax": 200,
+   "breite": 1895,
+   "hoehe": 1635,
+   "wendekreis": 12.1,
+   "zuladung": 465,
+   "anhaenger": 2000,
+   "dachlast": 75,
+   "gewicht": 2160,
+   "kofferMax": 1750,
+   "frunk": 58,
+   "city": null,
+   "garantie": [
+    0,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "NMC",
+   "waermepumpe": "Serie",
+   "v2l": "Paket",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/350552/"
+  },
+  "mercedes-glc": {
+   "null100": 5.9,
+   "vmax": 210,
+   "breite": 1913,
+   "hoehe": 1644,
+   "wendekreis": 12.1,
+   "zuladung": 545,
+   "anhaenger": 2200,
+   "dachlast": 75,
+   "gewicht": 2370,
+   "kofferMax": 1740,
+   "frunk": 128,
+   "city": 804,
+   "garantie": [
+    2,
+    null
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    70
+   ],
+   "zelle": "NMC",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/351445/"
+  },
+  "byd-dolphin": {
+   "null100": 7.0,
+   "vmax": 160,
+   "breite": 1770,
+   "hoehe": 1570,
+   "wendekreis": 10.5,
+   "zuladung": 410,
+   "anhaenger": null,
+   "dachlast": 70,
+   "gewicht": 1658,
+   "kofferMax": 1310,
+   "frunk": null,
+   "city": 559,
+   "garantie": [
+    6,
+    150000
+   ],
+   "akkuGarantie": [
+    8,
+    200000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328859/"
+  },
+  "byd-atto-2": {
+   "null100": 7.9,
+   "vmax": 160,
+   "breite": 1830,
+   "hoehe": 1675,
+   "wendekreis": 10.5,
+   "zuladung": 420,
+   "anhaenger": 750,
+   "dachlast": 75,
+   "gewicht": 1720,
+   "kofferMax": 1370,
+   "frunk": null,
+   "city": 604,
+   "garantie": [
+    6,
+    150000
+   ],
+   "akkuGarantie": [
+    8,
+    200000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/346922/"
+  },
+  "mg4": {
+   "null100": 7.5,
+   "vmax": 180,
+   "breite": 1836,
+   "hoehe": 1516,
+   "wendekreis": 10.5,
+   "zuladung": 448,
+   "anhaenger": 500,
+   "dachlast": 75,
+   "gewicht": 1765,
+   "kofferMax": 1165,
+   "frunk": null,
+   "city": 618,
+   "garantie": [
+    7,
+    150000
+   ],
+   "akkuGarantie": [
+    7,
+    150000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mg4/1generation-facelift/350147/"
+  },
+  "mg-s5": {
+   "null100": 8.0,
+   "vmax": 170,
+   "breite": 1849,
+   "hoehe": 1621,
+   "wendekreis": 10.5,
+   "zuladung": 378,
+   "anhaenger": 750,
+   "dachlast": 75,
+   "gewicht": 1702,
+   "kofferMax": 1441,
+   "frunk": null,
+   "city": 491,
+   "garantie": [
+    7,
+    150000
+   ],
+   "akkuGarantie": [
+    7,
+    150000,
+    70
+   ],
+   "zelle": "LFP",
+   "waermepumpe": null,
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs5/1generation/340299/"
+  },
+  "mg-s6": {
+   "null100": 7.3,
+   "vmax": 200,
+   "breite": 1912,
+   "hoehe": 1664,
+   "wendekreis": 11.1,
+   "zuladung": 405,
+   "anhaenger": 1500,
+   "dachlast": 75,
+   "gewicht": 1983,
+   "kofferMax": 1910,
+   "frunk": 124,
+   "city": 700,
+   "garantie": [
+    7,
+    150000
+   ],
+   "akkuGarantie": [
+    7,
+    150000,
+    70
+   ],
+   "zelle": "NMC",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs6/1generation/350149/"
+  },
+  "leapmotor-c10": {
+   "null100": 7.5,
+   "vmax": 180,
+   "breite": 1900,
+   "hoehe": 1680,
+   "wendekreis": 11.2,
+   "zuladung": 405,
+   "anhaenger": 1500,
+   "dachlast": 100,
+   "gewicht": 2055,
+   "kofferMax": 1600,
+   "frunk": 30,
+   "city": 594,
+   "garantie": [
+    4,
+    100000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    80
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/c10/1generation/353990/"
+  },
+  "xpeng-g9": {
+   "null100": 6.6,
+   "vmax": 200,
+   "breite": 1937,
+   "hoehe": 1680,
+   "wendekreis": 11.8,
+   "zuladung": 520,
+   "anhaenger": 1500,
+   "dachlast": 75,
+   "gewicht": 2210,
+   "kofferMax": 1576,
+   "frunk": 71,
+   "city": null,
+   "garantie": [
+    7,
+    160000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    null
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9/1generation-facelift/341279/"
+  },
+  "xpeng-p7-plus": {
+   "null100": 6.9,
+   "vmax": 200,
+   "breite": 1937,
+   "hoehe": 1512,
+   "wendekreis": 11.7,
+   "zuladung": 486,
+   "anhaenger": 1500,
+   "dachlast": 75,
+   "gewicht": 1999,
+   "kofferMax": 1931,
+   "frunk": null,
+   "city": null,
+   "garantie": [
+    7,
+    160000
+   ],
+   "akkuGarantie": [
+    8,
+    160000,
+    null
+   ],
+   "zelle": "LFP",
+   "waermepumpe": "Serie",
+   "v2l": "Serie",
+   "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7plus/1generation/343955/"
+  }
+ }
+}

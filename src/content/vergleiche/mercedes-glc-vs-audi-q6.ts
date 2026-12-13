@@ -15,7 +15,7 @@ const g = (h: Helpers, ms: Modell[]) => {
 
 export default defineDe({
   id: 'mercedes-glc-vs-audi-q6', kind: 'vergleich', modelle: ['mercedes-glc', 'audi-q6'],
-  related: ['mercedes-glc', 'audi-q6', 'tesla-model-y-vs-audi-q6', 'elektro-suv'],
+  related: ['mercedes-glc', 'audi-q6', 'tesla-model-y-vs-xpeng-g6', 'elektro-suv'],
   sources: ['kba', 'adacWinter', 'ionity', 'bdew'],
   de: {
     title: 'GLC vs Q6 e-tron 2026: Preis, Akku, Reichweite, Laden',
@@ -41,6 +41,6 @@ export default defineDe({
 <h2>Platz, Frunk und Anhängelast</h2>
 <p>Hinten liegt der GLC mit ${h.num(x.glc.kofferraum!)} Litern vor dem Q6 mit ${h.num(x.q6.kofferraum!)} Litern. Audi gleicht einen Teil über das vordere Fach mit ${h.num(64)} Litern aus. Für Gespannfahrer nennt Mercedes eine gebremste Anhängelast von ${h.num(2200)} kg beim GLC 250 und ${h.num(2400)} kg bei den Allradversionen. Für den Q6 haben wir beim Hersteller keinen Wert gelesen, er fehlt deshalb hier.</p>
 <h2>Die Allradversionen an der Spitze</h2>
-<p>Ganz oben trennt die beiden mehr Geld. Der ${x.glc.max_version} schafft ${h.num(x.glc.max_wltp!)} km und kostet ${h.eur(x.glc.max_preis!)}, mit ${h.num(94)} kWh nutzbar und bis zu ${h.num(330)} kW. Der GLC 400 Avantgarde für ${h.eur(72471)} kommt auf ${h.num(673)} km. Die Version mit der größten Reichweite heißt bei Audi ${x.q6.max_version}, fährt ${h.num(x.q6.max_wltp!)} km weit und kostet ${h.eur(x.q6.max_preis!)}; der quattro mit 315 kW liegt bei ${h.eur(74700)}. Wer die flachere Form möchte, bekommt den Q6 als Sportback ab ${h.eur(65900)}. Im Winter um 0 °C bleiben in der Basis rund ${h.num(winterKm(x.glc))} km beim GLC und ${h.num(winterKm(x.q6))} km beim Q6. Das Model Y als günstigere Alternative steht im Vergleich ${h.a('tesla-model-y-vs-audi-q6', 'Model Y gegen Q6 e-tron')}.</p>`; },
+<p>Ganz oben trennt die beiden mehr Geld. Der ${x.glc.max_version} schafft ${h.num(x.glc.max_wltp!)} km und kostet ${h.eur(x.glc.max_preis!)}, mit ${h.num(94)} kWh nutzbar und bis zu ${h.num(330)} kW. Der GLC 400 Avantgarde für ${h.eur(72471)} kommt auf ${h.num(673)} km. Die Version mit der größten Reichweite heißt bei Audi ${x.q6.max_version}, fährt ${h.num(x.q6.max_wltp!)} km weit und kostet ${h.eur(x.q6.max_preis!)}; der quattro mit 315 kW liegt bei ${h.eur(74700)}. Wer die flachere Form möchte, bekommt den Q6 als Sportback ab ${h.eur(65900)}. Im Winter um 0 °C bleiben in der Basis rund ${h.num(winterKm(x.glc))} km beim GLC und ${h.num(winterKm(x.q6))} km beim Q6. Das Model Y als günstigere Alternative steht im Vergleich ${h.a('tesla-model-y-vs-xpeng-g6', 'Model Y gegen XPeng G6')}.</p>`; },
   },
 });

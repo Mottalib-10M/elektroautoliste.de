@@ -348,6 +348,78 @@
     "en": "DAT Report 2026, summary"
    },
    "published": "2026-01-01"
+  },
+  "estg6": {
+   "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+   "label": {
+    "de": "§ 6 Abs. 1 Nr. 4 EStG: private Nutzung, Viertel und Hälfte des Listenpreises",
+    "en": "Section 6(1) no. 4 Income Tax Act: private use, quarter and half of the list price"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "estg8": {
+   "url": "https://www.gesetze-im-internet.de/estg/__8.html",
+   "label": {
+    "de": "§ 8 Abs. 2 EStG: geldwerter Vorteil und Arbeitsweg",
+    "en": "Section 8(2) Income Tax Act: benefit in kind and commute"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "estg52": {
+   "url": "https://www.gesetze-im-internet.de/estg/__52.html",
+   "label": {
+    "de": "§ 52 EStG: ab wann und bis wann die Regeln gelten",
+    "en": "Section 52 Income Tax Act: periods of application"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "estg3": {
+   "url": "https://www.gesetze-im-internet.de/estg/__3.html",
+   "label": {
+    "de": "§ 3 Nr. 46 EStG: Laden beim Arbeitgeber steuerfrei",
+    "en": "Section 3 no. 46 Income Tax Act: tax-free charging at work"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "estg40": {
+   "url": "https://www.gesetze-im-internet.de/estg/__40.html",
+   "label": {
+    "de": "§ 40 Abs. 2 EStG: Ladevorrichtung vom Arbeitgeber",
+    "en": "Section 40(2) Income Tax Act: charger from the employer"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "emog3": {
+   "url": "https://www.gesetze-im-internet.de/emog/__3.html",
+   "label": {
+    "de": "§ 3 EmoG: Bevorrechtigungen beim Parken und Fahren",
+    "en": "Section 3 Electric Mobility Act: parking and driving privileges"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "emog8": {
+   "url": "https://www.gesetze-im-internet.de/emog/__8.html",
+   "label": {
+    "de": "§ 8 EmoG: Außerkrafttreten",
+    "en": "Section 8 Electric Mobility Act: expiry"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "fzv11": {
+   "url": "https://www.gesetze-im-internet.de/fzv_2023/__11.html",
+   "label": {
+    "de": "§ 11 FZV: Kennzeichen für Elektroautos",
+    "en": "Section 11 Vehicle Registration Ordinance: E number plate"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "bregEmog": {
+   "url": "https://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/elektromobilitaetsgesetz-2448642",
+   "label": {
+    "de": "Bundesregierung: Vorteile für E-Autos werden ausgeweitet",
+    "en": "Federal Government: EV privileges to be extended"
+   },
+   "retrieved": "2026-12-13"
   }
  },
  "exemple": {
@@ -377,7 +449,11 @@
    "leasingpreis": 40000,
    "ccm": 1500,
    "co2": 130,
-   "karosserie": 0
+   "karosserie": 0,
+   "blp": 50000,
+   "kmarbeit": 20,
+   "steuersatz": 35,
+   "jahre": 5
   }
  },
  "akku": {
@@ -391,5 +467,21 @@
   "neu_bev_2025": 47160,
   "neu_benziner_2025": 33150,
   "gebraucht_alle_2025": 18310
+ },
+ "dienstwagen": {
+  "grenze_blp": 100000,
+  "anteil_bis_grenze": 0.25,
+  "anteil_darueber": 0.5,
+  "satz_monat_pct": 1,
+  "satz_weg_pct": 0.03,
+  "anschaffung_nach": "2025-06-30",
+  "anschaffung_vor": "2031-01-01",
+  "laden_steuerfrei_bis": "2030-12-31"
+ },
+ "emog": {
+  "befristet_bis": "2026-12-31",
+  "bundestag": "2026-11-05",
+  "geplant_bis": "2035-12-31",
+  "stand": "2026-12-13"
  }
 }

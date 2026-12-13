@@ -29,7 +29,7 @@ const namen = (h: Helpers, xs: Modell[], link = true) => {
 export default defineDe({
   id: 'elektroauto-unter-30000-euro', kind: 'liste', sortiere: 'preis',
   modelle: MODELLE.filter((m) => m.preis <= GRENZE).map((m) => m.id),
-  related: ['guenstige-elektroautos', 'elektroauto-kleinwagen', 'vergleich-spring-t03-ec3', 'renault-5-vs-mini-cooper-e', 'elektroauto-reichweite'],
+  related: ['guenstige-elektroautos', 'elektroauto-kleinwagen', 'dacia-spring-vs-leapmotor-t03', 'renault-5-vs-vw-id-polo', 'elektroauto-reichweite'],
   sources: ['kba', 'adacWinter', 'bafaVoraussetzungen'],
   de: {
     title: 'Elektroauto unter 30.000 Euro 2026: was Sie dafür bekommen',
@@ -54,6 +54,6 @@ ${h.modelle(ms, 'Elektroautos bis 30.000 Euro Listenpreis: Preis, Reichweite, Ak
 <h2>Schnellladen: ab Werk oder gegen Aufpreis</h2>
 <p>${x.dcSerie.length ? `Ab Werk an der Gleichstromsäule laden ${namen(h, x.dcSerie)}; am schnellsten der ${h.name(x.schnell)} mit bis zu ${h.num(x.schnell.dc_kw as number)} kW.` : ''} ${x.dcOption.length ? `Bei ${namen(h, x.dcOption)} ist Schnellladen in der Einstiegsversion eine Option, die den Preis erhöht und die Grenze von ${h.eur(GRENZE)} näher rücken lässt.` : ''} ${x.dcUnbekannt.length ? `Für ${namen(h, x.dcUnbekannt)} ist die Schnellladeleistung der Einstiegsversion in unseren Quellen nicht veröffentlicht.` : ''} An der Wallbox laden ${h.num(x.ac11.length)} der ${h.num(ms.length)} Modelle serienmäßig mit ${h.num(11)} kW oder mehr.</p>
 <h2>Knapp darüber: wenn die Prämie mitzählt</h2>
-<p>Die E-Auto-Prämie des Bundes hängt vom Haushaltseinkommen und den Kindern ab; Ihren Betrag zeigt der ${h.a('praemie-rechner', 'Prämienrechner')}. ${x.mitBeispiel.length ? `Mit ${h.eur(x.M.BEISPIEL_PRAEMIE)} landen ${namen(h, x.mitBeispiel)} unter ${h.eur(GRENZE)}, obwohl ihr Listenpreis darüber liegt.` : ''} ${x.mitMax.length ? `Erst mit der Höchstprämie schafft das auch ${namen(h, x.mitMax)}.` : ''} ${x.knapp ? `Der nächste Kandidat, der ${h.name(x.knapp)} für ${h.eur(x.knapp.preis)}, bleibt selbst nach der höchsten Prämie bei ${h.eur(x.M.nachPraemie(x.knapp.preis, x.M.PRAEMIE.max))}.` : ''} Den direkten Vergleich der drei billigsten Modelle bietet ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 und ë-C3')}, zwei Modelle nahe der Grenze stehen in ${h.a('renault-5-vs-mini-cooper-e', 'Renault 5 gegen Mini Cooper E')}.</p>`; },
+<p>Die E-Auto-Prämie des Bundes hängt vom Haushaltseinkommen und den Kindern ab; Ihren Betrag zeigt der ${h.a('praemie-rechner', 'Prämienrechner')}. ${x.mitBeispiel.length ? `Mit ${h.eur(x.M.BEISPIEL_PRAEMIE)} landen ${namen(h, x.mitBeispiel)} unter ${h.eur(GRENZE)}, obwohl ihr Listenpreis darüber liegt.` : ''} ${x.mitMax.length ? `Erst mit der Höchstprämie schafft das auch ${namen(h, x.mitMax)}.` : ''} ${x.knapp ? `Der nächste Kandidat, der ${h.name(x.knapp)} für ${h.eur(x.knapp.preis)}, bleibt selbst nach der höchsten Prämie bei ${h.eur(x.M.nachPraemie(x.knapp.preis, x.M.PRAEMIE.max))}.` : ''} Die billigsten Modelle vergleichen ${h.a('dacia-spring-vs-leapmotor-t03', 'Spring gegen T03')} und ${h.a('dacia-spring-vs-citroen-e-c3', 'Spring gegen ë-C3')}, zwei Kleinwagen um 25.000 € stehen in ${h.a('renault-5-vs-vw-id-polo', 'Renault 5 gegen ID. Polo')}.</p>`; },
   },
 });

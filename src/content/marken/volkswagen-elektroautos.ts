@@ -14,7 +14,7 @@ const v = (h: Helpers, ms: Modell[]) => {
 
 export default defineDe({
   id: 'volkswagen-elektroautos', kind: 'marke', modelle: ['vw-id3', 'vw-id7'],
-  related: ['vw-id3', 'vw-id7', 'vergleich-elroq-id3-born', 'tesla-model-3-vs-vw-id7', 'elektroauto-reichweite'],
+  related: ['vw-id3', 'vw-id7', 'vw-id3-vs-cupra-born', 'tesla-model-3-vs-vw-id7', 'elektroauto-reichweite'],
   sources: ['kba', 'adacWinter', 'bdew'],
   de: {
     title: 'VW Elektroauto 2026: ID.3 Neo und ID.7, Preise und Daten',
@@ -38,6 +38,6 @@ export default defineDe({
 <h2>Kaufprämie von VW und Förderung des Bundes</h2>
 <p>Volkswagen wirbt für beide Modelle mit einer eigenen ID. Kaufprämie, die im Konfiguratorpreis nicht enthalten ist; die Höhe unterscheidet sich je Modell und Version, fragen Sie sie beim Händler schriftlich ab. Unabhängig davon kann die staatliche Förderung dazukommen, deren Betrag vom Haushalt abhängt; den eigenen Betrag rechnet der ${h.a('praemie-rechner', 'Prämienrechner')} aus.</p>
 <h2>VW in den Vergleichen</h2>
-<p>Den ID.3 Neo stellen wir dem ${h.a('vw-id3-vs-renault-5', 'Renault 5 E-Tech')} gegenüber, der ${h.eur(Math.abs(x.k.preis - h.m('renault-5').preis))} ${h.m('renault-5').preis < x.k.preis ? 'weniger' : 'mehr'} kostet, und im Dreiervergleich ${h.a('vergleich-elroq-id3-born', 'Elroq, ID.3 und Born')} den Konzerngeschwistern von Skoda und Cupra. Der ID.7 trifft auf das ${h.a('tesla-model-3-vs-vw-id7', 'Tesla Model 3')}, das ${h.eur(Math.abs(x.l.preis - h.m('tesla-model-3').preis))} ${h.m('tesla-model-3').preis < x.l.preis ? 'weniger' : 'mehr'} kostet. Die Einzelseiten zum ${h.a('vw-id3', 'ID.3 Neo')} und zum ${h.a('vw-id7', 'ID.7')} nennen alle Quellen und die Spannen der WLTP-Werte.</p>`; },
+<p>Den ID.3 Neo stellen wir dem ${h.a('vw-id3-vs-renault-5', 'Renault 5 E-Tech')} gegenüber, der ${h.eur(Math.abs(x.k.preis - h.m('renault-5').preis))} ${h.m('renault-5').preis < x.k.preis ? 'weniger' : 'mehr'} kostet, und in ${h.a('vw-id3-vs-cupra-born', 'ID.3 gegen Born')} dem Konzernbruder von Cupra. Der neue ID. Polo trifft auf ${h.a('renault-5-vs-vw-id-polo', 'den Renault 5')} und ${h.a('vw-id-polo-vs-cupra-raval', 'den Cupra Raval')}. Der ID.7 trifft auf das ${h.a('tesla-model-3-vs-vw-id7', 'Tesla Model 3')}, das ${h.eur(Math.abs(x.l.preis - h.m('tesla-model-3').preis))} ${h.m('tesla-model-3').preis < x.l.preis ? 'weniger' : 'mehr'} kostet. Die Einzelseiten zum ${h.a('vw-id3', 'ID.3 Neo')} und zum ${h.a('vw-id7', 'ID.7')} nennen alle Quellen und die Spannen der WLTP-Werte.</p>`; },
   },
 });

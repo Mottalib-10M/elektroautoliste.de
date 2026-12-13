@@ -41,10 +41,10 @@ const related = [['eigener-vergleich', 'Eigener Vergleich', 'Zwei oder drei Mode
   </article>
   <Fragment slot="fond">
     <h2>So ist die Liste aller Elektroautos aufgebaut</h2>
-    <p>Jede Karte steht für eine Baureihe und zeigt ihre günstigste bestellbare Version. Größere Akkus, Allrad und bessere Ausstattung kosten mehr; bei den Modellen mit eigener Seite nennen wir deshalb auch die Version mit der größten Reichweite. Wer zwei Baureihen abwägt, öffnet den <a href={route('eigener-vergleich', lang)}>eigenen Vergleich</a>: Dort stehen Preis, Reichweite, Laden, Platz und Strom im Jahr nebeneinander.</p>
+    <p>Jede Karte steht für eine Baureihe und zeigt ihre günstigste bestellbare Version. Größere Akkus, Allrad und bessere Ausstattung kosten mehr; soweit wir sie gefunden haben, nennen wir deshalb auch die Version mit der größten Reichweite. Wer zwei Baureihen abwägt, öffnet den <a href={route('eigener-vergleich', lang)}>eigenen Vergleich</a>: Dort stehen Preis, Reichweite, Laden, Platz und Strom im Jahr nebeneinander.</p>
     <h2>Vans und Busse mit Elektroantrieb</h2>
     <p>{vans.length > 1 ? <Fragment set:html={`Unter der Bauform „Van, Bus“ finden Sie ${H.num(vans.length)} Modelle: ${liste(vans)}. Sie bieten die höchsten Innenräume der Liste, brauchen wegen ihrer Form aber mehr Strom als ein flacher Pkw.`} /> : 'Vans und Busse finden Sie unter der gleichnamigen Bauform.'}</p>
     <h2>Woher Preise und Daten kommen</h2>
-    <p>Für die Modelle mit eigener Seite lesen wir die Preisliste oder die Website des Herstellers. Für die übrigen nutzen wir den ADAC-Autokatalog, der den Listenpreis und die technischen Daten der Hersteller für Deutschland sammelt; der Link zur gelesenen Seite steht in jedem aufgeklappten Steckbrief. Rabatte, Überführung und die E-Auto-Prämie sind nirgends abgezogen. Wie wir rechnen, steht in der <a href={route('method', lang)}>Methodik</a>.</p>
+    <p>Für die gefragtesten Modelle lesen wir die Preisliste oder die Website des Herstellers. Für die übrigen nutzen wir den ADAC-Autokatalog, der den Listenpreis und die technischen Daten der Hersteller für Deutschland sammelt; der Link zur gelesenen Seite steht in jedem aufgeklappten Steckbrief. Rabatte, Überführung und die E-Auto-Prämie sind nirgends abgezogen. Wie wir rechnen, steht in der <a href={route('method', lang)}>Methodik</a>.</p>
   </Fragment>
 </PageLayout>

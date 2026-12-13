@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'dacia-spring', related: ['leapmotor-t03', 'citroen-e-c3', 'vergleich-spring-t03-ec3', 'guenstige-elektroautos'], sources: ['kba', 'bafaVoraussetzungen', 'bdew', 'adacLaden'],
+  id: 'dacia-spring', related: ['leapmotor-t03', 'citroen-e-c3', 'dacia-spring-vs-leapmotor-t03', 'guenstige-elektroautos'], sources: ['kba', 'bafaVoraussetzungen', 'bdew', 'adacLaden'],
   de: {
     title: 'Dacia Spring 2026: neue Generation, Preis und Reichweite',
     description: 'Dacia Spring der zweiten Generation ab Dezember 2026: Listenpreis, WLTP-Reichweite, Akku, Schnellladen nur mit Power-Paket, vier Sitze und Kofferraum.',
@@ -29,7 +29,7 @@ export default defineModel({
 <p>Der Spring hat ${h.num(m.sitze ?? 0)} Sitzplätze. Der Kofferraum fasst ${h.num(m.kofferraum ?? 0)} Liter ohne Abdeckung, beim Journey etwas weniger. Die Außenlänge beträgt ${h.num(m.laenge ?? 0)} mm. Für eine Familie, die regelmäßig zu viert mit Gepäck reist, ist das knapp; als Zweitwagen für Einkauf und Arbeitsweg reicht es.</p>
 <h2>Spring, Leapmotor T03 oder Citroën ë-C3</h2>
 ${h.modelle([m, t03, c3], 'Die drei günstigsten Elektroautos der Liste')}
-<p>Der ${h.a('leapmotor-t03', 'Leapmotor T03')} kostet ${h.eur(t03.preis - m.preis)} mehr, hat aber einen größeren Akku und Gleichstromladen ab Werk. Der ${h.a('citroen-e-c3', 'Citroën ë-C3')} ist mit ${h.num((c3.laenge ?? 0) / 1000, 2)} m spürbar länger und bietet fünf Sitze. Die Gegenüberstellung aller drei finden Sie unter ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 und ë-C3 im Vergleich')}.</p>`;
+<p>Der ${h.a('leapmotor-t03', 'Leapmotor T03')} kostet ${h.eur(t03.preis - m.preis)} mehr, hat aber einen größeren Akku und Gleichstromladen ab Werk. Der ${h.a('citroen-e-c3', 'Citroën ë-C3')} ist mit ${h.num((c3.laenge ?? 0) / 1000, 2)} m spürbar länger und bietet fünf Sitze. Die Gegenüberstellung mit dem T03 finden Sie unter ${h.a('dacia-spring-vs-leapmotor-t03', 'Spring gegen T03')}.</p>`;
     },
   },
   en: {
@@ -60,7 +60,7 @@ ${h.modelle([m, t03, c3], 'Die drei günstigsten Elektroautos der Liste')}
 <p>The Spring has ${h.num(m.sitze ?? 0)} seats. The boot takes ${h.num(m.kofferraum ?? 0)} litres without the cover, a little less in the Journey. Overall length is ${h.num(m.laenge ?? 0)} mm. A family of four travelling with luggage will find it tight; as a second car for shopping and commuting it does the job.</p>
 <h2>Spring, Leapmotor T03 or Citroën ë-C3</h2>
 ${h.modelle([m, t03, c3], 'The three cheapest EVs on the list')}
-<p>The ${h.a('leapmotor-t03', 'Leapmotor T03')} costs ${h.eur(t03.preis - m.preis)} more but brings a bigger battery and DC charging as standard. The ${h.a('citroen-e-c3', 'Citroën ë-C3')} is noticeably longer at ${h.num((c3.laenge ?? 0) / 1000, 2)} m and seats five. All three side by side: ${h.a('vergleich-spring-t03-ec3', 'Spring, T03 and ë-C3 compared')}.</p>`;
+<p>The ${h.a('leapmotor-t03', 'Leapmotor T03')} costs ${h.eur(t03.preis - m.preis)} more but brings a bigger battery and DC charging as standard. The ${h.a('citroen-e-c3', 'Citroën ë-C3')} is noticeably longer at ${h.num((c3.laenge ?? 0) / 1000, 2)} m and seats five. All three side by side: ${h.a('dacia-spring-vs-leapmotor-t03', 'Spring vs T03 (in German)')}.</p>`;
     },
   },
 });

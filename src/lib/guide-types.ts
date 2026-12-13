@@ -38,10 +38,12 @@ export interface PageText {
 export interface PageDef { id: string; group: Group; order: number;
   /** Rechner der Seite ; fehlt er, zeigt die Seite die Modelle in `liste` als sortierbare Liste (Umbau 2026-12-12). */
   mini?: string; liste?: string[]; sortiere?: 'preis' | 'wltp' | 'winter' | 'kofferraum';
-  /** Seite nicht indexieren (Prämie-Rechner : gleiche Suchanfrage wie stromerpraemie.de, IV.8.4). */ noindex?: boolean; related: string[]; sources: SourceKey[];
+  /** Seite nicht indexieren (Prämie-Rechner : gleiche Suchanfrage wie stromerpraemie.de, IV.8.4). */ /** Keine englische Fassung. */ nurDe?: boolean; noindex?: boolean; related: string[]; sources: SourceKey[];
   /** Valeurs données par la page à l'outil (comparatif : les modèles comparés). */
   defaults?: Record<string, number>; locked?: string[]; de: PageText; en: PageText }
 export const definePage = (g: PageDef): PageDef => g;
+/** Ratgeber nur auf Deutsch (Grenze 100 Seiten) : keine englische Adresse ; `en` zeigt auf denselben Text, damit Titel und Links nie fehlen. */
+export const defineNurDe = (g: Omit<PageDef, 'en' | 'nurDe'>): PageDef => ({ ...g, nurDe: true, en: g.de });
 /** Modellseite : Daten aus modelle.json, Text hier (eigener Text je Modell, §6). */
 export interface ModelText { title: string; description: string; h1: string; intro: string;
   resume: (h: Helpers, m: Modell) => string; faqs: (h: Helpers, m: Modell) => FAQ[]; body: (h: Helpers, m: Modell) => string }

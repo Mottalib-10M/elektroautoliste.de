@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'renault-twingo', related: ['dacia-spring', 'renault-5', 'guenstige-elektroautos', 'vergleich-spring-t03-ec3'], sources: ['kba', 'bafaVoraussetzungen', 'bdew', 'enbw'],
+  id: 'renault-twingo', related: ['dacia-spring', 'renault-5', 'guenstige-elektroautos', 'dacia-spring-vs-leapmotor-t03'], sources: ['kba', 'bafaVoraussetzungen', 'bdew', 'enbw'],
   de: {
     title: 'Renault Twingo E-Tech 2026: Preis, Reichweite und Laden',
     description: 'Neuer Renault Twingo E-Tech elektrisch seit April 2026: Listenpreis von Evolution und Techno, 27,5-kWh-Akku, Reichweite laut Renault, Laden und Kofferraum.',

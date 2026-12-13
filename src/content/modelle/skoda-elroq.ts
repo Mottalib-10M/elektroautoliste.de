@@ -1,6 +1,6 @@
 import { defineModel } from '../../lib/guide-types';
 export default defineModel({
-  id: 'skoda-elroq', related: ['skoda-enyaq', 'vw-id3', 'cupra-born', 'vergleich-elroq-id3-born'], sources: ['kba', 'bafaVoraussetzungen', 'adacWinter', 'bdew'],
+  id: 'skoda-elroq', related: ['skoda-enyaq', 'vw-id3', 'cupra-born', 'vw-id3-vs-cupra-born'], sources: ['kba', 'bafaVoraussetzungen', 'adacWinter', 'bdew'],
   de: {
     title: 'Skoda Elroq 2026: Preis, Reichweite, Akku und Ladezeit',
     description: 'Skoda Elroq 2026: Listenpreis der Einstiegsversion laut Skoda-Preisliste, WLTP-Reichweite, Akku, Ladezeit und Stromkosten, mit Prämie und Winterreichweite.',
@@ -20,7 +20,7 @@ export default defineModel({
 <h2>Skoda Elroq Versionen: 60, 85 und Allrad</h2>
 <p>Die deutsche Preisliste von Skoda mit Stand 15. Oktober 2026 teilt den Elroq in zwei Akkugrößen. Der 60 hat ${h.num(m.akku ?? 0)} kWh nutzbare Kapazität, der 85 einen deutlich größeren Akku mit grob einem Viertel mehr Reichweite. Dazwischen liegt eine echte Wahl und keine Ausstattungsleiter: Die Linien innerhalb einer Akkugröße ändern Komfort und Ausstattung, die Reichweite ändert sich erst mit dem Akku. Der 85x bringt einen zweiten Motor für Allradantrieb und erreicht laut Skoda dieselbe höchste WLTP-Reichweite wie der hinterradgetriebene 85. Wer einen Anhänger zieht, an einer steilen, vereisten Zufahrt wohnt oder im Schnee Traktion möchte, schaut sich diese Version an; für flaches Pendeln kostet sie vor allem mehr. Der hier gezeigte Preis ist immer der Listenpreis vor Händlerrabatt und vor der E-Auto-Prämie, die vom Haushalt abhängt und nicht von der Ausstattung.</p>
 <h2>Elroq oder Enyaq?</h2>
-<p>Der Elroq teilt die Technik mit dem größeren ${h.a('skoda-enyaq', 'Skoda Enyaq')}, ist aber kürzer und günstiger. Wer selten mehr als vier Personen und viel Gepäck transportiert, kommt mit dem Elroq aus und spart beim Einstieg ${h.eur(h.m('skoda-enyaq').preis - m.preis)} Listenpreis. Den Vergleich mit den Schwestermodellen aus dem Konzern zeigt ${h.a('vergleich-elroq-id3-born', 'Elroq, ID.3 und Born im Vergleich')}.</p>`,
+<p>Der Elroq teilt die Technik mit dem größeren ${h.a('skoda-enyaq', 'Skoda Enyaq')}, ist aber kürzer und günstiger. Wer selten mehr als vier Personen und viel Gepäck transportiert, kommt mit dem Elroq aus und spart beim Einstieg ${h.eur(h.m('skoda-enyaq').preis - m.preis)} Listenpreis. Die Schwestermodelle aus dem Konzern vergleicht ${h.a('vw-id3-vs-cupra-born', 'ID.3 gegen Born')}.</p>`,
   },
   en: {
     title: 'Skoda Elroq Germany 2026: Price, Range, Battery, Charging',
@@ -41,6 +41,6 @@ export default defineModel({
 <h2>Skoda Elroq versions: 60, 85 and all-wheel drive</h2>
 <p>Skoda’s German price list of 15 October 2026 splits the Elroq into two battery sizes. The 60 carries ${h.num(m.akku ?? 0)} kWh of usable capacity, the 85 a much larger pack that adds roughly a quarter of extra range. Between the two sits a real choice rather than a trim ladder: the trims within each battery change comfort and equipment, while range only moves when you change battery. The 85x adds a second motor for all-wheel drive and, according to Skoda, keeps the same maximum WLTP figure as the rear-wheel-drive 85. If you tow, live up a steep, icy lane or simply want traction in snow, that is the version to look at; for flat commuting it mostly adds cost. Whichever you pick, the price you see here is the list price before any dealer discount and before the federal grant, which depends on your household and not on the trim.</p>
 <h2>Elroq or Enyaq?</h2>
-<p>The Elroq shares its technology with the larger ${h.a('skoda-enyaq', 'Skoda Enyaq')} but is shorter and cheaper. If you rarely carry more than four people with lots of luggage, the Elroq is enough and saves ${h.eur(h.m('skoda-enyaq').preis - m.preis)} in list price at entry level. The comparison with its group siblings is on ${h.a('vergleich-elroq-id3-born', 'Elroq, ID.3 and Born compared')}.</p>`,
+<p>The Elroq shares its technology with the larger ${h.a('skoda-enyaq', 'Skoda Enyaq')} but is shorter and cheaper. If you rarely carry more than four people with lots of luggage, the Elroq is enough and saves ${h.eur(h.m('skoda-enyaq').preis - m.preis)} in list price at entry level. The comparison with its group siblings is on ${h.a('vw-id3-vs-cupra-born', 'ID.3 vs Born (in German)')}.</p>`,
   },
 });
