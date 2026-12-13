@@ -24,6 +24,6 @@ export function steckbrief(m: Modell, lang: 'de' | 'en'): Array<[string, string]
     [de ? 'Sitzplätze' : 'Seats', v(m.sitze, (x) => num(x))],
   ];
   if (m.max_version && m.max_wltp && m.max_wltp > m.wltp) rows.push([de ? 'Größte Reichweite' : 'Longest range', `${m.max_version}: ${num(m.max_wltp)} km${m.max_preis ? `, ${de ? 'ab' : 'from'} ${eur(m.max_preis)}` : ''}`]);
-  rows.push([de ? 'Neuzulassungen 2026 (KBA)' : 'Registrations 2026 (KBA)', num(m.kba)]);
+  rows.push([de ? 'Neuzulassungen 2026 (KBA)' : 'Registrations 2026 (KBA)', m.kba ? num(m.kba) : (de ? 'nicht einzeln erfasst' : 'not listed separately')]);
   return rows;
 }

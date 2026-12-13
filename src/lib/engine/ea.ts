@@ -8,6 +8,8 @@ import { P, KBA, type Modell, type Segment } from './params';
 // ---------- Modelle ----------
 export const MODELLE: Modell[] = [...KBA.modelle].sort((a, b) => a.rang - b.rang);
 export const name = (m: Modell) => `${m.marke} ${m.name}`;
+/** Adresse eines Modells : eigene Seite, sonst seine Karte auf « Alle Modelle » (ohne i18n/routes : läuft auch im Browser). */
+export const modellHref = (m: Modell) => (m.seite ? `/de/${m.id}/` : `/de/alle-modelle/#${m.id}`);
 export const modellById = (id: string) => MODELLE.find((m) => m.id === id);
 /** Modell nach Rang (1 = meistzugelassen) ; außerhalb der Liste : das erste. */
 export const modell = (rang: number): Modell => MODELLE.find((m) => m.rang === Math.round(rang)) ?? MODELLE[0];

@@ -35,7 +35,7 @@ ${h.table(['Zu versteuerndes Einkommen', ...kopf], [
 ], 'E-Auto-Prämie für reine Elektroautos nach Einkommen und Kinderzahl')}
 <p>Eine Familie mit einem Kind und einem Einkommen knapp über ${h.eur(x.R.obergrenze_basis)} bekommt also noch ${h.eur(x.B[2][1])}, ein kinderloser Haushalt mit demselben Einkommen nichts mehr.</p>
 <h2>Was die günstigsten Modelle nach der Prämie kosten</h2>
-<p>Für den Beispielhaushalt ohne Kinder mit ${h.eur(x.bsp.zve)} zu versteuerndem Einkommen beträgt die Prämie ${h.eur(x.bp)}. So sinken die Listenpreise der ${h.num(x.fuenf.length)} billigsten Modelle unter den meistzugelassenen Elektroautos laut ${h.src('kba', 'Kraftfahrt-Bundesamt')}; daneben steht der Preis mit dem Höchstbetrag von ${h.eur(x.M.PRAEMIE.max)}.</p>
+<p>Für den Beispielhaushalt ohne Kinder mit ${h.eur(x.bsp.zve)} zu versteuerndem Einkommen beträgt die Prämie ${h.eur(x.bp)}. So sinken die Listenpreise der ${h.num(x.fuenf.length)} billigsten Modelle unserer Liste (Neuzulassungen: ${h.src('kba', 'Kraftfahrt-Bundesamt')}); daneben steht der Preis mit dem Höchstbetrag von ${h.eur(x.M.PRAEMIE.max)}.</p>
 ${h.table(['Modell', 'Listenpreis', `Nach ${h.eur(x.bp)}`, `Nach ${h.eur(x.M.PRAEMIE.max)}`], x.fuenf.map((m) => [h.a(m.id, h.name(m)), h.eur(m.preis), h.eur(x.M.nachPraemie(m.preis, x.bp)), h.eur(x.M.nachPraemie(m.preis, x.M.PRAEMIE.max))]), 'Einstiegsversion, unverbindlicher Listenpreis, ohne Händlerrabatt')}
 <p>Wer mehr Modelle nebeneinander sehen will, findet sie unter ${h.a('guenstige-elektroautos', 'günstige Elektroautos')}. Was das Auto danach im Jahr kostet, rechnet die Seite zu den ${h.a('elektroauto-kosten', 'Kosten eines Elektroautos')} vor.</p>
 <h2>Welches Einkommen zählt</h2>
@@ -66,7 +66,7 @@ ${h.table(['Taxable income', ...kopf], [
 ], 'German EV grant for battery electric cars by income and number of children')}
 <p>So a family with one child and an income just above ${h.eur(x.R.obergrenze_basis)} still gets ${h.eur(x.B[2][1])}, while a childless household on the same income gets nothing.</p>
 <h2>The ${h.num(x.fuenf.length)} cheapest models after the grant</h2>
-<p>For the example household without children and ${h.eur(x.bsp.zve)} of taxable income, the grant is ${h.eur(x.bp)}. Here is what that does to the ${h.num(x.fuenf.length)} lowest list prices among the most registered electric cars, as counted by the ${h.src('kba', 'Federal Motor Transport Authority (KBA)')}, next to the price with the top amount of ${h.eur(x.M.PRAEMIE.max)}.</p>
+<p>For the example household without children and ${h.eur(x.bsp.zve)} of taxable income, the grant is ${h.eur(x.bp)}. Here is what that does to the ${h.num(x.fuenf.length)} lowest list prices on our list (registrations: ${h.src('kba', 'Federal Motor Transport Authority (KBA)')}), next to the price with the top amount of ${h.eur(x.M.PRAEMIE.max)}.</p>
 ${h.table(['Model', 'List price', `After ${h.eur(x.bp)}`, `After ${h.eur(x.M.PRAEMIE.max)}`], x.fuenf.map((m) => [h.a(m.id, h.name(m)), h.eur(m.preis), h.eur(x.M.nachPraemie(m.preis, x.bp)), h.eur(x.M.nachPraemie(m.preis, x.M.PRAEMIE.max))]), 'Entry version, recommended list price, before dealer discounts')}
 <p>More models side by side are on ${h.a('guenstige-elektroautos', 'cheap electric cars')}. What the car then costs per year is worked out on ${h.a('elektroauto-kosten', 'electric car running costs')}.</p>
 <h2>Which income counts</h2>

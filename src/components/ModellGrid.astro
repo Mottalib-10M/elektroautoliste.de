@@ -1,0 +1,89 @@
+---
+/** Modelle als große Fotokarten, mit Filtern (Höchstpreis, Bauform, Winterreichweite) und Sortierung, ohne Rechner.
+ *  Ohne JavaScript bleiben alle Karten in der Reihenfolge der Seite sichtbar. */
+import type { Modell } from '../lib/engine/params';
+import { PRAEMIE } from '../lib/engine/ea';
+import { winterKm } from '../lib/vergleich';
+import { SEGMENTE } from '../lib/segmente';
+import ModellKarte from './ModellKarte.astro';
+import { route, type Locale } from '../i18n/routes';
+import { formatMoney } from '../lib/format';
+interface Props { ms: Modell[]; lang: Locale; sortiere?: 'preis' | 'wltp' | 'winter' | 'kofferraum' | 'rang'; eager?: boolean; /** Katalog « Alle Modelle » : Suche, Karten mit allen Daten. */ voll?: boolean }
+const { ms, lang, sortiere = 'preis', eager = false, voll = false } = Astro.props;
+const de = lang === 'de';
+const eur = (n: number) => formatMoney(n, 0, lang);
+const wert = { preis: (m: Modell) => m.preis, wltp: (m: Modell) => -m.wltp, winter: (m: Modell) => -winterKm(m), kofferraum: (m: Modell) => -(m.kofferraum ?? 0), rang: (m: Modell) => m.rang };
+const liste = [...ms].sort((a, b) => wert[sortiere](a) - wert[sortiere](b));
+const PREISE = [25000, 30000, 35000, 40000, 50000, 70000].filter((g) => ms.some((m) => m.preis > g) && ms.some((m) => m.preis <= g));
+const MARKEN = [...new Set(ms.map((m) => m.marke))].sort((a, b) => a.localeCompare(b, 'de'));
+const SCHRITT = 24; // Karten je Schritt ; ohne JavaScript bleiben alle sichtbar
+const SEGS = [...new Set(ms.map((m) => m.segment))];
+const WINTER = [200, 300, 400].filter((g) => ms.some((m) => winterKm(m) >= g) && ms.some((m) => winterKm(m) < g));
+const adac = ms.some((m) => m.quellen.some((q) => q.typ === 'adac' && q.feld.split(',').some((f) => f === 'preis' || f === 'einstieg.preis')));
+const feld = 'champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2 text-base text-navy-900';
+---
+<form data-modellgrid class="filter m-0" onsubmit="return false" aria-label={de ? 'Modelle filtern und sortieren' : 'Filter and sort the models'}>
+  {voll && <label class="w-full sm:w-52">Modell suchen<input data-f="suche" type="search" autocomplete="off" placeholder="z. B. Elroq" class={feld.replace('champ-liste ', '')} /></label>}
+  {MARKEN.length > 3 && <label class="w-full sm:w-44">{de ? 'Marke' : 'Make'}<select data-f="marke" class={feld}><option value="">{de ? 'Alle Marken' : 'All makes'}</option>{MARKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
+  {PREISE.length > 0 && <label class="w-full sm:w-52">{de ? 'Höchstpreis (vor Prämie)' : 'Maximum price (before grant)'}<select data-f="preis" class={feld}><option value="0">{de ? 'Alle Preise' : 'Any price'}</option>{PREISE.map((g) => <option value={g}>{de ? `bis ${eur(g)}` : `up to ${eur(g)}`}</option>)}</select></label>}
+  {SEGS.length > 1 && <label class="w-full sm:w-44">{de ? 'Bauform' : 'Body type'}<select data-f="segment" class={feld}><option value="">{de ? 'Alle' : 'All'}</option>{SEGS.map((s) => <option value={s}>{SEGMENTE[s][de ? 0 : 1]}</option>)}</select></label>}
+  {WINTER.length > 0 && <label class="w-full sm:w-52">{de ? 'Reichweite im Winter ab' : 'Winter range from'}<select data-f="winter" class={feld}><option value="0">{de ? 'Egal' : 'Any'}</option>{WINTER.map((g) => <option value={g}>{g} km</option>)}</select></label>}
+  <label class="w-full sm:w-72">{de ? 'Sortieren nach' : 'Sort by'}<select data-f="sort" class={feld}>
+    <option value="preis" selected={sortiere === 'preis'}>{de ? 'Preis, günstigste zuerst' : 'Price, cheapest first'}</option>
+    <option value="winter" selected={sortiere === 'winter'}>{de ? 'Reichweite im Winter' : 'Winter range'}</option>
+    <option value="wltp" selected={sortiere === 'wltp'}>{de ? 'Reichweite laut Hersteller' : 'Maker range'}</option>
+    <option value="kofferraum" selected={sortiere === 'kofferraum'}>{de ? 'Kofferraum' : 'Boot space'}</option>
+    <option value="rang" selected={sortiere === 'rang'}>{de ? 'Meistzugelassen' : 'Most registered'}</option>
+  </select></label>
+</form>
+<p class="mt-3 text-sm font-semibold text-navy-900" data-chrome><span data-anzahl>{liste.length}</span> {de ? 'Modelle' : 'models'}</p>
+<div data-resultat aria-live="polite" class:list={['karten-grid mt-2', { voll }]} data-chrome data-schritt={SCHRITT}>{liste.map((m, i) => <ModellKarte m={m} lang={lang} voll={voll} eager={eager && i < 3} />)}</div>
+<button type="button" class="mehr-karten" data-mehr hidden>{de ? 'Weitere Modelle anzeigen' : 'Show more models'}</button>
+<p data-leer hidden class="mt-3 text-sm font-medium text-navy-900">{de ? 'Kein Modell erfüllt alle Filter. Mit der Prämie kann der Preis unter dem Listenpreis liegen.' : 'No model meets every filter. The grant can bring the price below the list price.'}</p>
+<p data-chrome class="mt-3 text-sm text-navy-800">{de ? `Mit der E-Auto-Prämie (${eur(PRAEMIE.min)} bis ${eur(PRAEMIE.max)}, je nach Einkommen und Kindern) sinkt jeder Preis:` : `The EV grant (${eur(PRAEMIE.min)} to ${eur(PRAEMIE.max)}, by income and children) lowers every price:`} <a href={route('praemie-rechner', lang)} class="font-medium text-accent-700 underline">{de ? 'Ihren Betrag ausrechnen' : 'work out your amount'}</a></p>
+<p data-chrome class="mt-1 text-xs text-navy-600">{de ? `Listenpreis der Einstiegsversion laut Hersteller${adac ? ' oder ADAC-Autokatalog' : ''}; WLTP = Normwert des Herstellers; Winter um 0 °C gerechnet mit dem ADAC-Abschlag.` : `Entry-version list price from the maker${adac ? ' or the ADAC car catalogue' : ''}; WLTP = the maker’s standard figure; winter around 0 °C calculated with the ADAC deduction.`}</p>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-modellgrid]').forEach((f) => {
+    const wurzel = f.parentElement!;
+    const grid = wurzel.querySelector<HTMLElement>('[data-resultat]')!;
+    const leer = wurzel.querySelector<HTMLElement>('[data-leer]');
+    const anzahl = wurzel.querySelector<HTMLElement>('[data-anzahl]');
+    const mehr = wurzel.querySelector<HTMLButtonElement>('[data-mehr]');
+    const v = (k: string) => f.querySelector<HTMLSelectElement | HTMLInputElement>(`[data-f="${k}"]`)?.value ?? '';
+    const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+    const auf: Record<string, boolean> = { preis: true, rang: true };
+    const telefon = matchMedia('(max-width: 560px)').matches;
+    const schritt = telefon ? Number(grid.dataset.schritt) / 2 : Number(grid.dataset.schritt);
+    let grenze = schritt;
+    const los = () => {
+      const max = Number(v('preis') || 0), seg = v('segment'), marke = v('marke'), suche = norm(v('suche')), win = Number(v('winter') || 0), s = v('sort') || 'preis';
+      const karten = [...grid.children] as HTMLElement[];
+      karten.sort((a, b) => { const x = Number(a.dataset[s]), y = Number(b.dataset[s]); return auf[s] ? x - y : y - x; }).forEach((k) => grid.appendChild(k));
+      let n = 0;
+      karten.forEach((k) => {
+        const ok = (!max || Number(k.dataset.preis) <= max) && (!seg || k.dataset.segment === seg) && (!marke || k.dataset.marke === marke) && (!suche || norm(k.dataset.name!).includes(suche)) && (!win || Number(k.dataset.winter) >= win);
+        if (ok) n++;
+        k.hidden = !ok || n > grenze;
+      });
+      if (anzahl) anzahl.textContent = String(n);
+      if (leer) leer.hidden = n > 0;
+      if (mehr) mehr.hidden = n <= grenze;
+    };
+    const neu = () => { grenze = schritt; los(); };
+    f.addEventListener('change', neu);
+    f.querySelector('[data-f="suche"]')?.addEventListener('input', neu);
+    mehr?.addEventListener('click', () => { grenze += schritt * 2; los(); });
+    /** Link auf ein Modell ohne eigene Seite (#id) : seine Karte zeigen und ihre Daten aufklappen. */
+    const ziel = () => {
+      const k = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+      if (!k || k.parentElement !== grid) return;
+      f.reset(); grenze = Infinity; los();
+      k.querySelector('details')?.setAttribute('open', '');
+      k.scrollIntoView({ block: 'center' });
+    };
+    const marke = new URLSearchParams(location.search).get('marke'), wahl = f.querySelector<HTMLSelectElement>('[data-f="marke"]');
+    if (marke && wahl) wahl.value = marke;
+    if (grid.children.length > schritt || marke) los();
+    ziel(); addEventListener('hashchange', ziel);
+  });
+</script>

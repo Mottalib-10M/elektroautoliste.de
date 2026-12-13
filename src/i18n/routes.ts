@@ -9,6 +9,7 @@ const CORE: RouteDef<Locale>[] = [
   { id: 'home', paths: { de: '/de/', en: '/en/' } },
   R('method', 'methodik', 'method'),
   { id: 'eigener-vergleich', paths: { de: '/de/eigener-vergleich/' } },
+  { id: 'alle-modelle', paths: { de: '/de/alle-modelle/' } },
   R('about', 'ueber-uns', 'about'),
   R('widget', 'widget', 'widget', true),
   R('contact', 'kontakt', 'contact', true),
@@ -19,3 +20,4 @@ const CORE: RouteDef<Locale>[] = [
 ];
 export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...PAGES.map((p) => R(p.id, p.de.slug, p.en.slug, p.noindex)), ...MODEL_PAGES.map((m) => ({ id: m.id, paths: { de: `/de/${m.id}/` } })), ...DE_PAGES.map((p) => ({ id: p.id, paths: { de: `/de/${p.id}/` } })), ...CORE.slice(1)];
 export const { NOINDEX_PATHS, route, altPaths } = makeRouter(LOCALES, ROUTES);
+export const hatSeite = (id: string) => ROUTES.some((r) => r.id === id);

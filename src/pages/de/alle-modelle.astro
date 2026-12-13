@@ -1,0 +1,50 @@
+---
+/** Katalog « Alle Modelle » (2026-12-13) : jedes Modell der Liste mit Foto, Suche, Filtern und Sortierung. Modelle ohne
+ *  eigene Seite klappen ihre Daten auf der Karte auf. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import Kop from '../../components/Kop.astro';
+import ModellGrid from '../../components/ModellGrid.astro';
+import { route } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import { helpers } from '../../lib/helpers';
+import { bronnen } from '../../lib/bronnen';
+import { MODELLE, name, auswahl, mediaan } from '../../lib/engine/ea';
+import { KBA } from '../../lib/engine/params';
+import { winterKm } from '../../lib/vergleich';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema } from '../../lib/seo';
+const lang = 'de' as const;
+const H = helpers(lang);
+const path = route('alle-modelle', lang);
+const n = MODELLE.length, marken = new Set(MODELLE.map((m) => m.marke)).size;
+const nachPreis = auswahl(), billig = nachPreis[0], teuer = nachPreis[n - 1];
+const weit = [...MODELLE].sort((a, b) => b.wltp - a.wltp)[0];
+const bis30 = auswahl({ budget: 30000 }).length, bis40 = auswahl({ budget: 40000 }).length;
+const sieben = MODELLE.filter((m) => (m.sitze ?? 0) >= 7), vans = MODELLE.filter((m) => m.segment === 'van');
+const w400 = MODELLE.filter((m) => winterKm(m) >= 400);
+const liste = (ms: typeof MODELLE) => ms.map((m) => H.a(m.id, name(m))).join(', ').replace(/, ([^,]*)$/, ' und $1');
+const title = 'Alle Elektroautos 2026: Modelle, Preise und Reichweite';
+const description = `Alle Elektroautos 2026 im Überblick: ${n} Modelle von ${marken} Marken mit Foto, Listenpreis, WLTP- und Winterreichweite, dazu Suche, Filter und Vergleich für Deutschland.`;
+const h1 = 'Alle Elektroautos 2026 mit Preis und Reichweite';
+const intro = `Alle Elektroautos unserer Liste auf einer Seite: ${n} Modelle von ${marken} Marken. Suchen Sie nach dem Namen oder filtern Sie nach Marke, Preis, Bauform und Winterreichweite.`;
+const resume = `Alle Elektroautos dieser Liste sind in Deutschland neu bestellbar: ${n} Modelle von ${marken} Marken, vom ${name(billig)} ab ${H.eur(billig.preis)} bis zum ${name(teuer)} ab ${H.eur(teuer.preis)}. Die Hälfte kostet in der Einstiegsversion weniger als ${H.eur(mediaan(MODELLE.map((m) => m.preis)))}; ${H.num(bis30)} Modelle liegen bei höchstens ${H.eur(30000)}, ${H.num(bis40)} bei höchstens ${H.eur(40000)}. Am weitesten kommt in der günstigsten Version der ${name(weit)} mit ${H.num(weit.wltp)} km nach WLTP, im Winter um 0 °C gerechnet noch rund ${H.num(winterKm(weit))} km. Die Karten stehen zuerst in der Reihenfolge der Neuzulassungen, die das Kraftfahrt-Bundesamt von Januar bis ${KBA.bis_text.de} gezählt hat; Sie können sie nach Preis, Reichweite oder Kofferraum umsortieren. Jede Karte nennt drei Werte: den Listenpreis ohne Prämie, die Reichweite nach WLTP und die Reichweite im Winter. Bei den gefragtesten Modellen führt die Karte zur eigenen Seite, bei den anderen klappt „Alle Daten“ den Steckbrief mit Quelle auf. Was ein Hersteller oder der ADAC-Autokatalog nicht angibt, steht dort als „nicht veröffentlicht“.`;
+const faqs = [
+  { q: 'Wie viele Elektroautos kann man 2026 in Deutschland neu kaufen?', a: `Unsere Liste zählt ${n} Modelle von ${marken} Marken. Sie ist nicht vollständig: Ein Modell fehlt, wenn wir keinen deutschen Listenpreis oder kein freies Foto der aktuellen Generation gefunden haben. Reine Nutzfahrzeuge und Leichtfahrzeuge wie Microcars nehmen wir nicht auf.` },
+  { q: 'Welche Elektroautos haben sieben Sitze?', a: sieben.length ? `In der Einstiegsversion ${sieben.length > 1 ? 'sind es' : 'ist es'} ${sieben.map(name).join(', ').replace(/, ([^,]*)$/, ' und $1')}. Andere Modelle bieten eine dritte Reihe gegen Aufpreis oder in einer teureren Version an, etwa das Tesla Model Y; unsere Karten zeigen immer die günstigste Version.` : 'Keine Einstiegsversion unserer Liste hat sieben Sitze; einige Hersteller bieten eine dritte Reihe gegen Aufpreis an.' },
+  { q: 'Welche Elektroautos schaffen im Winter mehr als 400 Kilometer?', a: `Mit unserem Winterabschlag nach ADAC-Messungen bleiben bei ${H.num(w400.length)} der ${n} Einstiegsversionen mindestens 400 km um 0 °C übrig. Stellen Sie oben „Reichweite im Winter ab 400 km“ ein; am günstigsten ist dabei der ${name([...w400].sort((a, b) => a.preis - b.preis)[0])} ab ${H.eur([...w400].sort((a, b) => a.preis - b.preis)[0].preis)}.` },
+];
+const jsonLd = [articleSchema({ title: h1, description, path, lang }), webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: 'Alle Elektroautos', path }]), faqSchema(faqs, lang)];
+const related = [['eigener-vergleich', 'Eigener Vergleich', 'Zwei oder drei Modelle nebeneinander, mit Urteil aus den Zahlen.'], ['praemie-rechner', 'E-Auto-Prämie ausrechnen', 'Ihr Betrag nach Einkommen und Kindern.'], ['elektro-suv', 'Elektro-SUV', 'Nur die SUV der Liste, sortiert nach Kofferraum.']].map(([id, nm, d]) => ({ href: route(id, lang), name: nm, description: d }));
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(['kba', 'adacWinter'], lang)} breadcrumbs={[{ label: 'Alle Elektroautos' }]} hero={{ h1, intro, outil: true }}>
+  <article>
+    <Kop lang={lang} resume={resume} id="alle-modelle"><ModellGrid ms={MODELLE} lang={lang} sortiere="rang" voll eager /></Kop>
+  </article>
+  <Fragment slot="fond">
+    <h2>So ist die Liste aller Elektroautos aufgebaut</h2>
+    <p>Jede Karte steht für eine Baureihe und zeigt ihre günstigste bestellbare Version. Größere Akkus, Allrad und bessere Ausstattung kosten mehr; bei den Modellen mit eigener Seite nennen wir deshalb auch die Version mit der größten Reichweite. Wer zwei Baureihen abwägt, öffnet den <a href={route('eigener-vergleich', lang)}>eigenen Vergleich</a>: Dort stehen Preis, Reichweite, Laden, Platz und Strom im Jahr nebeneinander.</p>
+    <h2>Vans und Busse mit Elektroantrieb</h2>
+    <p>{vans.length > 1 ? <Fragment set:html={`Unter der Bauform „Van, Bus“ finden Sie ${H.num(vans.length)} Modelle: ${liste(vans)}. Sie bieten die höchsten Innenräume der Liste, brauchen wegen ihrer Form aber mehr Strom als ein flacher Pkw.`} /> : 'Vans und Busse finden Sie unter der gleichnamigen Bauform.'}</p>
+    <h2>Woher Preise und Daten kommen</h2>
+    <p>Für die Modelle mit eigener Seite lesen wir die Preisliste oder die Website des Herstellers. Für die übrigen nutzen wir den ADAC-Autokatalog, der den Listenpreis und die technischen Daten der Hersteller für Deutschland sammelt; der Link zur gelesenen Seite steht in jedem aufgeklappten Steckbrief. Rabatte, Überführung und die E-Auto-Prämie sind nirgends abgezogen. Wie wir rechnen, steht in der <a href={route('method', lang)}>Methodik</a>.</p>
+  </Fragment>
+</PageLayout>

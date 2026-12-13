@@ -4,12 +4,14 @@ import modelle from '../../data/modelle.json';
 export type SourceKey = keyof typeof raw.sources;
 export type Params = typeof raw;
 export const P = raw;
-export type Segment = 'klein' | 'kompakt' | 'suv' | 'limousine';
+export type Segment = 'klein' | 'kompakt' | 'suv' | 'limousine' | 'van' | 'sport';
 export interface Quelle { feld: string; url: string; titel: string; stand: string | null; gelesen: string; typ: string }
 export interface Foto { datei: string; breite: number; hoehe: number; alt: { de: string; en: string }; autor: string; lizenz: string; lizenzUrl: string; quelle: string; jahr: string }
 export interface Modell {
   id: string; marke: string; name: string; segment: Segment;
-  /** Neuzulassungen Januar bis Monat `KBA.bis_monat` 2026 (KBA FZ10) ; Rang 1 = am meisten zugelassen. */
+  /** true = eigene Modellseite ; sonst nur Karte im Katalog « Alle Modelle » und Eigener Vergleich. */
+  seite?: boolean;
+  /** 0 = das KBA weist das Modell nicht einzeln aus. Neuzulassungen Januar bis Monat `KBA.bis_monat` 2026 (KBA FZ10) ; Rang 1 = am meisten zugelassen. */
   kba: number; rang: number;
   version: string; preis: number; wltp: number; akku: number | null; akku_art: string | null; verbrauch: number | null;
   dc_kw: number | null;

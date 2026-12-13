@@ -4,8 +4,8 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Kop from './Kop.astro';
-import SortListe from './SortListe.astro';
-import { Urteil } from './calc/VergleichTabelle';
+import ModellGrid from './ModellGrid.astro';
+import { Duell, Gewinner } from './calc/VergleichTabelle';
 import { modellById, name, MODELLE } from '../lib/engine/ea';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
@@ -42,11 +42,12 @@ const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map
               </label>
               <button type="submit" class="rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white">Vergleichen</button>
             </form>
-            <div data-resultat class="mt-4 rounded-lg bg-accent-50 p-3"><p class="mb-2 text-base font-bold text-navy-900">Was die Zahlen sagen</p><Urteil ms={ms} /></div>
+            <div data-resultat class="mt-4"><Duell ms={ms} eager /></div>
           </>
-        ) : <SortListe ms={ms} lang={lang} sortiere={page.sortiere ?? 'preis'} />}
+        ) : <ModellGrid ms={ms} lang={lang} sortiere={page.sortiere ?? 'preis'} eager />}
       </Kop>
     )}
+    {vergleichDe && <div class="mt-8"><Gewinner ms={ms} /></div>}
   </article>
   <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="not-prose"><MiniSim client:load kind={p} lang={lang} /></div>)}</Fragment>
 </PageLayout>

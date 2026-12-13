@@ -32,7 +32,7 @@ export function zeilen(ms: Modell[]): Array<[string, ...string[]]> {
     z('Länge', (m) => (m.laenge ? `${num(m.laenge / 1000, 2)} m` : NV)),
     z('Sitzplätze', (m) => (m.sitze ? num(m.sitze) : NV)),
     z(`Strom im Jahr bei ${num(KM_STANDARD)} km, mildes Wetter`, (m) => { const s = stromMild(m); return s === null ? NV : eur(s); }),
-    z('Neuzulassungen 2026 (KBA)', (m) => num(m.kba)),
+    z('Neuzulassungen 2026 (KBA)', (m) => (m.kba ? num(m.kba) : 'nicht einzeln erfasst')),
   ];
 }
 
@@ -98,4 +98,23 @@ export function fuerWen(ms: Modell[]): Array<[Modell, string]> {
       ? `${kurz(m)} passt besser, wenn ${ids.length > 1 ? `${ids.slice(0, -1).join(', ')} und ${ids[ids.length - 1]}` : ids[0]}.`
       : `${kurz(m)} liegt bei keiner dieser Kennzahlen vorn; den Ausschlag geben dann Ausstattung, Probefahrt und Lieferzeit.`];
   });
+}
+
+const TITEL: Record<Krit['id'], string> = { preis: 'Günstiger', reichweite: 'Weiter', laden: 'Schneller geladen', platz: 'Mehr Kofferraum', verbrauch: 'Sparsamer', sitze: 'Mehr Sitze' };
+/** Kurzes Urteil als Kacheln : je Kriterium das Modell vorn und der Abstand, nur wo jedes Modell einen Wert hat. */
+export function gewinner(ms: Modell[]): Array<{ titel: string; m: Modell; detail: string }> {
+  const out: Array<{ titel: string; m: Modell; detail: string }> = [];
+  for (const k of KRIT) {
+    const s = sieger(ms, k); if (!s) continue;
+    const zweit = [...s.werte].sort((a, b) => (k.besser === 'klein' ? a - b : b - a))[1];
+    const w = k.wert(s.m)!;
+    const detail = k.id === 'preis' ? `${eur(zweit - w)} weniger, ab ${eur(w)}`
+      : k.id === 'reichweite' ? `${num(w)} km WLTP, ${num(w - zweit)} km mehr`
+      : k.id === 'laden' ? `10–80 % in ${num(w)} statt ${num(zweit)} min`
+      : k.id === 'platz' ? `${num(w)} statt ${num(zweit)} l`
+      : k.id === 'verbrauch' ? `${num(w, 1)} statt ${num(zweit, 1)} kWh/100 km`
+      : `${num(w)} statt ${num(zweit)}`;
+    out.push({ titel: TITEL[k.id], m: s.m, detail });
+  }
+  return out;
 }

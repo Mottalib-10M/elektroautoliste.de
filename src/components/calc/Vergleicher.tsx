@@ -3,7 +3,7 @@
  *  Seite je Paar (canonical ohne Parameter). Gibt es zum Paar einen geschriebenen Vergleich, wird er verlinkt. */
 import { useEffect, useState } from 'react';
 import { MODELLE, modellById, name } from '../../lib/engine/ea';
-import { Fotos, Tabelle, Urteil, FuerWen } from './VergleichTabelle';
+import { Duell, Gewinner, Tabelle, Urteil, FuerWen } from './VergleichTabelle';
 
 const OPTS = [...MODELLE].sort((a, b) => name(a).localeCompare(name(b), 'de'));
 const key = (ids: string[]) => [...ids].sort().join('|');
@@ -39,16 +39,17 @@ export default function Vergleicher({ start, geschrieben }: { start: string[]; g
   return (
     <div>
       <form className="grid gap-3 sm:grid-cols-3" onSubmit={(e) => e.preventDefault()} aria-label="Modelle wählen">{[0, 1, 2].map(feld)}</form>
-      <div data-resultat aria-live="polite" className="mt-4 rounded-lg bg-accent-50 p-3">
-        <p className="mb-2 text-base font-bold text-navy-900">{ms.map(name).join(' gegen ')}: was die Zahlen sagen</p>
-        <Urteil ms={ms} />
-        {text && <p className="mt-3 text-sm font-medium text-navy-900">Zu diesem Vergleich gibt es eine ausführliche Seite: <a href={text[1]} className="text-accent-700 underline">{text[0]}</a></p>}
+      <div data-resultat aria-live="polite" className="mt-5">
+        <Duell ms={ms} eager />
+        {text && <p className="mt-4 rounded-lg bg-accent-50 p-3 text-sm font-medium text-navy-900">Zu diesem Vergleich gibt es eine ausführliche Seite: <a href={text[1]} className="text-accent-700 underline">{text[0]}</a></p>}
         <p className="mt-3 text-xs text-navy-600">Diese Auswahl steht in der Adresse der Seite: kopieren Sie sie, um den Vergleich zu teilen.</p>
       </div>
-      <div className="mt-6"><Fotos ms={ms} /></div>
-      <h2 className="mt-6 text-xl font-bold text-navy-900">Alle Angaben nebeneinander</h2>
-      <div className="mt-2"><Tabelle ms={ms} /></div>
-      <h2 className="mt-6 text-xl font-bold text-navy-900">Für wen welches Modell</h2>
+      <h2 className="mt-8 text-2xl font-bold text-navy-900">{ms.map(name).join(' und ')}: alle Angaben nebeneinander</h2>
+      <div className="mt-3"><Tabelle ms={ms} /></div>
+      <div className="mt-8"><Gewinner ms={ms} /></div>
+      <h2 className="mt-8 text-2xl font-bold text-navy-900">Was die Zahlen sagen</h2>
+      <div className="mt-2"><Urteil ms={ms} /></div>
+      <h2 className="mt-8 text-2xl font-bold text-navy-900">Für wen welches Modell</h2>
       <div className="mt-2"><FuerWen ms={ms} /></div>
     </div>
   );

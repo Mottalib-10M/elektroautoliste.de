@@ -1,0 +1,14 @@
+---
+/** Karte eines Vergleichs : die Fotos nebeneinander, Titel, Preise. */
+import type { VergleichEintrag } from '../lib/vergleiche-index';
+import { modellById, name } from '../lib/engine/ea';
+import { formatMoney } from '../lib/format';
+interface Props { v: VergleichEintrag }
+const { v } = Astro.props;
+const ms = v.modelle.map((id) => modellById(id)!);
+---
+<a href={v.href} class="karte">
+  <div class={`duo-fotos${ms.length === 3 ? ' drei' : ''}`}>{ms.map((m) => <img src={m.foto.datei.replace('/modelle/', '/modelle/klein/')} width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt="" loading="lazy" decoding="async" />)}</div>
+  <h3 class="karte-name !mb-1 !text-lg">{ms.map((m) => name(m)).join(' gegen ')}</h3>
+  <span class="text-sm text-navy-600">{ms.map((m) => `ab ${formatMoney(m.preis, 0, 'de')}`).join(' · ')}</span>
+</a>

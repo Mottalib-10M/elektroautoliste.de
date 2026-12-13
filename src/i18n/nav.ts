@@ -3,8 +3,8 @@ import { PAGES, MODEL_PAGES, DE_PAGES, pageById, dePageById } from '../lib/guide
 import { MODELLE, name, modellById } from '../lib/engine/ea';
 export interface NavLink { href: string; label: string } export interface NavCategory { label: string; links: NavLink[] }
 const CORE: Record<Locale, Record<string, string>> = {
-  de: { 'eigener-vergleich': 'Eigener Vergleich', home: 'Elektroauto Liste 2026', method: 'Methodik und Quellen', about: 'Über uns', widget: 'Rechner einbinden', contact: 'Kontakt', editorial: 'Redaktionsgrundsätze', privacy: 'Datenschutz', terms: 'Impressum', cookies: 'Cookies' },
-  en: { 'eigener-vergleich': 'Your own comparison (German)', home: 'Electric car list 2026', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
+  de: { 'alle-modelle': 'Alle Elektroautos', 'eigener-vergleich': 'Eigener Vergleich', home: 'Elektroauto Liste 2026', method: 'Methodik und Quellen', about: 'Über uns', widget: 'Rechner einbinden', contact: 'Kontakt', editorial: 'Redaktionsgrundsätze', privacy: 'Datenschutz', terms: 'Impressum', cookies: 'Cookies' },
+  en: { 'alle-modelle': 'All electric cars (German)', 'eigener-vergleich': 'Your own comparison (German)', home: 'Electric car list 2026', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
 };
 export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? dePageById(id)?.de.nav ?? (modellById(id) ? name(modellById(id)!) : id);
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
@@ -24,7 +24,7 @@ const SITUATIONEN: Record<Locale, Array<{ label: string; sub: string; group: str
   ],
 };
 export const navCategories = (lang: Locale): Array<NavCategory & { sub: string }> => SITUATIONEN[lang].map((c) => ({ label: c.label, sub: c.sub,
-  links: [...PAGES.filter((p) => p.group === c.group && !p.noindex).map((p) => ({ href: route(p.id, lang), label: p[lang].menu })),
+  links: [...(c.group === 'waehlen' && lang === 'de' ? [link('alle-modelle', lang)] : []), ...PAGES.filter((p) => p.group === c.group && !p.noindex).map((p) => ({ href: route(p.id, lang), label: p[lang].menu })),
     ...(c.group === 'kosten' ? [link('praemie-rechner', lang)] : []),
     ...(lang === 'de' && c.group === 'waehlen' ? DE_PAGES.filter((p) => p.kind === 'liste').map((p) => link(p.id, lang)) : []),
     ...(lang === 'de' && c.group === 'vergleich' ? [link('eigener-vergleich', lang), ...BELIEBT.map((id) => link(id, lang))] : [])].slice(0, 7) }));

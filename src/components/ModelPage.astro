@@ -17,6 +17,8 @@ import { modellById, name, MODELLE, PRAEMIE, nachPraemie, BEISPIEL_PRAEMIE, BEIS
 import { winterKm, frostKm } from '../lib/vergleich';
 import { vergleicheMit } from '../lib/vergleiche-index';
 import { staerken } from '../lib/staerken';
+import DuoKarte from './DuoKarte.astro';
+import ModellKarte from './ModellKarte.astro';
 import { displayDate } from '../lib/format';
 import { LANG_TAGS } from '../data/site-config';
 interface Props { page: ModelDef; lang: Locale }
@@ -36,6 +38,7 @@ const vorschlag = MODELLE.find((o) => o.id !== m.id && o.segment === m.segment) 
 const strom = m.verbrauch ? [stromJahr(m.verbrauch, KM_STANDARD, 'mild', ZUHAUSE_STANDARD), stromJahr(m.verbrauch, KM_STANDARD, 'winter', ZUHAUSE_STANDARD)] : null;
 const vergleiche = vergleicheMit(m.id);
 const st = staerken(m);
+const aehnlich = MODELLE.filter((o) => o.id !== m.id).sort((a, b) => (a.segment === m.segment ? 0 : 1) - (b.segment === m.segment ? 0 : 1) || Math.abs(a.preis - m.preis) - Math.abs(b.preis - m.preis)).slice(0, 4);
 const versionen: Array<[string, string, string]> = m.max_version && m.max_wltp && m.max_wltp > m.wltp ? [
   ['Version', m.version, m.max_version],
   ['Listenpreis ab', H.eur(m.preis), m.max_preis ? H.eur(m.max_preis) : 'nicht veröffentlicht'],
@@ -46,54 +49,73 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang, extra)} breadcrumbs={[{ label: name(m) }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <article>
     <Kop lang={lang} resume={x.resume(H, m)} id={page.id}>
-      <form action={route('eigener-vergleich', 'de')} method="get" class="m-0 flex flex-wrap items-end gap-2" data-vergleich-form>
-        <input type="hidden" name="a" value={m.id} />
-        <label class="block w-full min-w-0 text-sm font-medium text-navy-900 sm:w-auto sm:flex-1">Mit einem anderen Modell vergleichen
-          <select name="b" required class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="" selected disabled>Modell zum Vergleich wählen</option>{andere.map((o) => <option value={o.id}>{name(o)}</option>)}</select>
-        </label>
-        <button type="submit" class="rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white">Vergleichen</button>
-      </form>
-      <div data-resultat class="mt-4 rounded-lg bg-accent-50 p-3">
-        <p class="text-base font-bold text-navy-900">{name(m)} auf einen Blick, vorgerechnet</p>
-        <dl class="mt-2 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
-          <div><dt class="text-navy-600">Listenpreis ab</dt><dd class="m-0 text-lg font-bold tabular-nums text-navy-900">{H.eur(m.preis)}</dd></div>
-          <div><dt class="text-navy-600">Nach E-Auto-Prämie, je nach Einkommen und Kindern</dt><dd class="m-0 text-lg font-bold tabular-nums text-navy-900">{H.eur(nachPraemie(m.preis, PRAEMIE.max))} bis {H.eur(nachPraemie(m.preis, PRAEMIE.min))}</dd><dd class="m-0 text-xs text-navy-700">Beispielhaushalt ohne Kinder: {H.eur(nachPraemie(m.preis, BEISPIEL_PRAEMIE))}</dd></div>
-          <div><dt class="text-navy-600">Reichweite</dt><dd class="m-0 tabular-nums text-navy-900">Laut Hersteller (WLTP): <strong>{H.num(m.wltp)} km</strong></dd><dd class="m-0 tabular-nums text-navy-900">Winter um 0 °C: <strong>rund {H.num(winterKm(m))} km</strong></dd><dd class="m-0 tabular-nums text-navy-900">Kurzstrecke bei −7 °C: <strong>rund {H.num(frostKm(m))} km</strong></dd></div>
-          <div><dt class="text-navy-600">Strom im Jahr bei {H.num(KM_STANDARD)} km</dt>{strom ? <><dd class="m-0 tabular-nums text-navy-900">Bei mildem Wetter: <strong>{H.eur(strom[0])}</strong></dd><dd class="m-0 tabular-nums text-navy-900">Wenn es das ganze Jahr um 0 °C wäre: <strong>{H.eur(strom[1])}</strong></dd><dd class="m-0 text-xs text-navy-700">Je 1.000 km: {H.eur(strom[0] / KM_STANDARD * 1000)} bis {H.eur(strom[1] / KM_STANDARD * 1000)}</dd></> : <dd class="m-0 text-navy-900">nicht berechnet: Verbrauch nicht veröffentlicht</dd>}</div>
-        </dl>
-        <p class="mt-2 text-xs text-navy-600">Beispielhaushalt: ohne Kinder, {H.eur(BEISPIEL_HAUSHALT.von)} bis {H.eur(BEISPIEL_HAUSHALT.bis)} zu versteuerndes Einkommen. Strom: {H.pct(ZUHAUSE_STANDARD)} zu Hause zu {H.num(PREIS.zuhause * 100, 1)} ct/kWh, der Rest an öffentlichen Säulen. Winter mit dem ADAC-Abschlag gerechnet.</p>
-        <p class="mt-2 text-sm"><a href={route('praemie-rechner', lang)} class="font-medium text-accent-700 underline">Ihre Prämie ausrechnen</a> · <a href={route('elektroauto-kosten', lang)} class="font-medium text-accent-700 underline">Kosten gegen einen Benziner</a></p>
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <figure class="m-0">
+          <img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[lang]} class="block h-auto w-full rounded-xl object-cover" loading="eager" />
+          <figcaption class="mt-1 text-xs text-navy-600">Foto: <a href={m.foto.quelle} target="_blank" rel="nofollow noopener" class="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" class="underline">{m.foto.lizenz}</a>, Wikimedia Commons ({m.foto.jahr}); Bildausschnitt und Format angepasst.</figcaption>
+        </figure>
+        <div>
+          <form action={route('eigener-vergleich', 'de')} method="get" class="m-0 flex flex-wrap items-end gap-2" data-vergleich-form>
+            <input type="hidden" name="a" value={m.id} />
+            <label class="block w-full min-w-0 text-sm font-medium text-navy-900 sm:w-auto sm:flex-1">Mit einem anderen Modell vergleichen
+              <select name="b" required class="champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="" selected disabled>Modell zum Vergleich wählen</option>{andere.map((o) => <option value={o.id}>{name(o)}</option>)}</select>
+            </label>
+            <button type="submit" class="rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white">Vergleichen</button>
+          </form>
+          <div data-resultat class="eckdaten mt-4">
+            <p class="mb-3 text-base font-bold text-navy-900">{name(m)} in Kürze</p>
+            <div class="eckdaten-grid" data-chrome>
+              <div><div class="eckdaten-wert">{H.eur(m.preis)}</div><div class="eckdaten-lbl">Listenpreis ab</div></div>
+              <div><div class="eckdaten-wert">{H.num(winterKm(m))} km</div><div class="eckdaten-lbl">im Winter um 0 °C</div></div>
+              <div><div class="eckdaten-wert">{H.num(m.wltp)} km</div><div class="eckdaten-lbl">laut Hersteller (WLTP)</div></div>
+              <div><div class={m.akku ? 'eckdaten-wert' : 'text-sm font-semibold text-navy-700'}>{m.akku ? `${H.num(m.akku, m.akku % 1 ? 1 : 0)} kWh` : 'nicht veröffentlicht'}</div><div class="eckdaten-lbl">Akku {m.akku ? (m.akku_art === 'brutto' ? 'brutto' : 'netto') : ''}</div></div>
+              <div><div class={typeof m.dc_kw === 'number' || m.dc_option_kw ? 'eckdaten-wert' : 'text-sm font-semibold text-navy-700'}>{typeof m.dc_kw === 'number' ? `${H.num(m.dc_kw)} kW` : m.dc_option_kw ? 'Option' : 'nicht veröffentlicht'}</div><div class="eckdaten-lbl">{typeof m.dc_kw === 'number' ? (m.dc_min ? `Schnellladen, 10–80 % in ${H.num(m.dc_min)} min` : 'Schnellladen') : m.dc_option_kw ? `Schnellladen ${H.num(m.dc_option_kw)} kW gegen Aufpreis` : 'Schnellladen nicht veröffentlicht'}</div></div>
+              <div><div class={m.kofferraum ? 'eckdaten-wert' : 'text-sm font-semibold text-navy-700'}>{m.kofferraum ? `${H.num(m.kofferraum)} l` : 'nicht veröffentlicht'}</div><div class="eckdaten-lbl">Kofferraum{m.sitze ? `, ${m.sitze} Sitze` : ''}</div></div>
+            </div>
+          </div>
+        </div>
       </div>
     </Kop>
-    <section class="mt-8 grid gap-6 lg:grid-cols-2" data-steckbrief>
-      <figure class="m-0">
-        <img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[lang]} class="w-full rounded-xl border border-navy-200 object-cover" loading="eager" />
-        <figcaption class="mt-2 text-xs text-navy-600">{de ? 'Foto' : 'Photo'}: <a href={m.foto.quelle} target="_blank" rel="nofollow noopener" class="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" class="underline">{m.foto.lizenz}</a>, Wikimedia Commons ({m.foto.jahr}){de ? '; Bildausschnitt und Format angepasst' : '; cropped and resized'}.</figcaption>
-      </figure>
-      <div class="steckbrief">
-        <h2 class="text-xl font-bold text-navy-900">{de ? `${name(m)}: Steckbrief der Einstiegsversion` : `${name(m)}: key data of the entry version`}</h2>
-        <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Wert' : 'Value'], sb)} />
+    <section class="mt-8" aria-labelledby="vorgerechnet">
+      <h2 id="vorgerechnet" class="text-2xl font-bold text-navy-900">Vorgerechnet: Prämie, Strom und Winter</h2>
+      <div class="eckdaten mt-3" data-chrome>
+        <div class="eckdaten-grid">
+          <div><div class="eckdaten-wert">{H.eur(nachPraemie(m.preis, PRAEMIE.max))} bis {H.eur(nachPraemie(m.preis, PRAEMIE.min))}</div><div class="eckdaten-lbl">nach E-Auto-Prämie, je nach Einkommen und Kindern (Beispielhaushalt ohne Kinder: {H.eur(nachPraemie(m.preis, BEISPIEL_PRAEMIE))})</div></div>
+          <div><div class={strom ? 'eckdaten-wert' : 'text-sm font-semibold text-navy-700'}>{strom ? H.eur(strom[0]) : 'nicht berechnet'}</div><div class="eckdaten-lbl">Strom im Jahr bei {H.num(KM_STANDARD)} km, mildes Wetter{strom ? `; je 1.000 km ${H.eur(strom[0] / KM_STANDARD * 1000)}` : ', Verbrauch nicht veröffentlicht'}</div></div>
+          <div><div class={strom ? 'eckdaten-wert' : 'text-sm font-semibold text-navy-700'}>{strom ? H.eur(strom[1]) : 'nicht berechnet'}</div><div class="eckdaten-lbl">wenn das ganze Jahr um 0 °C wäre</div></div>
+          <div><div class="eckdaten-wert">{H.num(frostKm(m))} km</div><div class="eckdaten-lbl">Reichweite auf Kurzstrecke bei −7 °C</div></div>
+        </div>
+        <p class="mt-3 text-xs text-navy-600">Beispielhaushalt: ohne Kinder, {H.eur(BEISPIEL_HAUSHALT.von)} bis {H.eur(BEISPIEL_HAUSHALT.bis)} zu versteuerndes Einkommen. Strom: {H.pct(ZUHAUSE_STANDARD)} zu Hause zu {H.num(PREIS.zuhause * 100, 1)} ct/kWh, der Rest an öffentlichen Säulen. Winter mit dem ADAC-Abschlag gerechnet.</p>
+        <p class="mt-2 text-sm"><a href={route('praemie-rechner', lang)} class="font-medium text-accent-700 underline">Ihre Prämie ausrechnen</a> · <a href={route('elektroauto-kosten', lang)} class="font-medium text-accent-700 underline">Kosten gegen einen Benziner</a></p>
       </div>
+    </section>
+    <section class="steckbrief mt-8" data-steckbrief>
+      <h2 class="text-2xl font-bold text-navy-900">{name(m)}: Steckbrief der Einstiegsversion</h2>
+      <Fragment set:html={H.table(['Angabe', 'Wert'], sb)} />
     </section>
     {st.length > 0 && (
       <section class="mt-8" aria-labelledby="staerken">
-        <h2 id="staerken" class="text-xl font-bold text-navy-900">Stärken und Schwächen des {name(m)} im Vergleich zur Liste</h2>
-        <ul class="mt-2 space-y-1 text-sm text-navy-900">{st.map(([art, t]) => <li><strong class={art === 'Stärke' ? 'text-accent-700' : 'text-navy-700'}>{art}:</strong> {t}</li>)}</ul>
+        <h2 id="staerken" class="text-2xl font-bold text-navy-900">Stärken und Schwächen des {name(m)} im Vergleich zur Liste</h2>
+        <div class="mt-3 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border-2 border-accent-200 p-4"><p class="font-bold text-accent-700">Stärken</p><ul class="mt-2 space-y-1 text-sm text-navy-900">{st.filter(([a]) => a === 'Stärke').map(([, t]) => <li>{t}</li>)}{!st.some(([a]) => a === 'Stärke') && <li>Bei keiner Kennzahl im oberen Drittel der Liste.</li>}</ul></div>
+          <div class="rounded-2xl border-2 border-navy-200 p-4"><p class="font-bold text-navy-700">Schwächen</p><ul class="mt-2 space-y-1 text-sm text-navy-900">{st.filter(([a]) => a === 'Schwäche').map(([, t]) => <li>{t}</li>)}{!st.some(([a]) => a === 'Schwäche') && <li>Bei keiner Kennzahl im unteren Drittel der Liste.</li>}</ul></div>
+        </div>
         <p class="mt-1 text-xs text-navy-600">Platz unter den {MODELLE.length} meistzugelassenen Elektroautos dieser Liste, Einstiegsversionen.</p>
       </section>
     )}
     {versionen.length > 0 && (
-      <section data-chrome class="mt-8" aria-labelledby="versionen">
-        <h2 id="versionen" class="text-xl font-bold text-navy-900">Einstieg und größte Reichweite nebeneinander</h2>
+      <section data-chrome class="steckbrief mt-8" aria-labelledby="versionen">
+        <h2 id="versionen" class="text-2xl font-bold text-navy-900">Einstieg und größte Reichweite nebeneinander</h2>
         <Fragment set:html={H.table(['', 'Einstieg', 'Größte Reichweite'], versionen)} />
       </section>
     )}
-    <section class="mt-8" aria-labelledby="vergleiche">
-      <h2 id="vergleiche" class="text-xl font-bold text-navy-900">Vergleiche mit dem {name(m)}</h2>
-      <ul class="mt-2 space-y-1 text-sm">
-        {vergleiche.map((v) => <li><a href={v.href} class="text-accent-700 underline">{v.titel}</a></li>)}
-        <li><a href={`${route('eigener-vergleich', 'de')}?a=${m.id}&b=${vorschlag.id}`} class="text-accent-700 underline">Eigener Vergleich: {name(m)} gegen ein Modell Ihrer Wahl</a></li>
-      </ul>
+    <section class="mt-10" aria-labelledby="vergleiche" data-chrome>
+      <div class="reihe-kopf"><h2 id="vergleiche" class="text-2xl font-bold text-navy-900">Vergleiche mit dem {name(m)}</h2><a href={`${route('eigener-vergleich', 'de')}?a=${m.id}&b=${vorschlag.id}`}>Eigener Vergleich</a></div>
+      {vergleiche.length > 0 ? <div class="duo-grid">{vergleiche.map((v) => <DuoKarte v={v} />)}</div> : <p class="text-sm text-navy-700">Noch kein ausführlicher Vergleich; stellen Sie ihn im <a href={`${route('eigener-vergleich', 'de')}?a=${m.id}&b=${vorschlag.id}`} class="text-accent-700 underline">eigenen Vergleich</a> zusammen.</p>}
+    </section>
+    <section class="mt-10" aria-labelledby="aehnlich" data-chrome>
+      <h2 id="aehnlich" class="mb-4 text-2xl font-bold text-navy-900">Ähnliche Modelle</h2>
+      <div class="karten-grid">{aehnlich.map((o) => <ModellKarte m={o} lang={lang} />)}</div>
     </section>
   </article>
   <Fragment slot="fond"><Fragment set:html={x.body(H, m)} /></Fragment>
