@@ -219,7 +219,29 @@ main td[data-long] { text-align: left; }
   .mehr-karten[hidden] { display: none; }
   /* Katalog « Alle Modelle » : Karte ohne eigene Seite mit aufklappbaren Daten. */
   .karten-grid.voll { align-items: start; } .karten-grid.voll > .karte { scroll-margin-top: 6rem; }
-  .karte-daten { margin-top: 12px; font-size: 13px; } .karte-daten summary { cursor: pointer; font-weight: 700; color: var(--color-accent-700); }
+  .karte-mehr { display: block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--color-accent-700); }
+  .karte-daten { font-size: 13px; } .karte-daten summary { cursor: pointer; list-style: none; } .karte-daten summary::-webkit-details-marker { display: none; }
+  .karte-daten:not([open]) summary::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .vgl { border: 1px solid var(--color-navy-200); border-radius: 12px; overflow: hidden; }
+  .vgl-zeile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2px 12px; padding: 10px 12px; border-bottom: 1px solid var(--color-navy-100); text-align: center; color: var(--color-navy-900); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .vgl-zeile:last-child { border-bottom: 0; } .vgl-zeile > span { font-weight: 600; overflow-wrap: anywhere; } .vgl.drei .vgl-zeile { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vgl .vgl-lbl { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.35; font-weight: 500; color: var(--color-navy-600); }
+  .vgl-kopf { background: var(--color-navy-50); border-bottom: 2px solid var(--color-accent-700); } .vgl-kopf > span { font-family: var(--font-serif); font-weight: 700; font-size: 17px; }
+  @media (min-width: 700px) {
+    .vgl.zwei .vgl-zeile { grid-template-columns: minmax(0, 1fr) minmax(0, 260px) minmax(0, 1fr); padding: 13px 16px; font-size: 16px; }
+    .vgl.zwei .vgl-lbl { grid-column: 2; grid-row: 1; }
+    .vgl.zwei .vgl-zeile > span { grid-row: 1; grid-column: 3; } .vgl.zwei .vgl-zeile > span:first-of-type { grid-column: 1; }
+  }
+  .modell-fenster { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 18px; overflow-y: auto; background: #fff; color: var(--color-navy-900); }
+  .modell-fenster::backdrop { background: rgba(15, 23, 42, .65); }
+  .modell-fenster [data-inhalt] { padding: 0 24px 24px; }
+  .modell-fenster img { display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0 -24px 18px; }
+  .modell-fenster h2 { font-family: var(--font-serif); font-weight: 700; font-size: 26px; line-height: 1.2; margin: 0 0 14px; }
+  .modell-fenster .karte-wert { font-size: 20px; } .modell-fenster .karte-lbl { font-size: 13px; }
+  .modell-fenster dl { margin: 18px 0; font-size: 15px; } .modell-fenster dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; border-top: 1px solid var(--color-navy-100); padding: 8px 0; }
+  .modell-fenster dt { color: var(--color-navy-700); } .modell-fenster dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; } .modell-fenster dd a { color: var(--color-accent-700); text-decoration: underline; }
+  .modell-fenster .karte-vergleich { display: block; padding: 12px; border-radius: 12px; background: var(--color-accent-700); color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+  .fenster-zu { position: sticky; top: 10px; float: right; z-index: 1; width: 44px; height: 44px; margin: 10px 10px -54px 0; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .35); font-size: 26px; line-height: 1; color: var(--color-navy-900); cursor: pointer; }
   .karte-daten dl { margin: 8px 0; } .karte-daten dl > div { border-top: 1px solid var(--color-navy-100); padding: 5px 0; }
   .karte-daten dt { color: var(--color-navy-600); line-height: 1.35; } .karte-daten dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; line-height: 1.4; }
   .karte-daten p { margin: 8px 0 0; line-height: 1.45; } .karte-daten a { color: var(--color-accent-700); text-decoration: underline; }

@@ -1,19 +1,19 @@
 /** Tabelle, Urteil und « für wen » eines Vergleichs (2 oder 3 Modelle) : dieselbe Darstellung in den geschriebenen
- *  Vergleichen (statisch) und im Rechner « Eigener Vergleich ». Auf dem Telefon : Angabe über den Werten, eine Spalte je Modell. */
+ *  Vergleichen (statisch) und im Rechner « Eigener Vergleich ». Symmetrisch : zwei Modelle links und rechts, die Angabe
+ *  in der Mitte ; auf dem Telefon und bei drei Modellen steht die Angabe mittig über den Werten. */
 import type { Modell } from '../../lib/engine/params';
 import { name, modellHref } from '../../lib/engine/ea';
 import { zeilen, urteil, fuerWen, gewinner, winterKm } from '../../lib/vergleich';
 import { formatMoney, formatNumber } from '../../lib/format';
 
 export function Tabelle({ ms }: { ms: Modell[] }) {
-  const cols = ms.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
   return (
-    <div data-vergleich-tabelle className="rounded-xl border border-navy-200">
-      <div className={`grid ${cols} gap-2 border-b-2 border-accent-700 bg-navy-50 px-3 py-2 text-sm font-bold text-navy-900`}>{ms.map((m) => <span key={m.id}>{name(m)}</span>)}</div>
+    <div data-vergleich-tabelle className={`vgl ${ms.length === 3 ? 'drei' : 'zwei'}`}>
+      <div className="vgl-zeile vgl-kopf">{ms.map((m) => <span key={m.id}>{name(m)}</span>)}</div>
       {zeilen(ms).map(([l, ...w]) => (
-        <div key={l} className="border-b border-navy-100 px-3 py-2 last:border-b-0">
-          <p className="text-xs font-medium text-navy-600">{l}</p>
-          <div className={`grid ${cols} gap-2 text-sm tabular-nums text-navy-900`}>{w.map((x, i) => <span key={i} className={x === 'nicht veröffentlicht' ? 'italic text-navy-600' : ''}>{x}</span>)}</div>
+        <div key={l} className="vgl-zeile">
+          <p className="vgl-lbl">{l}</p>
+          {w.map((x, i) => <span key={i} className={x === 'nicht veröffentlicht' ? 'italic !font-normal text-navy-600' : ''}>{x}</span>)}
         </div>
       ))}
     </div>

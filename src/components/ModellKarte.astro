@@ -1,7 +1,7 @@
 ---
 /** Große Fotokarte eines Modells : Foto, Marke, Name, drei Werte (Preis, WLTP, Winter), Merkmale. Modell mit eigener Seite :
- *  die Karte ist der Link. Ohne eigene Seite : Link auf seine Karte in « Alle Modelle » ; dort (`voll`) klappt die Karte alle
- *  Daten mit Quelle und Bildnachweis auf. `eager` nur für die erste sichtbare Reihe. */
+ *  die Karte ist der Link. Ohne eigene Seite : Link auf seine Karte in « Alle Modelle » ; dort (`voll`) öffnet die Karte alle
+ *  Daten mit Quelle und Bildnachweis in einem großen Fenster (ModellGrid), ohne JavaScript klappt sie sie auf. `eager` nur für die erste sichtbare Reihe. */
 import type { Modell } from '../lib/engine/params';
 import { modellHref, name } from '../lib/engine/ea';
 import type { Locale } from '../i18n/routes';
@@ -31,15 +31,15 @@ const q = m.quellen[0];
     <div><span class="karte-wert">{num(winterKm(m))} km</span><span class="karte-lbl">{de ? 'Winter' : 'winter'}</span></div>
   </div>
   {tags.length > 0 && <div class="karte-tags">{tags.map((t) => <span class="karte-tag">{t}</span>)}</div>}
-  {voll && m.seite && <span class="mt-3 text-[13px] font-bold text-accent-700">Zur Modellseite</span>}
+  {voll && m.seite && <span class="karte-mehr">Alle Daten ansehen</span>}
   {auf && (
     <details class="karte-daten">
-      <summary>Alle Daten</summary>
+      <summary class="karte-mehr">Alle Daten ansehen</summary>
       <dl>{steckbrief(m, lang).map(([l, w]) => <div><dt>{l}</dt><dd>{w}</dd></div>)}
         <div><dt>Quelle</dt><dd><a href={q.url} target="_blank" rel="nofollow noopener">{q.titel}</a>, gelesen am {displayDate(q.gelesen, LANG_TAGS[lang])}</dd></div>
         <div><dt>Foto</dt><dd><a href={m.foto.quelle} target="_blank" rel="nofollow noopener">{m.foto.autor}</a>, {m.foto.lizenz}</dd></div>
       </dl>
-      <a href={`/de/eigener-vergleich/?a=${m.id}`}>{name(m)} vergleichen</a>
+      <a class="karte-vergleich" href={`/de/eigener-vergleich/?a=${m.id}`}>{name(m)} vergleichen</a>
     </details>
   )}
 </Tag>
