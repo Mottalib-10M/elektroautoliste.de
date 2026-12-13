@@ -1,0 +1,217 @@
+
+> elektroautoliste.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && node scripts/check-google.mjs . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> elektroautoliste.de@0.1.0 prebuild
+> node scripts/date-maj.mjs
+
+date-maj : 2026-12-13 (inchangée)
+
+> elektroautoliste.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+18:26:49 [types] Generated 18ms
+18:26:49 [build] output: "static"
+18:26:49 [build] mode: "static"
+18:26:49 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/dist/
+18:26:49 [build] Collecting build info...
+18:26:49 [build] ✓ Completed in 35ms.
+18:26:50 [build] Building static entrypoints...
+18:26:51 [vite] ✓ built in 1.57s
+18:26:52 [vite] ✓ built in 578ms
+18:26:52 [build] Rearranging server assets...
+
+ generating static routes 
+18:26:52   ├─ /404.html (+15ms) 
+18:26:52   ├─ /de/alle-modelle/index.html (+36ms) 
+18:26:52   ├─ /de/cookies/index.html (+4ms) 
+18:26:52   ├─ /de/datenschutz/index.html (+9ms) 
+18:26:52   ├─ /de/eigener-vergleich/index.html (+28ms) 
+18:26:52   ├─ /de/impressum/index.html (+7ms) 
+18:26:52   ├─ /de/kontakt/index.html (+6ms) 
+18:26:52   ├─ /de/methodik/index.html (+12ms) 
+18:26:52   ├─ /de/redaktionsgrundsaetze/index.html (+5ms) 
+18:26:52   ├─ /de/ueber-uns/index.html (+4ms) 
+18:26:52   ├─ /de/widget/index.html (+4ms) 
+18:26:52   ├─ /de/elektroauto-kosten/index.html (+17ms) 
+18:26:52   ├─ /de/elektroauto-laden-kosten/index.html (+8ms) 
+18:26:52   ├─ /de/guenstige-elektroautos/index.html (+7ms) 
+18:26:52   ├─ /de/elektroauto-kleinwagen/index.html (+5ms) 
+18:26:52   ├─ /de/elektroauto-leasing/index.html (+8ms) 
+18:26:52   ├─ /de/vergleich-model-y-enyaq-ix1/index.html (+8ms) 
+18:26:52   ├─ /de/wallbox/index.html (+10ms) 
+18:26:52   ├─ /de/elektro-suv/index.html (+11ms) 
+18:26:52   ├─ /de/elektroauto-vorteile/index.html (+9ms) 
+18:26:52   ├─ /de/praemie-rechner/index.html (+6ms) 
+18:26:52   ├─ /de/elektroauto-dienstwagen/index.html (+5ms) 
+18:26:52   ├─ /de/elektroauto-gebraucht/index.html (+7ms) 
+18:26:52   ├─ /de/elektroauto-reichweite/index.html (+8ms) 
+18:26:52   ├─ /de/citroen-e-c3/index.html (+6ms) 
+18:26:52   ├─ /de/cupra-born/index.html (+4ms) 
+18:26:52   ├─ /de/dacia-spring/index.html (+4ms) 
+18:26:52   ├─ /de/hyundai-inster/index.html (+4ms) 
+18:26:52   ├─ /de/kia-ev3/index.html (+3ms) 
+18:26:52   ├─ /de/leapmotor-t03/index.html (+4ms) 
+18:26:52   ├─ /de/renault-5/index.html (+5ms) 
+18:26:52   ├─ /de/renault-twingo/index.html (+4ms) 
+18:26:52   ├─ /de/skoda-elroq/index.html (+4ms) 
+18:26:52   ├─ /de/skoda-enyaq/index.html (+4ms) 
+18:26:52   ├─ /de/tesla-model-3/index.html (+4ms) 
+18:26:52   ├─ /de/tesla-model-y/index.html (+4ms) 
+18:26:52   ├─ /de/vw-id3/index.html (+4ms) 
+18:26:52   ├─ /de/vw-id7/index.html (+4ms) 
+18:26:52   ├─ /de/chinesische-elektroautos/index.html (+5ms) 
+18:26:52   ├─ /de/elektroauto-unter-30000-euro/index.html (+8ms) 
+18:26:52   ├─ /de/familien-elektroauto/index.html (+7ms) 
+18:26:52   ├─ /de/audi-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/byd-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/cupra-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/kia-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/leapmotor-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/mercedes-elektroautos/index.html (+5ms) 
+18:26:52   ├─ /de/mg-elektroautos/index.html (+4ms) 
+18:26:52   ├─ /de/renault-elektroautos/index.html (+5ms) 
+18:26:52   ├─ /de/skoda-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/tesla-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/volkswagen-elektroautos/index.html (+3ms) 
+18:26:52   ├─ /de/bmw-ix3-vs-mercedes-glc/index.html (+6ms) 
+18:26:52   ├─ /de/byd-atto-3-vs-skoda-elroq/index.html (+6ms) 
+18:26:52   ├─ /de/byd-dolphin-surf-vs-mg4-urban/index.html (+5ms) 
+18:26:52   ├─ /de/dacia-spring-vs-citroen-e-c3/index.html (+6ms) 
+18:26:52   ├─ /de/dacia-spring-vs-hyundai-inster/index.html (+7ms) 
+18:26:52   ├─ /de/dacia-spring-vs-leapmotor-t03/index.html (+6ms) 
+18:26:52   ├─ /de/dacia-spring-vs-renault-twingo/index.html (+5ms) 
+18:26:52   ├─ /de/hyundai-inster-vs-kia-ev2/index.html (+5ms) 
+18:26:52   ├─ /de/leapmotor-b10-vs-skoda-elroq/index.html (+5ms) 
+18:26:52   ├─ /de/mercedes-glc-vs-audi-q6/index.html (+5ms) 
+18:26:52   ├─ /de/renault-5-vs-citroen-e-c3/index.html (+5ms) 
+18:26:52   ├─ /de/renault-5-vs-dacia-spring/index.html (+7ms) 
+18:26:52   ├─ /de/renault-5-vs-vw-id-polo/index.html (+5ms) 
+18:26:52   ├─ /de/skoda-elroq-vs-kia-ev3/index.html (+5ms) 
+18:26:52   ├─ /de/skoda-elroq-vs-skoda-enyaq/index.html (+5ms) 
+18:26:52   ├─ /de/skoda-elroq-vs-skoda-epiq/index.html (+5ms) 
+18:26:52   ├─ /de/tesla-model-3-vs-mercedes-cla/index.html (+5ms) 
+18:26:52   ├─ /de/tesla-model-3-vs-vw-id7/index.html (+5ms) 
+18:26:52   ├─ /de/tesla-model-y-vs-byd-sealion-7/index.html (+8ms) 
+18:26:52   ├─ /de/tesla-model-y-vs-skoda-elroq/index.html (+6ms) 
+18:26:52   ├─ /de/tesla-model-y-vs-tesla-model-3/index.html (+5ms) 
+18:26:52   ├─ /de/tesla-model-y-vs-xpeng-g6/index.html (+5ms) 
+18:26:52   ├─ /de/vw-id-polo-vs-cupra-raval/index.html (+4ms) 
+18:26:52   ├─ /de/vw-id3-vs-cupra-born/index.html (+5ms) 
+18:26:52   ├─ /de/vw-id3-vs-renault-5/index.html (+4ms) 
+18:26:52   ├─ /de/index.html (+18ms) 
+18:26:52   ├─ /embed/electric-car-running-costs/index.html (+6ms) 
+18:26:52   ├─ /embed/elektroauto-kosten/index.html (+4ms) 
+18:26:52   ├─ /en/about/index.html (+3ms) 
+18:26:52   ├─ /en/contact/index.html (+2ms) 
+18:26:52   ├─ /en/cookies/index.html (+2ms) 
+18:26:52   ├─ /en/editorial-policy/index.html (+2ms) 
+18:26:52   ├─ /en/legal-notice/index.html (+2ms) 
+18:26:52   ├─ /en/method/index.html (+6ms) 
+18:26:52   ├─ /en/privacy/index.html (+2ms) 
+18:26:52   ├─ /en/widget/index.html (+2ms) 
+18:26:52   ├─ /en/electric-car-running-costs/index.html (+9ms) 
+18:26:52   ├─ /en/electric-car-charging-cost/index.html (+6ms) 
+18:26:52   ├─ /en/cheap-electric-cars/index.html (+5ms) 
+18:26:52   ├─ /en/small-electric-cars/index.html (+4ms) 
+18:26:52   ├─ /en/electric-car-leasing/index.html (+5ms) 
+18:26:52   ├─ /en/model-y-vs-enyaq-vs-ix1/index.html (+4ms) 
+18:26:52   ├─ /en/wallbox-home-charger/index.html (+6ms) 
+18:26:52   ├─ /en/electric-suv/index.html (+9ms) 
+18:26:52   ├─ /en/ev-grant-calculator/index.html (+5ms) 
+18:26:52   ├─ /en/used-electric-car/index.html (+5ms) 
+18:26:52   ├─ /en/electric-car-range/index.html (+6ms) 
+18:26:52   ├─ /en/index.html (+10ms) 
+18:26:52   ├─ /index.html (+5ms) 
+18:26:52 ✓ Completed in 668ms.
+
+18:26:52 [build] ✓ Completed in 2.86s.
+18:26:52 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+18:26:52 [build] 101 page(s) built in 2.96s
+18:26:52 [build] Complete!
+typo-nbsp: 1082 espace(s) rendue(s) insécable(s) dans 81 page(s)
+check-snippets : 85 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de
+
+
+ Test Files  17 passed (17)
+      Tests  205 passed (205)
+   Start at  18:26:58
+   Duration  1.57s (transform 2.84s, setup 0ms, import 4.12s, tests 2.21s, environment 2ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 85 pages indexables, 0 à corriger
+
+. : 85 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 100 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 102 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 348 source(s) (342 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 1 bloquée(s) aux robots
+  ? 403 https://www.tesla.com/ownersmanual/modely/fr_fr/GUID-1E76B638-7B12-4D9A-8767-94B7F1E92A0E.html  (à vérifier à la main)
+. : 81 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 85 pages, 85 avec hreflang, 0 à corriger
+!! /de/alle-modelle/ : pas de version anglaise déclarée (hreflang en)
+!! /de/audi-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/bmw-ix3-vs-mercedes-glc/ : pas de version anglaise déclarée (hreflang en)
+!! /de/byd-atto-3-vs-skoda-elroq/ : pas de version anglaise déclarée (hreflang en)
+!! /de/byd-dolphin-surf-vs-mg4-urban/ : pas de version anglaise déclarée (hreflang en)
+!! /de/byd-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/chinesische-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/citroen-e-c3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/cupra-born/ : pas de version anglaise déclarée (hreflang en)
+!! /de/cupra-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/dacia-spring-vs-citroen-e-c3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/dacia-spring-vs-hyundai-inster/ : pas de version anglaise déclarée (hreflang en)
+!! /de/dacia-spring-vs-leapmotor-t03/ : pas de version anglaise déclarée (hreflang en)
+!! /de/dacia-spring-vs-renault-twingo/ : pas de version anglaise déclarée (hreflang en)
+!! /de/dacia-spring/ : pas de version anglaise déclarée (hreflang en)
+!! /de/eigener-vergleich/ : pas de version anglaise déclarée (hreflang en)
+!! /de/elektroauto-dienstwagen/ : pas de version anglaise déclarée (hreflang en)
+!! /de/elektroauto-unter-30000-euro/ : pas de version anglaise déclarée (hreflang en)
+!! /de/elektroauto-vorteile/ : pas de version anglaise déclarée (hreflang en)
+!! /de/familien-elektroauto/ : pas de version anglaise déclarée (hreflang en)
+!! /de/hyundai-inster-vs-kia-ev2/ : pas de version anglaise déclarée (hreflang en)
+!! /de/hyundai-inster/ : pas de version anglaise déclarée (hreflang en)
+!! /de/kia-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/kia-ev3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/leapmotor-b10-vs-skoda-elroq/ : pas de version anglaise déclarée (hreflang en)
+!! /de/leapmotor-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/leapmotor-t03/ : pas de version anglaise déclarée (hreflang en)
+!! /de/mercedes-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/mercedes-glc-vs-audi-q6/ : pas de version anglaise déclarée (hreflang en)
+!! /de/mg-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/renault-5-vs-citroen-e-c3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/renault-5-vs-dacia-spring/ : pas de version anglaise déclarée (hreflang en)
+!! /de/renault-5-vs-vw-id-polo/ : pas de version anglaise déclarée (hreflang en)
+!! /de/renault-5/ : pas de version anglaise déclarée (hreflang en)
+!! /de/renault-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/renault-twingo/ : pas de version anglaise déclarée (hreflang en)
+!! /de/skoda-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/skoda-elroq-vs-kia-ev3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/skoda-elroq-vs-skoda-enyaq/ : pas de version anglaise déclarée (hreflang en)
+!! /de/skoda-elroq-vs-skoda-epiq/ : pas de version anglaise déclarée (hreflang en)
+!! /de/skoda-elroq/ : pas de version anglaise déclarée (hreflang en)
+!! /de/skoda-enyaq/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-3-vs-mercedes-cla/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-3-vs-vw-id7/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-y-vs-byd-sealion-7/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-y-vs-skoda-elroq/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-y-vs-tesla-model-3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-y-vs-xpeng-g6/ : pas de version anglaise déclarée (hreflang en)
+!! /de/tesla-model-y/ : pas de version anglaise déclarée (hreflang en)
+!! /de/volkswagen-elektroautos/ : pas de version anglaise déclarée (hreflang en)
+!! /de/vw-id-polo-vs-cupra-raval/ : pas de version anglaise déclarée (hreflang en)
+!! /de/vw-id3-vs-cupra-born/ : pas de version anglaise déclarée (hreflang en)
+!! /de/vw-id3-vs-renault-5/ : pas de version anglaise déclarée (hreflang en)
+!! /de/vw-id3/ : pas de version anglaise déclarée (hreflang en)
+!! /de/vw-id7/ : pas de version anglaise déclarée (hreflang en)
+. : 71 page(s) en langue locale, 57 sans version anglaise

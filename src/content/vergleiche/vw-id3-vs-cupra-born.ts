@@ -7,7 +7,7 @@ export default defineDe({
     title: 'VW ID.3 vs Cupra Born 2026: Unterschied und Aufpreis',
     description: 'VW ID.3 vs Cupra Born 2026: gleiche Plattform, anderer Akku. Warum der Born in der Basis mehr kostet, wie weit beide fahren und was die längere Garantie bringt.',
     h1: 'VW ID.3 vs Cupra Born: lohnt sich der Aufpreis?',
-    intro: 'Das Duell VW ID.3 vs Cupra Born ist technisch eines unter Geschwistern. Fast 6.000 € Abstand in der Basis erklären sich durch Akku, Leistung und Garantie.',
+    intro: 'Das Duell VW ID.3 vs Cupra Born ist technisch eines unter Geschwistern. Für kurze Wege reicht der billigere ID.3, für mehr Reichweite lohnt der Born.',
     nav: 'ID.3 vs Born', card: 'Zwei Geschwister mit verschieden großem Akku: Wofür der Cupra mehr verlangt.',
     resume: (h, ms) => { const d = duo(h, ms); return `VW ID.3 vs Cupra Born ist ein Vergleich unter Geschwistern: gleiche Plattform, Heckantrieb, fast derselbe Kofferraum mit ${d.n(d.a.kofferraum!)} und ${d.n(d.b.kofferraum!)} Litern. Trotzdem kostet der Born in der Grundversion ${d.e(d.b.preis)} und der ID.3 Neo ${d.e(d.a.preis)}. Der Grund ist der Akku: Cupra beginnt bei ${d.n(d.b.akku!)} kWh, VW bei ${d.n(d.a.akku!)} kWh. Nach WLTP fährt der Born deshalb ${d.n(d.b.wltp)} km weit, der ID.3 ${d.n(d.a.wltp)} km. Je Kilometer Reichweite zahlen Sie am Ende fast gleich viel, ${d.je(d.a)} beim VW und ${d.je(d.b)} beim Cupra. Dazu kommt die längere Garantie: ${d.g(d.b)} bei Cupra, ${d.g(d.a)} bei VW. Wer möglichst wenig ausgeben will und meist kürzere Wege fährt, ist mit dem ID.3 gut bedient. Wer die zusätzlichen Kilometer ohnehin braucht, zahlt beim Born keinen Aufschlag für den Namen.`; },
     faqs: (h, ms) => { const d = duo(h, ms); return [

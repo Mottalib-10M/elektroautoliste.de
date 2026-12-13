@@ -37,7 +37,7 @@ export function Duell({ ms, eager = false }: { ms: Modell[]; eager?: boolean }) 
       <div className="duell-zahlen">
         <span><b>{formatMoney(m.preis, 0, 'de')}</b>Listenpreis ab</span>
         <span><b>{formatNumber(winterKm(m), 0, 'de')} km</b>im Winter</span>
-        <span><b>{typeof m.dc_kw === 'number' ? `${formatNumber(m.dc_kw, 0, 'de')} kW` : m.dc_option_kw ? 'Option' : 'k. A.'}</b>Schnellladen</span>
+        <span><b>{typeof m.dc_kw === 'number' ? `${formatNumber(m.dc_kw, 0, 'de')} kW` : m.dc_option_kw ? 'Aufpreis' : 'k. A.'}</b>Schnellladen</span>
       </div>
       <span className="mt-1 block text-xs text-navy-500">Foto: <a href={m.foto.quelle} target="_blank" rel="nofollow noopener" className="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" className="underline">{m.foto.lizenz}</a></span>
     </figure>

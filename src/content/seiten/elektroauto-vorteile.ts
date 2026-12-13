@@ -11,7 +11,7 @@ export default defineNurDe({
   id: 'elektroauto-vorteile', group: 'kosten', order: 3, mini: 'vorteile', related: ['elektroauto-kosten', 'elektroauto-dienstwagen', 'praemie-rechner', 'guenstige-elektroautos'],
   sources: ['bafaVoraussetzungen', 'kraftstg3d', 'finanztip', 'uba', 'emog3', 'emog8', 'bregEmog', 'fzv11', 'adacWallboxFoerderung', 'estg3'],
   de: {
-    slug: 'elektroauto-vorteile', nav: 'Elektroauto Vorteile', menu: 'Was bleibt nach Förderung und Steuer?', card: 'Alle Vergünstigungen auf einen Blick: was gilt, was ausläuft, was es nicht mehr gibt, mit Summe für Ihren Haushalt.',
+    slug: 'elektroauto-vorteile', nav: 'Elektroauto Vorteile', menu: 'Alle Vorteile: Prämie, Steuer, Parken', card: 'Alle Vergünstigungen auf einen Blick: was gilt, was ausläuft, was es nicht mehr gibt, mit Summe für Ihren Haushalt.',
     title: 'Elektroauto Vorteile 2026: Förderung, Steuer und Parken',
     description: 'Elektroauto Vorteile 2026 auf einen Blick: Prämie, Kfz-Steuer, THG-Quote, Dienstwagen, Parken mit E-Kennzeichen, dazu was ausläuft und was Ihr Haushalt spart.',
     h1: 'Elektroauto Vorteile: was nach Förderung und Steuer bleibt',

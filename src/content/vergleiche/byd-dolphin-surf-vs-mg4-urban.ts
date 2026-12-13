@@ -7,7 +7,7 @@ export default defineDe({
     title: 'BYD Dolphin Surf vs MG4 Urban 2026: 1.500 € Abstand',
     description: 'BYD Dolphin Surf vs MG4 Urban 2026: zwei chinesische Elektroautos unter 25.000 €. Warum der MG 105 km weiter fährt und für wen der kürzere BYD die Wahl bleibt.',
     h1: 'BYD Dolphin Surf vs MG4 Urban: welcher Chinese fürs kleine Geld?',
-    intro: 'Im Duell BYD Dolphin Surf vs MG4 Urban bleiben beide unter 25.000 €. Für 1.500 € mehr ist der MG fast eine Klasse größer.',
+    intro: 'Im Duell BYD Dolphin Surf vs MG4 Urban bleiben beide unter 25.000 €. Als einziges Auto nehmen Sie den MG, er ist größer und fährt weiter. Der BYD passt als Stadtwagen.',
     nav: 'Dolphin Surf vs MG4 Urban', card: 'Zwei Autos aus China unter 25.000 €: Stadtwagen gegen Kompakten.',
     resume: (h, ms) => { const d = duo(h, ms); return `BYD Dolphin Surf vs MG4 Urban ist das Duell der günstigen Autos aus China. Der BYD kostet ${d.e(d.a.preis)}, der MG ${d.e(d.b.preis)}, nur ${d.dP} mehr. Dafür wächst fast alles: ${d.n(d.b.wltp)} statt ${d.n(d.a.wltp)} km Reichweite nach WLTP, ${d.n(d.b.akku!, 1)} statt ${d.n(d.a.akku!)} kWh Akku, ${d.n(d.b.kofferraum!)} statt ${d.n(d.a.kofferraum!)} Liter Kofferraum. Der MG4 Urban ist ${d.dL} cm länger und spielt eher in der Größe eines VW ID.3. Beim Laden von 10 auf 80 % liegen beide mit ${d.n(d.b.dc_min!)} und ${d.n(d.a.dc_min!)} Minuten gleichauf, beim Verbrauch ebenfalls. Rein nach Zahlen gibt es kaum einen Grund, die ${d.dP} zu sparen. Der Dolphin Surf bleibt trotzdem sinnvoll, wenn der Stellplatz kurz ist, das Auto fast nur in der Stadt fährt oder der BYD-Händler deutlich Rabatt gibt. Für das einzige Auto im Haushalt ist der MG die bessere Wahl.`; },
     faqs: (h, ms) => { const d = duo(h, ms); return [

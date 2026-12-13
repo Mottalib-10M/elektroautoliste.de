@@ -16,7 +16,7 @@ export const stromMild = (m: Modell) => (m.verbrauch ? stromJahr(m.verbrauch, KM
 /** Zeilen der Tabelle : [Angabe, Wert je Modell]. */
 export function zeilen(ms: Modell[]): Array<[string, ...string[]]> {
   const z = (l: string, f: (m: Modell) => string): [string, ...string[]] => [l, ...ms.map(f)];
-  const dc = (m: Modell) => (typeof m.dc_kw === 'number' ? `${num(m.dc_kw)} kW` : m.dc_option_kw ? `nur als Option, ${num(m.dc_option_kw)} kW` : NV);
+  const dc = (m: Modell) => (typeof m.dc_kw === 'number' ? `${num(m.dc_kw)} kW` : m.dc_option_kw ? `nur gegen Aufpreis, ${num(m.dc_option_kw)} kW` : NV);
   return [
     z('Einstiegsversion', (m) => m.version),
     z('Listenpreis ab (UVP inkl. MwSt.)', (m) => eur(m.preis)),
@@ -31,10 +31,16 @@ export function zeilen(ms: Modell[]): Array<[string, ...string[]]> {
     z('Kofferraum', (m) => (m.kofferraum ? `${num(m.kofferraum)} l` : NV)),
     z('Länge', (m) => (m.laenge ? `${num(m.laenge / 1000, 2)} m` : NV)),
     z('Sitzplätze', (m) => (m.sitze ? num(m.sitze) : NV)),
-    z(`Strom im Jahr bei ${num(KM_STANDARD)} km, mildes Wetter`, (m) => { const s = stromMild(m); return s === null ? NV : eur(s); }),
+    z(`Strom im Jahr bei ${num(KM_STANDARD)} km, ${ZUHAUSE_STANDARD} % zu Hause geladen`, (m) => { const s = stromMild(m); return s === null ? NV : eur(s); }),
+    z(`Strom im Jahr bei ${num(KM_STANDARD)} km, nur an öffentlichen Säulen`, (m) => (m.verbrauch ? eur(stromJahr(m.verbrauch, KM_STANDARD, 'mild', 0)) : NV)),
     z('Neuzulassungen 2026 (KBA)', (m) => (m.kba ? num(m.kba) : 'nicht einzeln erfasst')),
   ];
 }
+
+/** Schnellladen : ab Werk dabei, oder in der Einstiegsversion nur gegen Aufpreis (ohne Angabe : keins von beidem). */
+const dcSerie = (m: Modell) => typeof m.dc_kw === 'number', dcExtra = (m: Modell) => !dcSerie(m) && !!m.dc_option_kw;
+/** Modelle mit Schnellladen ab Werk, wenn jedes andere des Vergleichs dafür Aufpreis verlangt. */
+const dcVorteil = (ms: Modell[]) => (ms.some(dcSerie) && ms.some(dcExtra) && ms.every((m) => dcSerie(m) || dcExtra(m)) ? ms.filter(dcSerie) : []);
 
 type Krit = { id: 'preis' | 'reichweite' | 'laden' | 'platz' | 'verbrauch' | 'sitze'; wert: (m: Modell) => number | null; besser: 'klein' | 'gross' };
 const KRIT: Krit[] = [
@@ -69,8 +75,8 @@ export function urteil(ms: Modell[]): string[] {
   const l = s('laden');
   if (l) out.push(`Schneller am Schnelllader: ${kurz(l.m)}, 10 auf 80 % in ${num(l.m.dc_min!)} Minuten (${andere(ms, l.m).map((o) => `${kurz(o)}: ${num(o.dc_min!)} Minuten`).join(', ')}).`);
   else {
-    const ohne = ms.filter((m) => typeof m.dc_kw !== 'number');
-    if (ohne.length && ohne.length < ms.length) out.push(`Schnellladen: ${ohne.map(kurz).join(' und ')} ${ohne.length > 1 ? 'laden' : 'lädt'} ab Werk nicht mit Gleichstrom (${ohne.map((m) => (m.dc_option_kw ? `nur als Option, ${num(m.dc_option_kw)} kW` : NV)).join('; ')}).`);
+    const serie = dcVorteil(ms), extra = ms.filter(dcExtra);
+    if (serie.length) out.push(`Schnellladen: ${serie.map((m) => `${kurz(m)} ab Werk mit bis zu ${num(m.dc_kw!)} kW`).join(', ')}; ${extra.map((m) => `${kurz(m)} nur gegen Aufpreis mit bis zu ${num(m.dc_option_kw!)} kW`).join(', ')}.`);
     else if (ms.some((m) => !m.dc_min)) out.push('Schnellladen 10–80 %: nicht für jedes Modell veröffentlicht, daher kein Urteil.');
   }
   const k = s('platz');
@@ -104,6 +110,7 @@ function rat(ms: Modell[], k: Krit, m: Modell): string | null {
 export function fuerWen(ms: Modell[]): Array<[Modell, string]> {
   return ms.map((m) => {
     const ids = KRIT.map((k) => rat(ms, k, m)).filter((x): x is string => x !== null);
+    if (dcVorteil(ms).includes(m)) ids.unshift('Sie zu Hause nicht laden können und auf Schnelllader angewiesen sind');
     return [m, ids.length
       ? `${kurz(m)} passt besser, wenn ${ids.length > 1 ? `${ids.slice(0, -1).join(', ')} und ${ids[ids.length - 1]}` : ids[0]}.`
       : `${kurz(m)} liegt bei keiner dieser Kennzahlen deutlich vorn; den Ausschlag geben dann Ausstattung, Probefahrt und Lieferzeit.`];
@@ -114,6 +121,8 @@ const TITEL: Record<Krit['id'], string> = { preis: 'Günstiger', reichweite: 'We
 /** Kurzes Urteil als Kacheln : je Kriterium das Modell vorn und der Abstand, nur wo jedes Modell einen Wert hat. */
 export function gewinner(ms: Modell[]): Array<{ titel: string; m: Modell; detail: string }> {
   const out: Array<{ titel: string; m: Modell; detail: string }> = [];
+  const dc = dcVorteil(ms);
+  if (dc.length === 1) out.push({ titel: 'Schnellladen ab Werk', m: dc[0], detail: `bis ${num(dc[0].dc_kw!)} kW, sonst nur gegen Aufpreis` });
   for (const k of KRIT) {
     const s = sieger(ms, k); if (!s) continue;
     const zweit = [...s.werte].sort((a, b) => (k.besser === 'klein' ? a - b : b - a))[1];

@@ -7,7 +7,7 @@ export default defineDe({
     title: 'Renault 5 vs VW ID. Polo 2026: Preis, Akku, Kofferraum',
     description: 'Renault 5 vs VW ID. Polo 2026: zwei elektrische Kleinwagen um 25.000 €, mit Reichweite, Kofferraum, Ladezeit, Wärmepumpe und dem Preis der größeren Akkus.',
     h1: 'Renault 5 vs VW ID. Polo: das Duell der Kleinwagen',
-    intro: 'Im Duell Renault 5 vs VW ID. Polo ist der VW neu, billiger und geräumiger. Der Renault kontert mit Ausstattung und dem günstigeren großen Akku.',
+    intro: 'Im Duell Renault 5 vs VW ID. Polo ist der VW neu, billiger und geräumiger. Wollen Sie den großen Akku, ist der Renault günstiger.',
     nav: 'Renault 5 vs ID. Polo', card: 'Zwei elektrische Kleinwagen um 25.000 €: mehr Platz im VW, günstigerer großer Akku im Renault.',
     resume: (h, ms) => { const d = duo(h, ms); return `Im Vergleich Renault 5 vs VW ID. Polo kostet der VW in der Grundversion ${d.e(d.b.preis)} und damit ${d.dP} weniger als der Renault für ${d.e(d.a.preis)}. Bei der Reichweite sind sie praktisch gleich: ${d.n(d.b.wltp)} km nach WLTP im ID. Polo, ${d.n(d.a.wltp)} km im Renault 5. Der VW bietet mit ${d.n(d.b.kofferraum!)} Litern aber ${d.dK} Liter mehr Kofferraum und lädt mit bis zu ${d.n(d.b.dc_kw!)} kW, der Renault mit ${d.n(d.a.dc_kw!)} kW. Anders sieht es aus, wenn Sie den größeren Akku wollen. Renault verkauft ihn schon ab ${d.e(d.a.max_preis!)} mit ${d.n(d.a.max_wltp!)} km, VW erst ab ${d.e(d.b.max_preis!)} mit ${d.n(d.b.max_wltp!)} km. Der Aufpreis beträgt also ${d.e(d.a.max_preis! - d.a.preis)} gegen ${d.e(d.b.max_preis! - d.b.preis)}. Wer wenig ausgeben und viel einladen will, nimmt den ID. Polo; wer oft weiter fährt, bekommt beim Renault 5 mehr Reichweite fürs Geld.`; },
     faqs: (h, ms) => { const d = duo(h, ms); return [
