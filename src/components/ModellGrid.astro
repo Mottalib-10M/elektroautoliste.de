@@ -24,9 +24,9 @@ const feld = 'champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg
 ---
 <form data-modellgrid class="filter m-0" onsubmit="return false" aria-label={de ? 'Modelle filtern und sortieren' : 'Filter and sort the models'}>
   {voll && <label class="w-full sm:w-52">Modell suchen<input data-f="suche" type="search" autocomplete="off" placeholder="z. B. Elroq" class={feld.replace('champ-liste ', '')} /></label>}
-  {MARKEN.length > 3 && <label class="w-full sm:w-44">{de ? 'Marke' : 'Make'}<select data-f="marke" class={feld}><option value="">{de ? 'Alle Marken' : 'All makes'}</option>{MARKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
+  {MARKEN.length > 3 && <label class="w-full sm:w-52">{de ? 'Marke' : 'Make'}<select data-f="marke" class={feld}><option value="">{de ? 'Alle Marken' : 'All makes'}</option>{MARKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
   {PREISE.length > 0 && <label class="w-full sm:w-52">{de ? 'Höchstpreis (vor Prämie)' : 'Maximum price (before grant)'}<select data-f="preis" class={feld}><option value="0">{de ? 'Alle Preise' : 'Any price'}</option>{PREISE.map((g) => <option value={g}>{de ? `bis ${eur(g)}` : `up to ${eur(g)}`}</option>)}</select></label>}
-  {SEGS.length > 1 && <label class="w-full sm:w-44">{de ? 'Bauform' : 'Body type'}<select data-f="segment" class={feld}><option value="">{de ? 'Alle' : 'All'}</option>{SEGS.map((s) => <option value={s}>{SEGMENTE[s][de ? 0 : 1]}</option>)}</select></label>}
+  {SEGS.length > 1 && <label class="w-full sm:w-52">{de ? 'Bauform' : 'Body type'}<select data-f="segment" class={feld}><option value="">{de ? 'Alle' : 'All'}</option>{SEGS.map((s) => <option value={s}>{SEGMENTE[s][de ? 0 : 1]}</option>)}</select></label>}
   {WINTER.length > 0 && <label class="w-full sm:w-52">{de ? 'Reichweite im Winter ab' : 'Winter range from'}<select data-f="winter" class={feld}><option value="0">{de ? 'Egal' : 'Any'}</option>{WINTER.map((g) => <option value={g}>{g} km</option>)}</select></label>}
   <label class="w-full sm:w-72">{de ? 'Sortieren nach' : 'Sort by'}<select data-f="sort" class={feld}>
     <option value="preis" selected={sortiere === 'preis'}>{de ? 'Preis, günstigste zuerst' : 'Price, cheapest first'}</option>
