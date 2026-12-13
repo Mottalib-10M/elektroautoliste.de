@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { fuerWen } from '../src/lib/vergleich';
+import { fuerWen, gewinner } from '../src/lib/vergleich';
 import { modellById } from '../src/lib/engine/ea';
 import { VERGLEICHE } from '../src/lib/vergleiche-index';
 import { FUER_WEN } from '../src/content/fuer-wen';
@@ -23,4 +23,10 @@ it('geschriebene Vergleiche : ein eigener Satz je Auto, keiner doppelt, auch nic
   const saetze = duelle.flatMap((v) => FUER_WEN[v.id](modellById(v.modelle[0])!, modellById(v.modelle[1])!));
   for (const s of saetze) { expect(s.length).toBeGreaterThan(60); expect(s).not.toMatch(/NaN|undefined|null|-\d|Budget knapp|deutlich vorn/); }
   expect(new Set(saetze.map((s) => s.replace(/[\d.,]+/g, '#'))).size).toBe(saetze.length);
+});
+
+it('kein Sieger beim Kofferraum, wenn der Spring (ohne Abdeckung gemessen) dabei ist', () => {
+  const titel = (b: string) => gewinner([modellById('dacia-spring')!, modellById(b)!]).map((g) => g.titel);
+  for (const b of ['renault-twingo', 'hyundai-inster', 'renault-5']) expect(titel(b)).not.toContain('Mehr Kofferraum');
+  expect(gewinner([modellById('renault-5')!, modellById('hyundai-inster')!]).map((g) => g.titel)).toContain('Mehr Kofferraum');
 });

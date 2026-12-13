@@ -28,7 +28,7 @@ export function zeilen(ms: Modell[]): Array<[string, ...string[]]> {
     z('Schnellladen (DC) bis', dc),
     z('Schnellladen 10–80 %', (m) => (m.dc_min ? `${num(m.dc_min)} min` : NV)),
     z('Laden an der Wallbox (AC) bis', (m) => (m.ac_kw ? `${num(m.ac_kw, m.ac_kw % 1 ? 1 : 0)} kW` : NV)),
-    z('Kofferraum', (m) => (m.kofferraum ? `${num(m.kofferraum)} l` : NV)),
+    z('Kofferraum', (m) => (m.kofferraum ? `${num(m.kofferraum)} l${VDA[m.id] ? ` ohne Abdeckung, ${num(VDA[m.id])} l nach VDA` : ''}` : NV)),
     z('Länge', (m) => (m.laenge ? `${num(m.laenge / 1000, 2)} m` : NV)),
     z('Sitzplätze', (m) => (m.sitze ? num(m.sitze) : NV)),
     z(`Strom im Jahr bei ${num(KM_STANDARD)} km, ${ZUHAUSE_STANDARD} % zu Hause geladen`, (m) => { const s = stromMild(m); return s === null ? NV : eur(s); }),
@@ -39,6 +39,8 @@ export function zeilen(ms: Modell[]): Array<[string, ...string[]]> {
 
 /** Schnellladen : ab Werk dabei, oder in der Einstiegsversion nur gegen Aufpreis (ohne Angabe : keins von beidem). */
 const dcSerie = (m: Modell) => typeof m.dc_kw === 'number', dcExtra = (m: Modell) => !dcSerie(m) && !!m.dc_option_kw;
+/** Vom Hersteller ohne Abdeckung gemessen, daneben der VDA-Wert : nicht vergleichbar, daher kein Sieger beim Kofferraum. */
+const VDA: Record<string, number> = { 'dacia-spring': 245 };
 /** Modelle mit Schnellladen ab Werk, wenn jedes andere des Vergleichs dafür Aufpreis verlangt. */
 const dcVorteil = (ms: Modell[]) => (ms.some(dcSerie) && ms.some(dcExtra) && ms.every((m) => dcSerie(m) || dcExtra(m)) ? ms.filter(dcSerie) : []);
 
@@ -47,7 +49,7 @@ const KRIT: Krit[] = [
   { id: 'preis', wert: (m) => m.preis, besser: 'klein' },
   { id: 'reichweite', wert: (m) => m.wltp, besser: 'gross' },
   { id: 'laden', wert: (m) => m.dc_min ?? null, besser: 'klein' },
-  { id: 'platz', wert: (m) => m.kofferraum ?? null, besser: 'gross' },
+  { id: 'platz', wert: (m) => (VDA[m.id] ? null : m.kofferraum ?? null), besser: 'gross' },
   { id: 'verbrauch', wert: (m) => m.verbrauch ?? null, besser: 'klein' },
   { id: 'sitze', wert: (m) => m.sitze ?? null, besser: 'gross' },
 ];

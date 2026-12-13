@@ -8,11 +8,11 @@ Règles strictes :
 - Tu n'as que les captures d'écran et ce contexte. Ne lis aucun code ni aucun autre fichier, pas de web, n'invente pas
   les intentions du concepteur.
 - Avant le site elektroautoliste.de, elle a seulement vu : le résultat Google « Dacia Spring vs Leapmotor T03 2026: Preis und Laden – elektroautoliste.de », avec une icône rouge (voiture et éclair).
-- Captures : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/test-naif-2026-12-13/tour11/captures. Ouvre avec Read TOUTES les images listées en tête de
-  /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/test-naif-2026-12-13/tour11/captures/lot-testeur-2.txt, dans l'ordre : ton cas, l'accueil, le menu et quelques pages. Les
+- Captures : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/test-naif-2026-12-13/tour12/captures. Ouvre avec Read TOUTES les images listées en tête de
+  /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/test-naif-2026-12-13/tour12/captures/lot-testeur-2.txt, dans l'ordre : ton cas, l'accueil, le menu et quelques pages. Les
   images de la « Référence facultative » ne s'ouvrent que pour vérifier un point précis. « -1 » = écran affiché ;
   « -suiteN » = suite de la même page en faisant défiler (léger chevauchement) ; « -replis » = la même page avec ses
-  replis ouverts (ce qu'on voit en appuyant dessus). Parcours : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/test-naif-2026-12-13/tour11/captures/parcours.txt.
+  replis ouverts (ce qu'on voit en appuyant dessus). Parcours : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/elektroautoliste.de/reports/test-naif-2026-12-13/tour12/captures/parcours.txt.
 - Les captures sont figées : ne note pas l'absence d'interaction, c'est le dispositif du test, pas le site.
 - Les pages longues sont coupées après 6 écrans (12 pour l'accueil) : la page continue au-delà.
 - Voici ce qui a été tapé : sur un téléphone neuf, la page /de/dacia-spring-vs-leapmotor-t03/ ouverte telle quelle, rien n'est tapé. Appuie ton avis sur ce cas pour ta propre question.
