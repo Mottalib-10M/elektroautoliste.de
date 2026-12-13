@@ -75,7 +75,7 @@ const eigen = `${route('eigener-vergleich', lang)}?${ms.slice(0, 3).map((m, i) =
     )}
     {vergleiche.length > 0 && (
       <section class="mt-10" aria-labelledby="vergleiche" data-chrome>
-        <h2 id="vergleiche" class="mb-4 text-2xl font-bold text-navy-900">{page.kind === 'vergleich' ? 'Weitere Vergleiche' : `Vergleiche mit ${ms.map((m) => m.name).join(' und ')}`}</h2>
+        <h2 id="vergleiche" class="mb-4 text-2xl font-bold text-navy-900">{page.kind === 'vergleich' ? 'Weitere Vergleiche' : page.kind === 'liste' ? 'Vergleiche mit Modellen dieser Liste' : `Vergleiche mit ${ms.map((m) => m.name).join(' und ')}`}</h2>
         <div class="duo-grid">{vergleiche.map((v) => <DuoKarte v={v} />)}</div>
       </section>
     )}

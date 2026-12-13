@@ -15,7 +15,7 @@ export function steckbrief(m: Modell, lang: 'de' | 'en'): Array<[string, string]
     [de ? 'Reichweite WLTP (Normwert des Herstellers)' : 'WLTP range (maker’s standard test figure)', `${num(m.wltp)} km`],
     [de ? 'Akku' : 'Battery', v(m.akku, (a) => `${num(a, a % 1 ? 1 : 0)} kWh${m.akku_art ? ` ${m.akku_art === 'netto' ? (de ? 'netto (nutzbar)' : 'net (usable)') : (de ? 'brutto' : 'gross')}` : ''}`)],
     [de ? 'Verbrauch WLTP' : 'WLTP consumption', v(m.verbrauch, (c) => `${num(c, 1)} kWh/100 km`)],
-    [de ? 'Schnellladen (DC) bis' : 'Fast charging (DC) up to', m.dc_kw ? `${num(m.dc_kw)} kW` : m.dc_option_kw ? (de ? `nur als Option, ${num(m.dc_option_kw)} kW` : `optional extra only, ${num(m.dc_option_kw)} kW`) : (de ? 'nicht serienmäßig' : 'not standard')],
+    [de ? 'Schnellladen (DC) bis' : 'Fast charging (DC) up to', m.dc_kw ? `${num(m.dc_kw)} kW` : m.dc_option_kw ? (de ? `nur als Option, ${num(m.dc_option_kw)} kW` : `optional extra only, ${num(m.dc_option_kw)} kW`) : (de ? 'nicht veröffentlicht' : 'not published')],
     [de ? 'Ladezeit DC 10–80 %' : 'DC charging time 10–80%', v(m.dc_min, (x) => `${num(x)} min`)],
     [de ? 'Laden AC (Wallbox) bis' : 'AC charging (wallbox) up to', v(m.ac_kw, (x) => `${num(x, x % 1 ? 1 : 0)} kW`)],
     [de ? 'Leistung' : 'Power', v(m.kw, (x) => `${num(x)} kW (${num(Math.round(x * 1.35962))} PS)`)],

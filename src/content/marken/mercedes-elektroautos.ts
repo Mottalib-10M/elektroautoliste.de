@@ -16,7 +16,7 @@ const mb = (h: Helpers, ms: Modell[]) => {
   const maxRang = rang(alle.filter((m) => m.max_wltp !== null), (m) => m.max_wltp as number, c.id, false);
   return { c, g, mitV, mitDc, vRang, dcRang, sparsamster, maxRang, luecke: g.preis - c.preis, bis: h.M.KBA.bis_text.de };
 };
-const platz = (n: number) => (n === 1 ? 'den niedrigsten' : `den ${n}.-niedrigsten`);
+const platz = (n: number) => (n === 1 ? 'den niedrigsten' : n === 2 ? 'den zweitniedrigsten' : n === 3 ? 'den drittniedrigsten' : `den ${n}.-niedrigsten`);
 
 export default defineDe({
   id: 'mercedes-elektroautos', kind: 'marke', modelle: ['mercedes-cla', 'mercedes-glc'],

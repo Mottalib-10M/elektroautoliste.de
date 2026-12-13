@@ -36,7 +36,7 @@ export default definePage({
     body: (h) => { const x = c(h); return `
 <h2>Elektroauto Leasing: so lesen Sie den Leasingfaktor</h2>
 <p>Der Leasingfaktor macht Angebote für verschieden teure Autos vergleichbar. Er beschreibt, wie viel Prozent des Bruttolistenpreises Sie jeden Monat zahlen. ${h.eur(x.X.rate)} für ein Auto mit ${h.eur(x.X.leasingpreis)} Listenpreis entsprechen einem Faktor von ${h.num(x.r.faktor, 2)}. Kostet ein anderes Auto die Hälfte und die Rate bleibt gleich, verdoppelt sich der Faktor: dasselbe Geld kauft dann weniger Auto.</p>
-<p>Wichtig ist der richtige Listenpreis. Gemeint ist die unverbindliche Preisempfehlung des Herstellers mit Mehrwertsteuer und der Ausstattung des Angebots. Rechnet ein Angebot mit einem niedrigeren Hauspreis, sieht der Faktor besser aus, als er ist. Die Einstiegspreise aller Modelle unserer Liste stammen aus den deutschen Preislisten der Hersteller.</p>
+<p>Wichtig ist der richtige Listenpreis. Gemeint ist die unverbindliche Preisempfehlung des Herstellers mit Mehrwertsteuer und der Ausstattung des Angebots. Rechnet ein Angebot mit einem niedrigeren Hauspreis, sieht der Faktor besser aus, als er ist. Die Einstiegspreise unserer Liste stammen aus den deutschen Preislisten und Websites der Hersteller oder aus dem ADAC-Autokatalog.</p>
 <h2>Was das Beispiel für jedes Modell bedeuten würde</h2>
 <p>Die Tabelle überträgt den Faktor aus unserem Beispiel auf die Listenpreise aller Modelle. Das sind keine Angebote, sondern eine Rechnung: So viel würde die Rate betragen, wenn ein Händler jedes Auto zum gleichen Verhältnis anböte. Am unteren Ende der Liste steht der ${h.name(x.liste[0])} mit ${h.eur(x.liste[0].preis)}, am oberen der ${h.name(x.liste[x.liste.length - 1])} mit ${h.eur(x.liste[x.liste.length - 1].preis)}.</p>
 ${tabelle(h, true)}
@@ -66,7 +66,7 @@ ${x.r4 ? `<p><strong>Aktionen.</strong> Renault nennt für den ${h.a('renault-4'
     body: (h) => { const x = c(h); return `
 <h2>Electric car leasing: how to read the leasing factor</h2>
 <p>The leasing factor makes offers for cars at different prices comparable. It shows what percentage of the gross list price you pay each month. ${h.eur(x.X.rate)} on a car listed at ${h.eur(x.X.leasingpreis)} equals a factor of ${h.num(x.r.faktor, 2)}. If another car costs half as much and the payment stays the same, the factor doubles: the same money buys less car.</p>
-<p>The right list price matters. It means the maker’s recommended retail price (UVP) including VAT and the trim in the offer. If an offer uses a lower in-house price instead, the factor looks better than it is. The entry prices of every model on our list come from the makers’ German price lists.</p>
+<p>The right list price matters. It means the maker’s recommended retail price (UVP) including VAT and the trim in the offer. If an offer uses a lower in-house price instead, the factor looks better than it is. The entry prices on our list come from the makers’ German price lists and websites or from the ADAC car catalogue.</p>
 <h2>What the example would mean for each model</h2>
 <p>The table applies the factor from our example to the list prices of all models. These are not offers but arithmetic: this is the payment if a dealer offered each car at the same ratio. At the bottom of the price range sits the ${h.name(x.liste[0])} at ${h.eur(x.liste[0].preis)}, at the top the ${h.name(x.liste[x.liste.length - 1])} at ${h.eur(x.liste[x.liste.length - 1].preis)}.</p>
 ${tabelle(h, false)}

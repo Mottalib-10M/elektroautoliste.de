@@ -100,7 +100,7 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
           <div class="rounded-2xl border-2 border-accent-200 p-4"><p class="font-bold text-accent-700">Stärken</p><ul class="mt-2 space-y-1 text-sm text-navy-900">{st.filter(([a]) => a === 'Stärke').map(([, t]) => <li>{t}</li>)}{!st.some(([a]) => a === 'Stärke') && <li>Bei keiner Kennzahl im oberen Drittel der Liste.</li>}</ul></div>
           <div class="rounded-2xl border-2 border-navy-200 p-4"><p class="font-bold text-navy-700">Schwächen</p><ul class="mt-2 space-y-1 text-sm text-navy-900">{st.filter(([a]) => a === 'Schwäche').map(([, t]) => <li>{t}</li>)}{!st.some(([a]) => a === 'Schwäche') && <li>Bei keiner Kennzahl im unteren Drittel der Liste.</li>}</ul></div>
         </div>
-        <p class="mt-1 text-xs text-navy-600">Platz unter den {MODELLE.length} meistzugelassenen Elektroautos dieser Liste, Einstiegsversionen.</p>
+        <p class="mt-1 text-xs text-navy-600">Platz unter den {MODELLE.length} Elektroautos dieser Liste, Einstiegsversionen.</p>
       </section>
     )}
     {versionen.length > 0 && (
