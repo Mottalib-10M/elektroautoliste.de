@@ -7,7 +7,7 @@ import { modellHref, name } from '../lib/engine/ea';
 import type { Locale } from '../i18n/routes';
 import { winterKm } from '../lib/vergleich';
 import { steckbrief } from '../lib/steckbrief';
-import { SEGMENTE } from '../lib/segmente';
+import { bauform } from '../lib/segmente';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import { LANG_TAGS } from '../data/site-config';
 interface Props { m: Modell; lang: Locale; eager?: boolean; voll?: boolean }
@@ -16,13 +16,13 @@ const de = lang === 'de';
 const eur = (n: number) => formatMoney(n, 0, lang), num = (n: number, d = 0) => formatNumber(n, d, lang);
 const klein = m.foto.datei.replace('/modelle/', '/modelle/klein/');
 const hk = Math.round(480 * m.foto.hoehe / m.foto.breite);
-const tags = [SEGMENTE[m.segment][de ? 0 : 1], m.sitze ? (de ? `${m.sitze} Sitze` : `${m.sitze} seats`) : null, typeof m.dc_kw === 'number' ? null : m.dc_option_kw ? (de ? 'Schnellladen gegen Aufpreis' : 'fast charging optional') : null].filter(Boolean) as string[];
+const tags = [bauform(m)[de ? 0 : 1], m.sitze ? (de ? `${m.sitze} Sitze` : `${m.sitze} seats`) : null, typeof m.dc_kw === 'number' ? null : m.dc_option_kw ? (de ? 'Schnellladen extra' : 'fast charging extra') : null].filter(Boolean) as string[];
 const auf = voll && !m.seite;
 const Tag = auf ? 'div' : 'a';
 const q = m.quellen[0];
 ---
 <Tag {...(auf ? { id: m.id } : { href: modellHref(m) })} class="karte" data-id={m.id} data-marke={m.marke} data-name={name(m)} data-preis={m.preis} data-wltp={m.wltp} data-winter={winterKm(m)} data-kofferraum={m.kofferraum ?? 0} data-segment={m.segment} data-rang={m.rang}>
-  <img class="karte-foto" src={klein} srcset={`${klein} 480w, ${m.foto.datei} ${m.foto.breite}w`} sizes="(max-width: 560px) 36vw, (max-width: 900px) 46vw, 300px" width="480" height={hk} alt={m.foto.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="karte-foto" src={klein} srcset={`${klein} 480w, ${m.foto.datei} ${m.foto.breite}w`} sizes="(max-width: 560px) 46vw, (max-width: 900px) 46vw, 300px" width="480" height={hk} alt={m.foto.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <span class="karte-marke">{m.marke}</span>
   <h3 class="karte-name">{m.name}</h3>
   <div class="karte-werte">

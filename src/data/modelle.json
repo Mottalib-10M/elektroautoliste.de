@@ -739,15 +739,15 @@
    "foto": {
     "datei": "/images/modelle/audi-a6.webp",
     "breite": 1000,
-    "hoehe": 506,
+    "hoehe": 669,
     "alt": {
-     "de": "Audi A6 Avant e-tron in Grau, Ansicht schräg von vorn",
-     "en": "Grey Audi A6 Avant e-tron, front three-quarter view"
+     "de": "Audi A6 Sportback e-tron in Weiß, Ansicht schräg von vorn",
+     "en": "White Audi A6 Sportback e-tron, front three-quarter view"
     },
-    "autor": "M 93",
-    "lizenz": "CC BY-SA 3.0 de",
-    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
-    "quelle": "https://commons.wikimedia.org/wiki/File:Audi_A6_Avant_e-tron_%E2%80%93_f_12102025.jpg",
+    "autor": "Alexander Migl",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Audi_A6_e-tron_DSC_2836.jpg",
     "jahr": "2025"
    },
    "hinweise": [
@@ -4353,24 +4353,25 @@
   {
    "id": "opel-astra",
    "marke": "Opel",
-   "name": "Astra Electric",
-   "segment": "kompakt",
+   "name": "Astra Electric Kombi",
+   "segment": "limousine",
+   "kombi": true,
    "kba": 2864,
    "rang": 65,
-   "version": "Astra Electric Start",
-   "preis": 36490,
-   "wltp": 454,
+   "version": "Astra Electric Sports Tourer Start (Kombi; Schrägheck ab 36.490 €)",
+   "preis": 37990,
+   "wltp": 445,
    "akku": 55.0,
    "akku_art": "netto",
-   "verbrauch": 14.7,
+   "verbrauch": 15.0,
    "dc_kw": 100,
    "dc_option_kw": null,
    "dc_min": null,
    "ac_kw": 11.0,
    "kw": 115,
    "antrieb": "FWD",
-   "laenge": 4374,
-   "kofferraum": 352,
+   "laenge": 4642,
+   "kofferraum": 516,
    "sitze": 5,
    "max_version": null,
    "max_preis": null,
@@ -4378,8 +4379,8 @@
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
-     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/astra/l-facelift/353145/",
-     "titel": "Opel Astra Electric im ADAC-Autokatalog (ab 10/26)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/astra/l-facelift/353148/",
+     "titel": "Opel Astra Electric Kombi im ADAC-Autokatalog (ab 10/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4388,15 +4389,15 @@
    "foto": {
     "datei": "/images/modelle/opel-astra.webp",
     "breite": 1000,
-    "hoehe": 523,
+    "hoehe": 539,
     "alt": {
-     "de": "Opel Astra Electric in Blaugrau, Ansicht schräg von vorn",
-     "en": "Blue-grey Opel Astra Electric, front three-quarter view"
+     "de": "Opel Astra Electric Kombi in Blau, Ansicht schräg von vorn",
+     "en": "Blue Opel Astra Electric Kombi, front three-quarter view"
     },
     "autor": "Alexander Migl",
     "lizenz": "CC BY-SA 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quelle": "https://commons.wikimedia.org/wiki/File:2026_Opel_Astra_L_IMG_7563.jpg",
+    "quelle": "https://commons.wikimedia.org/wiki/File:2026_Opel_Astra_L_Sports_Tourer_Electric_IMG_8353.jpg",
     "jahr": "2026"
    },
    "hinweise": []

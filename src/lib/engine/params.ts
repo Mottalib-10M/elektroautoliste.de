@@ -9,6 +9,8 @@ export interface Quelle { feld: string; url: string; titel: string; stand: strin
 export interface Foto { datei: string; breite: number; hoehe: number; alt: { de: string; en: string }; autor: string; lizenz: string; lizenzUrl: string; quelle: string; jahr: string }
 export interface Modell {
   id: string; marke: string; name: string; segment: Segment;
+  /** Nur bei segment « limousine » : die gezeigte Version ist ein Kombi. */
+  kombi?: boolean;
   /** true = eigene Modellseite ; sonst nur Karte im Katalog « Alle Modelle » und Eigener Vergleich. */
   seite?: boolean;
   /** 0 = das KBA weist das Modell nicht einzeln aus. Neuzulassungen Januar bis Monat `KBA.bis_monat` 2026 (KBA FZ10) ; Rang 1 = am meisten zugelassen. */

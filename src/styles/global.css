@@ -211,6 +211,7 @@ main td[data-long] { text-align: left; }
   .duell-zahlen { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--color-navy-600); }
   .duell-zahlen b { display: block; font-size: 17px; color: var(--color-navy-900); font-variant-numeric: tabular-nums; }
   .filter { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .filter-auf { display: none; } .filter-mehr { display: contents; }
   .filter label { font-size: 13px; font-weight: 600; color: var(--color-navy-700); }
   @media (max-width: 1100px) { .karten-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 900px) { .kacheln, .karten-grid, .duo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .werkzeuge { grid-template-columns: 1fr; } }
@@ -220,19 +221,25 @@ main td[data-long] { text-align: left; }
   .karten-grid.voll { align-items: start; } .karten-grid.voll > .karte { scroll-margin-top: 6rem; }
   .karte-daten { margin-top: 12px; font-size: 13px; } .karte-daten summary { cursor: pointer; font-weight: 700; color: var(--color-accent-700); }
   .karte-daten dl { margin: 8px 0; } .karte-daten dl > div { border-top: 1px solid var(--color-navy-100); padding: 5px 0; }
-  .karte-daten dt { color: var(--color-navy-600); line-height: 1.35; } .karte-daten dd { margin: 0; font-weight: 600; line-height: 1.4; }
+  .karte-daten dt { color: var(--color-navy-600); line-height: 1.35; } .karte-daten dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; line-height: 1.4; }
   .karte-daten p { margin: 8px 0 0; line-height: 1.45; } .karte-daten a { color: var(--color-accent-700); text-decoration: underline; }
   /* Téléphone (2026-12-13) : photo à gauche, texte à droite ; l'accueil ne montre que 4 cartes par section. */
   @media (max-width: 560px) {
-    .karten-grid, .duo-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    :is(.karten-grid, .duo-grid) > .karte { display: block; min-height: 128px; padding: 10px 12px 10px calc(34% + 12px); border-radius: 14px; }
-    :is(.karten-grid, .duo-grid) > .karte[hidden] { display: none; }
-    .karte > :is(.karte-foto, .duo-fotos) { position: absolute; inset: 0 auto 0 0; width: 34%; height: 100%; margin: 0; border-radius: 12px 0 0 12px; }
+    .karten-grid { gap: 10px; } .duo-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .duo-grid > .karte { display: block; min-height: 128px; padding: 10px 12px 10px calc(34% + 12px); border-radius: 14px; }
+    /* Modellkarten : zwei Spalten, Foto 4:3 oben, damit das ganze Auto zu sehen ist ; Preis über den zwei Reichweiten. */
+    .karten-grid > .karte { padding: 10px 11px 11px; border-radius: 14px; }
+    .karten-grid > .karte > .karte-foto { width: calc(100% + 22px); aspect-ratio: 4 / 3; margin: -10px -11px 8px; border-radius: 12px 12px 0 0; }
+    .karten-grid .karte-werte { grid-template-columns: repeat(2, auto); gap: 4px 6px; } .karten-grid .karte-werte > :first-child { grid-column: 1 / -1; display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 5px; }
+    .karten-grid .karte-werte > :first-child .karte-wert { font-size: 16px; }
+    .karte > .duo-fotos { position: absolute; inset: 0 auto 0 0; width: 34%; height: 100%; margin: 0; border-radius: 12px 0 0 12px; }
     .karte > .duo-fotos { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 2px; }
     .duo-fotos img { height: 100%; aspect-ratio: auto; }
     .karte-name { font-size: 18px; margin: 0 0 6px; }
-    .karte-werte { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px; }
     .karte-wert { font-size: 14px; }
+    .filter-auf { display: block; width: 100%; border: 1.5px solid var(--color-navy-300); border-radius: 10px; padding: 8px 12px; font-size: 15px; font-weight: 700; color: var(--color-navy-900); background: #fff; }
+    .filter-auf::after { content: '+'; float: right; } .filter-auf[aria-expanded='true']::after { content: '−'; }
+    .filter-mehr { display: none; } .filter-auf[aria-expanded='true'] + .filter-mehr { display: flex; flex-direction: column; gap: 10px; width: 100%; }
     .suche { flex-direction: column; } .suche button { padding: 12px 24px; }
     .reihe-kopf { flex-wrap: wrap; gap: 2px 16px; }
     .karte-tags { margin-top: 6px; gap: 4px; }
@@ -240,7 +247,7 @@ main td[data-long] { text-align: left; }
     .kacheln { gap: 10px; }
     .kachel strong { padding: 8px 10px 0; font-size: 15px; } .kachel small { padding: 0 10px 8px; line-height: 1.35; }
     .kurz > :nth-child(n+5) { display: none !important; }
-    .karten-grid > .karte:has(details[open]) { padding: 12px; } .karte:has(details[open]) > .karte-foto { position: static; width: calc(100% + 24px); height: auto; margin: -12px -12px 10px; border-radius: 12px 12px 0 0; }
+    .karten-grid > .karte:has(details[open]) { grid-column: 1 / -1; }
   }
   @media (max-width: 700px) {
     .duell { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
