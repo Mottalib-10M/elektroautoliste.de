@@ -235,7 +235,7 @@ main td[data-long] { text-align: left; }
   .modell-fenster { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 18px; overflow-y: auto; background: #fff; color: var(--color-navy-900); }
   .modell-fenster::backdrop { background: rgba(15, 23, 42, .65); }
   .modell-fenster [data-inhalt] { padding: 0 24px 24px; }
-  .modell-fenster img { display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0 -24px 18px; }
+  .modell-fenster img { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: 0 -24px 18px; }
   .modell-fenster h2 { font-family: var(--font-serif); font-weight: 700; font-size: 26px; line-height: 1.2; margin: 0 0 14px; }
   .modell-fenster .karte-wert { font-size: 20px; } .modell-fenster .karte-lbl { font-size: 13px; }
   .modell-fenster dl { margin: 18px 0; font-size: 15px; } .modell-fenster dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; border-top: 1px solid var(--color-navy-100); padding: 8px 0; }
