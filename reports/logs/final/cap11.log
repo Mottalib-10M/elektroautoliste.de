@@ -1,0 +1,27 @@
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright : toujours en attente (20 min)
+verrou Playwright : toujours en attente (25 min)
+verrou Playwright : toujours en attente (30 min)
+verrou Playwright : toujours en attente (35 min)
+verrou Playwright : toujours en attente (40 min)
+verrou Playwright : toujours en attente (45 min)
+verrou Playwright : toujours en attente (50 min)
+verrou Playwright : toujours en attente (55 min)
+verrou Playwright pris : départ
+check-layout: 83 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 83 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 79 page(s) à simulateur (83 pages lues)
+  40 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 83 page(s), 0 texte(s) sous le seuil
+check-saisie: 12 page(s) à calculateur, 0 défaut(s)
+check-rendu : 83 page(s) lues pour les mots internes, 10 page(s) × 4 largeurs regardées, 0 défaut(s)
+navigateur 0
+captures : / → /de/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-de-chinesische-elektroautos, 03-de-chinesische-elektroautos-replis, 04-de-elektroauto-vorteile-replis, 05-de-alle-modelle-replis, 06-de-elektroauto-leasing-replis, 07-de-elektroauto-dienstwagen-48000-15-replis, 08-de-dacia-spring-vs-leapmotor-t03, 08-de-dacia-spring-vs-leapmotor-t03-replis, 09-de-elektroauto-vorteile-38000-replis
+découpe : 90 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 20 écran(s) de départ dans reports/test-naif-2026-12-13/tour11/captures · de-DE Europe/Berlin · erreurs JS : 0
+captures 0
