@@ -79,7 +79,7 @@ const feld = 'champ-liste mt-1 block w-full rounded-lg border border-navy-300 bg
       if (!k || k.parentElement !== grid) return;
       f.reset(); grenze = Infinity; los();
       k.querySelector('details')?.setAttribute('open', '');
-      k.scrollIntoView({ block: 'center' });
+      k.scrollIntoView({ block: 'start', behavior: 'instant' });
     };
     const marke = new URLSearchParams(location.search).get('marke'), wahl = f.querySelector<HTMLSelectElement>('[data-f="marke"]');
     if (marke && wahl) wahl.value = marke;

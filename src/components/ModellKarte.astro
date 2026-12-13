@@ -34,9 +34,11 @@ const q = m.quellen[0];
   {auf && (
     <details class="karte-daten">
       <summary>Alle Daten</summary>
-      <dl>{steckbrief(m, lang).map(([l, w]) => <div><dt>{l}</dt><dd>{w}</dd></div>)}</dl>
-      <p><a href={`/de/eigener-vergleich/?a=${m.id}`}>{name(m)} vergleichen</a></p>
-      <p>Quelle: <a href={q.url} target="_blank" rel="nofollow noopener">{q.titel}</a>, gelesen am {displayDate(q.gelesen, LANG_TAGS[lang])}. Foto: <a href={m.foto.quelle} target="_blank" rel="nofollow noopener">{m.foto.autor}</a>, {m.foto.lizenz}.</p>
+      <dl>{steckbrief(m, lang).map(([l, w]) => <div><dt>{l}</dt><dd>{w}</dd></div>)}
+        <div><dt>Quelle</dt><dd><a href={q.url} target="_blank" rel="nofollow noopener">{q.titel}</a>, gelesen am {displayDate(q.gelesen, LANG_TAGS[lang])}</dd></div>
+        <div><dt>Foto</dt><dd><a href={m.foto.quelle} target="_blank" rel="nofollow noopener">{m.foto.autor}</a>, {m.foto.lizenz}</dd></div>
+      </dl>
+      <a href={`/de/eigener-vergleich/?a=${m.id}`}>{name(m)} vergleichen</a>
     </details>
   )}
 </Tag>

@@ -8,7 +8,7 @@ import { formatMoney, formatNumber } from '../../lib/format';
 export function Tabelle({ ms }: { ms: Modell[] }) {
   const cols = ms.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
   return (
-    <div data-chrome data-vergleich-tabelle className="rounded-xl border border-navy-200">
+    <div data-vergleich-tabelle className="rounded-xl border border-navy-200">
       <div className={`grid ${cols} gap-2 border-b-2 border-accent-700 bg-navy-50 px-3 py-2 text-sm font-bold text-navy-900`}>{ms.map((m) => <span key={m.id}>{name(m)}</span>)}</div>
       {zeilen(ms).map(([l, ...w]) => (
         <div key={l} className="border-b border-navy-100 px-3 py-2 last:border-b-0">
@@ -43,8 +43,8 @@ export function Duell({ ms, eager = false }: { ms: Modell[]; eager?: boolean }) 
     </figure>
   );
   return ms.length === 2
-    ? <div data-chrome className="duell">{fig(ms[0])}<div className="duell-vs" aria-hidden="true">vs</div>{fig(ms[1])}</div>
-    : <div data-chrome className="duell drei">{ms.map(fig)}</div>;
+    ? <div className="duell">{fig(ms[0])}<div className="duell-vs" aria-hidden="true">vs</div>{fig(ms[1])}</div>
+    : <div className="duell drei">{ms.map(fig)}</div>;
 }
 
 /** Kurzes Urteil als Kacheln (wer vorn liegt und um wie viel). */

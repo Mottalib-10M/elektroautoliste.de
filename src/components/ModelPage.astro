@@ -64,7 +64,7 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
           </form>
           <div data-resultat class="eckdaten mt-4">
             <p class="mb-3 text-base font-bold text-navy-900">{name(m)} in Kürze</p>
-            <div class="eckdaten-grid" data-chrome>
+            <div class="eckdaten-grid">
               <div><div class="eckdaten-wert">{H.eur(m.preis)}</div><div class="eckdaten-lbl">Listenpreis ab</div></div>
               <div><div class="eckdaten-wert">{H.num(winterKm(m))} km</div><div class="eckdaten-lbl">im Winter um 0 °C</div></div>
               <div><div class="eckdaten-wert">{H.num(m.wltp)} km</div><div class="eckdaten-lbl">laut Hersteller (WLTP)</div></div>
@@ -78,7 +78,7 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
     </Kop>
     <section class="mt-8" aria-labelledby="vorgerechnet">
       <h2 id="vorgerechnet" class="text-2xl font-bold text-navy-900">Vorgerechnet: Prämie, Strom und Winter</h2>
-      <div class="eckdaten mt-3" data-chrome>
+      <div class="eckdaten mt-3">
         <div class="eckdaten-grid">
           <div><div class="eckdaten-wert">{H.eur(nachPraemie(m.preis, PRAEMIE.max))} bis {H.eur(nachPraemie(m.preis, PRAEMIE.min))}</div><div class="eckdaten-lbl">nach E-Auto-Prämie, je nach Einkommen und Kindern (Beispielhaushalt ohne Kinder: {H.eur(nachPraemie(m.preis, BEISPIEL_PRAEMIE))})</div></div>
           <div><div class={strom ? 'eckdaten-wert' : 'text-sm font-semibold text-navy-700'}>{strom ? H.eur(strom[0]) : 'nicht berechnet'}</div><div class="eckdaten-lbl">Strom im Jahr bei {H.num(KM_STANDARD)} km, mildes Wetter{strom ? `; je 1.000 km ${H.eur(strom[0] / KM_STANDARD * 1000)}` : ', Verbrauch nicht veröffentlicht'}</div></div>
@@ -104,7 +104,7 @@ const extra = m.quellen.filter((q, i, a) => a.findIndex((z) => z.url === q.url) 
       </section>
     )}
     {versionen.length > 0 && (
-      <section data-chrome class="steckbrief mt-8" aria-labelledby="versionen">
+      <section class="steckbrief mt-8" aria-labelledby="versionen">
         <h2 id="versionen" class="text-2xl font-bold text-navy-900">Einstieg und größte Reichweite nebeneinander</h2>
         <Fragment set:html={H.table(['', 'Einstieg', 'Größte Reichweite'], versionen)} />
       </section>

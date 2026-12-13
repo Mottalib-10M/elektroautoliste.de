@@ -166,7 +166,7 @@ main td[data-long] { text-align: left; }
   .karte-foto { display: block; width: calc(100% + 36px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -16px -18px 12px; border-radius: 16px 16px 0 0; background: var(--color-navy-100); }
   .karte-marke { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-navy-500); font-weight: 700; }
   .karte-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; margin: 2px 0 12px; line-height: 1.2; }
-  .karte-werte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .karte-werte { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; }
   .karte-werte + .karte-werte { margin-top: 8px; }
   .karte-wert { display: block; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .karte-lbl { display: block; font-size: 11px; color: var(--color-navy-500); font-weight: 600; line-height: 1.3; }
@@ -217,7 +217,7 @@ main td[data-long] { text-align: left; }
   .mehr-karten { display: block; width: 100%; margin-top: 16px; border: 1.5px solid var(--color-accent-600); border-radius: 12px; padding: 12px; font-weight: 700; color: var(--color-accent-700); background: #fff; cursor: pointer; }
   .mehr-karten[hidden] { display: none; }
   /* Katalog « Alle Modelle » : Karte ohne eigene Seite mit aufklappbaren Daten. */
-  .karten-grid.voll { align-items: start; }
+  .karten-grid.voll { align-items: start; } .karten-grid.voll > .karte { scroll-margin-top: 6rem; }
   .karte-daten { margin-top: 12px; font-size: 13px; } .karte-daten summary { cursor: pointer; font-weight: 700; color: var(--color-accent-700); }
   .karte-daten dl { margin: 8px 0; } .karte-daten dl > div { border-top: 1px solid var(--color-navy-100); padding: 5px 0; }
   .karte-daten dt { color: var(--color-navy-600); line-height: 1.35; } .karte-daten dd { margin: 0; font-weight: 600; line-height: 1.4; }

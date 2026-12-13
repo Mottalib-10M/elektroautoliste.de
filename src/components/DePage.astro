@@ -58,7 +58,7 @@ const eigen = `${route('eigener-vergleich', lang)}?${ms.slice(0, 3).map((m, i) =
       <section class="mt-8" aria-labelledby="tabelle">
         <h2 id="tabelle" class="text-2xl font-bold text-navy-900">{ms.map(name).join(' und ')}: alle Angaben nebeneinander</h2>
         <div class="mt-3"><Tabelle ms={ms} /></div>
-        <p data-chrome class="mt-2 text-xs text-navy-600">Quellen der Werte: Preislisten und Websites der Hersteller, ADAC-Autokatalog, Neuzulassungen Januar bis November 2026 beim Kraftfahrt-Bundesamt; Winter um 0 °C gerechnet mit dem ADAC-Abschlag; Strom mit {H.pct(70)} Laden zu Hause. Beispielhaushalt der Prämie: ohne Kinder, {H.eur(BEISPIEL_HAUSHALT.von)} bis {H.eur(BEISPIEL_HAUSHALT.bis)} zu versteuerndes Einkommen.</p>
+        <p class="mt-2 text-xs text-navy-600">Quellen der Werte: Preislisten und Websites der Hersteller, ADAC-Autokatalog, Neuzulassungen Januar bis November 2026 beim Kraftfahrt-Bundesamt; Winter um 0 °C gerechnet mit dem ADAC-Abschlag; Strom mit {H.pct(70)} Laden zu Hause. Beispielhaushalt der Prämie: ohne Kinder, {H.eur(BEISPIEL_HAUSHALT.von)} bis {H.eur(BEISPIEL_HAUSHALT.bis)} zu versteuerndes Einkommen.</p>
         <div class="mt-8"><Gewinner ms={ms} /></div>
         <h2 class="mt-8 text-2xl font-bold text-navy-900">Was die Zahlen sagen</h2>
         <div class="mt-2"><Urteil ms={ms} /></div>

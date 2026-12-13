@@ -1277,14 +1277,22 @@
    "laenge": 4603,
    "kofferraum": 515,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Q4 e-tron performance",
+   "max_preis": 53500,
+   "max_wltp": 569,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q4-e-tron/fz-facelift/350888/",
      "titel": "Audi Q4 e-tron im ADAC-Autokatalog (ab 07/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q4-e-tron/fz-facelift/350889/",
+     "titel": "Q4 e-tron performance im ADAC-Autokatalog (ab 07/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -1328,14 +1336,22 @@
    "laenge": 4782,
    "kofferraum": 520,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "iX3 50 xDrive",
+   "max_preis": 70900,
+   "max_wltp": 806,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/350552/",
      "titel": "BMW iX3 im ADAC-Autokatalog (ab 07/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343921/",
+     "titel": "iX3 50 xDrive im ADAC-Autokatalog (ab 03/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -1468,14 +1484,22 @@
    "laenge": 4783,
    "kofferraum": 470,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "i4 eDrive40",
+   "max_preis": 61300,
+   "max_wltp": 613,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340341/",
      "titel": "BMW i4 im ADAC-Autokatalog (ab 07/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340344/",
+     "titel": "i4 eDrive40 im ADAC-Autokatalog (ab 07/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -1596,14 +1620,22 @@
    "laenge": 4732,
    "kofferraum": 540,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "GLB 250+ elektrisch Progressive",
+   "max_preis": 59048,
+   "max_wltp": 631,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glb/244-248/350087/",
      "titel": "Mercedes-Benz GLB im ADAC-Autokatalog (ab 03/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glb/244-248/347750/",
+     "titel": "GLB 250+ elektrisch Progressive im ADAC-Autokatalog (ab 03/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -1647,14 +1679,22 @@
    "laenge": 4714,
    "kofferraum": 1121,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "ID. Buzz lang Pro",
+   "max_preis": 57888,
+   "max_wltp": 496,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/350813/",
      "titel": "Volkswagen ID. Buzz im ADAC-Autokatalog (ab 06/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/350816/",
+     "titel": "ID. Buzz lang Pro im ADAC-Autokatalog (ab 06/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -2407,14 +2447,22 @@
    "laenge": 4046,
    "kofferraum": 441,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Raval (52 kWh) Endurance",
+   "max_preis": 34790,
+   "max_wltp": 445,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/raval/1generation/350704/",
      "titel": "Cupra Raval im ADAC-Autokatalog (ab 09/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/raval/1generation/351141/",
+     "titel": "Raval (52 kWh) Endurance im ADAC-Autokatalog (ab 06/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -2752,14 +2800,22 @@
    "laenge": 3990,
    "kofferraum": 308,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Dolphin Surf Boost (4-Sitzer)",
+   "max_preis": 27490,
+   "max_wltp": 322,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/353140/",
      "titel": "BYD Dolphin Surf im ADAC-Autokatalog (ab 10/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/353141/",
+     "titel": "Dolphin Surf Boost (4-Sitzer) im ADAC-Autokatalog (ab 10/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -2854,14 +2910,22 @@
    "laenge": 4430,
    "kofferraum": 435,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "EV4 (81,4 kWh) Air",
+   "max_preis": 43240,
+   "max_wltp": 625,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev4/sz1e-ct1/341285/",
      "titel": "Kia EV4 im ADAC-Autokatalog (ab 10/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev4/sz1e-ct1/341286/",
+     "titel": "EV4 (81,4 kWh) Air im ADAC-Autokatalog (ab 10/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -2905,14 +2969,22 @@
    "laenge": 4565,
    "kofferraum": 410,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "GLA 250+ elektrisch Style",
+   "max_preis": 54978,
+   "max_wltp": 655,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gla/244-248/352035/",
      "titel": "Mercedes-Benz GLA im ADAC-Autokatalog (ab 11/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gla/244-248/352036/",
+     "titel": "GLA 250+ elektrisch Style im ADAC-Autokatalog (ab 11/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3007,14 +3079,22 @@
    "laenge": 4655,
    "kofferraum": 520,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "IONIQ 5 (84 kWh) CENTRIQ 2WD",
+   "max_preis": 54100,
+   "max_wltp": 570,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/ioniq-5/1generation-facelift/336710/",
      "titel": "Hyundai IONIQ 5 im ADAC-Autokatalog (ab 08/24)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/ioniq-5/1generation-facelift/346111/",
+     "titel": "IONIQ 5 (84 kWh) CENTRIQ 2WD im ADAC-Autokatalog (ab 10/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3109,14 +3189,22 @@
    "laenge": 3974,
    "kofferraum": 326,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Micra (52 kWh) Advance",
+   "max_preis": 31290,
+   "max_wltp": 427,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/341110/",
      "titel": "Nissan Micra im ADAC-Autokatalog (ab 01/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/341112/",
+     "titel": "Micra (52 kWh) Advance im ADAC-Autokatalog (ab 01/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3160,14 +3248,22 @@
    "laenge": 4144,
    "kofferraum": 420,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "4 E-Tech 150 Comfort Range (52 kWh) Evolution",
+   "max_preis": 30690,
+   "max_wltp": 403,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/337173/",
      "titel": "Renault 4 E-Tech im ADAC-Autokatalog (ab 05/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/337172/",
+     "titel": "4 E-Tech 150 Comfort Range (52 kWh) Evolution im ADAC-Autokatalog (ab 05/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3211,14 +3307,22 @@
    "laenge": 4287,
    "kofferraum": 388,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "MG4 EV (77 kWh) Premium",
+   "max_preis": 44990,
+   "max_wltp": 545,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mg4/1generation-facelift/350147/",
      "titel": "MG 4 EV im ADAC-Autokatalog (ab 03/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mg4/1generation-facelift/350148/",
+     "titel": "MG4 EV (77 kWh) Premium im ADAC-Autokatalog (ab 03/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3262,14 +3366,22 @@
    "laenge": 4634,
    "kofferraum": 572,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Capri Extended Range (79 kWh) Select",
+   "max_preis": 51400,
+   "max_wltp": 627,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/capri/4generation/348686/",
      "titel": "Ford Capri im ADAC-Autokatalog (ab 01/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/capri/4generation/348688/",
+     "titel": "Capri Extended Range (79 kWh) Select im ADAC-Autokatalog (ab 01/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3313,14 +3425,22 @@
    "laenge": 4758,
    "kofferraum": 571,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "G6 Long Range",
+   "max_preis": 47600,
+   "max_wltp": 525,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g6/1generation-facelift/347717/",
      "titel": "XPeng G6 im ADAC-Autokatalog (ab 12/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g6/1generation-facelift/341277/",
+     "titel": "G6 Long Range im ADAC-Autokatalog (ab 07/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3364,14 +3484,22 @@
    "laenge": 4690,
    "kofferraum": 452,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "bZ4X Teamplayer",
+   "max_preis": 47990,
+   "max_wltp": 569,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/bz4x/eam1-facelift/341287/",
      "titel": "Toyota bZ4X im ADAC-Autokatalog (ab 09/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/bz4x/eam1-facelift/341288/",
+     "titel": "bZ4X Teamplayer im ADAC-Autokatalog (ab 09/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3670,14 +3798,22 @@
    "laenge": 4695,
    "kofferraum": 1330,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "PV5 Passenger (71,2 kWh) Essential",
+   "max_preis": 42690,
+   "max_wltp": 412,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/pv5/1generation/340735/",
      "titel": "Kia PV5 Passenger im ADAC-Autokatalog (ab 10/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/pv5/1generation/340738/",
+     "titel": "PV5 Passenger (71,2 kWh) Essential im ADAC-Autokatalog (ab 10/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3721,14 +3857,22 @@
    "laenge": 4739,
    "kofferraum": 580,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "C10 BEV ProMax Design",
+   "max_preis": 43400,
+   "max_wltp": 510,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/c10/1generation/353990/",
      "titel": "Leapmotor C10 im ADAC-Autokatalog (ab 12/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/c10/1generation/353302/",
+     "titel": "C10 BEV ProMax Design im ADAC-Autokatalog (ab 10/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3772,14 +3916,22 @@
    "laenge": 4891,
    "kofferraum": 660,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "G9 Long Range",
+   "max_preis": 63600,
+   "max_wltp": 585,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9/1generation-facelift/341279/",
      "titel": "XPeng G9 im ADAC-Autokatalog (ab 07/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9/1generation-facelift/341280/",
+     "titel": "G9 Long Range im ADAC-Autokatalog (ab 07/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3823,14 +3975,22 @@
    "laenge": 4440,
    "kofferraum": 410,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "EX40 P5 Long Range electric Core",
+   "max_preis": 53090,
+   "max_wltp": 576,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex40/1generation-facelift/352674/",
      "titel": "Volvo EX40 im ADAC-Autokatalog (ab 09/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex40/1generation-facelift/352678/",
+     "titel": "EX40 P5 Long Range electric Core im ADAC-Autokatalog (ab 09/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3874,14 +4034,22 @@
    "laenge": 4476,
    "kofferraum": 453,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "MGS5 EV Long Range Comfort",
+   "max_preis": 43490,
+   "max_wltp": 480,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs5/1generation/340299/",
      "titel": "MG S5 EV im ADAC-Autokatalog (ab 05/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs5/1generation/340300/",
+     "titel": "MGS5 EV Long Range Comfort im ADAC-Autokatalog (ab 05/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -3925,14 +4093,22 @@
    "laenge": 4171,
    "kofferraum": 475,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Epiq 55 Essence",
+   "max_preis": 32100,
+   "max_wltp": 441,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/epiq/1generation/353559/",
      "titel": "Skoda Epiq im ADAC-Autokatalog (ab 10/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/epiq/1generation/351145/",
+     "titel": "Epiq 55 Essence im ADAC-Autokatalog (ab 06/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4078,14 +4254,22 @@
    "laenge": 4053,
    "kofferraum": 441,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "ID. Polo (52 kWh) Life",
+   "max_preis": 33795,
+   "max_wltp": 454,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350931/",
      "titel": "Volkswagen ID. Polo im ADAC-Autokatalog (ab 09/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/",
+     "titel": "ID. Polo (52 kWh) Life im ADAC-Autokatalog (ab 06/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4129,14 +4313,22 @@
    "laenge": 4520,
    "kofferraum": 416,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "C-HR+ (77 kWh) Teamplayer",
+   "max_preis": 45990,
+   "max_wltp": 607,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/c-hrplus/1generation/347855/",
      "titel": "Toyota C-HR+ im ADAC-Autokatalog (ab 04/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/c-hrplus/1generation/347856/",
+     "titel": "C-HR+ (77 kWh) Teamplayer im ADAC-Autokatalog (ab 04/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4231,14 +4423,22 @@
    "laenge": 4470,
    "kofferraum": 545,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Scenic E-Tech 220 Long Range (89 kWh) Techno",
+   "max_preis": 42590,
+   "max_wltp": 621,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/352843/",
      "titel": "Renault Scenic E-Tech im ADAC-Autokatalog (ab 09/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/352844/",
+     "titel": "Scenic E-Tech 220 Long Range (89 kWh) Techno im ADAC-Autokatalog (ab 09/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4384,14 +4584,22 @@
    "laenge": 4830,
    "kofferraum": 520,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Sealion 7 Excellence AWD",
+   "max_preis": 60990,
+   "max_wltp": 502,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337793/",
      "titel": "BYD Sealion 7 im ADAC-Autokatalog (ab 11/24)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+     "titel": "Sealion 7 Excellence AWD im ADAC-Autokatalog (ab 11/24)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4435,14 +4643,22 @@
    "laenge": 4985,
    "kofferraum": 781,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Cayenne S Electric",
+   "max_preis": 126400,
+   "max_wltp": 651,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/k1/346921/",
      "titel": "Porsche Cayenne Electric im ADAC-Autokatalog (ab 03/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/k1/350118/",
+     "titel": "Cayenne S Electric im ADAC-Autokatalog (ab 03/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4486,14 +4702,22 @@
    "laenge": 4270,
    "kofferraum": 323,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "#1 Premium",
+   "max_preis": 47990,
+   "max_wltp": 440,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/336172/",
      "titel": "Smart #1 im ADAC-Autokatalog (ab 07/24)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/324276/",
+     "titel": "#1 Premium im ADAC-Autokatalog (ab 01/23)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4690,14 +4914,22 @@
    "laenge": 5037,
    "kofferraum": 324,
    "sitze": 7,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "EX90 Twin Motor AWD Core",
+   "max_preis": 89990,
+   "max_wltp": 625,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex90/1generation/350394/",
      "titel": "Volvo EX90 im ADAC-Autokatalog (ab 03/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex90/1generation/350393/",
+     "titel": "EX90 Twin Motor AWD Core im ADAC-Autokatalog (ab 03/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4741,14 +4973,22 @@
    "laenge": 4395,
    "kofferraum": 479,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "MG4 Urban (54 kWh) Comfort",
+   "max_preis": 28990,
+   "max_wltp": 416,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mg4-urban/1generation/350629/",
      "titel": "MG 4 Urban im ADAC-Autokatalog (ab 04/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mg4-urban/1generation/350631/",
+     "titel": "MG4 Urban (54 kWh) Comfort im ADAC-Autokatalog (ab 04/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4792,14 +5032,22 @@
    "laenge": 4275,
    "kofferraum": 310,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "e Vitara eAxle (61 kWh) Comfort",
+   "max_preis": 36490,
+   "max_wltp": 426,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339984/",
      "titel": "Suzuki e Vitara im ADAC-Autokatalog (ab 01/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339985/",
+     "titel": "e Vitara eAxle (61 kWh) Comfort im ADAC-Autokatalog (ab 01/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4843,14 +5091,22 @@
    "laenge": 4963,
    "kofferraum": 407,
    "sitze": 4,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Taycan Performancebatterie Plus",
+   "max_preis": 108324,
+   "max_wltp": 680,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332596/",
      "titel": "Porsche Taycan im ADAC-Autokatalog (ab 03/24)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332597/",
+     "titel": "Taycan Performancebatterie Plus im ADAC-Autokatalog (ab 03/24)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4945,14 +5201,22 @@
    "laenge": 4695,
    "kofferraum": 490,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "EV6 (84 kWh) Air",
+   "max_preis": 49990,
+   "max_wltp": 582,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337255/",
      "titel": "Kia EV6 im ADAC-Autokatalog (ab 10/24)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337256/",
+     "titel": "EV6 (84 kWh) Air im ADAC-Autokatalog (ab 10/24)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -4996,14 +5260,22 @@
    "laenge": 4760,
    "kofferraum": 420,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "i3 50 xDrive M Sportpaket",
+   "max_preis": 69700,
+   "max_wltp": 912,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i3/na0-za0/352889/",
      "titel": "BMW i3 im ADAC-Autokatalog (ab 09/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i3/na0-za0/352892/",
+     "titel": "i3 50 xDrive M Sportpaket im ADAC-Autokatalog (ab 09/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5149,14 +5421,22 @@
    "laenge": 4883,
    "kofferraum": 470,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "C 400 4MATIC elektrisch Avantgarde",
+   "max_preis": 67711,
+   "max_wltp": 753,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/c-klasse/520/354010/",
      "titel": "Mercedes-Benz C-Klasse im ADAC-Autokatalog (ab 12/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/c-klasse/520/350796/",
+     "titel": "C 400 4MATIC elektrisch Avantgarde im ADAC-Autokatalog (ab 09/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5302,14 +5582,22 @@
    "laenge": 4874,
    "kofferraum": 935,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Peaq 90 Selection",
+   "max_preis": 57900,
+   "max_wltp": 635,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/peaq/1generation/351669/",
      "titel": "Skoda Peaq im ADAC-Autokatalog (ab 08/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/peaq/1generation/351670/",
+     "titel": "Peaq 90 Selection im ADAC-Autokatalog (ab 08/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5404,14 +5692,22 @@
    "laenge": 4400,
    "kofferraum": 370,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "#3 Premium",
+   "max_preis": 48990,
+   "max_wltp": 455,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/3/1generation/330792/",
      "titel": "Smart #3 im ADAC-Autokatalog (ab 12/23)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/3/1generation/329576/",
+     "titel": "#3 Premium im ADAC-Autokatalog (ab 12/23)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5455,14 +5751,22 @@
    "laenge": 4155,
    "kofferraum": 441,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "IONIQ 3 (61 kWh) Select",
+   "max_preis": 32950,
+   "max_wltp": 497,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/ioniq-3/1generation/350803/",
      "titel": "Hyundai IONIQ 3 im ADAC-Autokatalog (ab 10/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/ioniq-3/1generation/350804/",
+     "titel": "IONIQ 3 (61 kWh) Select im ADAC-Autokatalog (ab 10/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5659,14 +5963,22 @@
    "laenge": 5071,
    "kofferraum": 573,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "P7+ Long Range",
+   "max_preis": 49600,
+   "max_wltp": 530,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7plus/1generation/343955/",
      "titel": "XPeng P7+ im ADAC-Autokatalog (ab 04/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7plus/1generation/343953/",
+     "titel": "P7+ Long Range im ADAC-Autokatalog (ab 04/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5761,14 +6073,22 @@
    "laenge": 4350,
    "kofferraum": 437,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Leaf (75 kWh) Engage",
+   "max_preis": 41200,
+   "max_wltp": 624,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze2/341109/",
      "titel": "Nissan Leaf im ADAC-Autokatalog (ab 03/26)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze2/341111/",
+     "titel": "Leaf (75 kWh) Engage im ADAC-Autokatalog (ab 03/26)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5812,14 +6132,22 @@
    "laenge": 5010,
    "kofferraum": 333,
    "sitze": 7,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "EV9 (99,8 kWh) Air",
+   "max_preis": 66690,
+   "max_wltp": 563,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev9/mv1/337959/",
      "titel": "Kia EV9 im ADAC-Autokatalog (ab 01/25)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev9/mv1/337960/",
+     "titel": "EV9 (99,8 kWh) Air im ADAC-Autokatalog (ab 01/25)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
@@ -5914,14 +6242,22 @@
    "laenge": 4079,
    "kofferraum": 300,
    "sitze": 5,
-   "max_version": null,
-   "max_preis": null,
-   "max_wltp": null,
+   "max_version": "Aceman SE Essential Trim",
+   "max_preis": 34500,
+   "max_wltp": 405,
    "quellen": [
     {
      "feld": "preis,wltp_km,batterie_kwh,batterie_art,verbrauch_kwh_100,dc_kw,dc_10_80_min,ac_kw,leistung_kw,antrieb,laenge_mm,kofferraum_l,sitze",
      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/aceman/j05/334830/",
      "titel": "MINI Aceman im ADAC-Autokatalog (ab 10/24)",
+     "stand": null,
+     "gelesen": "2026-12-13",
+     "typ": "adac"
+    },
+    {
+     "feld": "reichweite_max.version,reichweite_max.preis,reichweite_max.wltp_km",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/aceman/j05/334834/",
+     "titel": "Aceman SE Essential Trim im ADAC-Autokatalog (ab 10/24)",
      "stand": null,
      "gelesen": "2026-12-13",
      "typ": "adac"
