@@ -31,6 +31,7 @@ const q = m.quellen[0];
     <div><span class="karte-wert">{num(winterKm(m))} km</span><span class="karte-lbl">{de ? 'Winter' : 'winter'}</span></div>
   </div>
   {tags.length > 0 && <div class="karte-tags">{tags.map((t) => <span class="karte-tag">{t}</span>)}</div>}
+  {voll && m.seite && <span class="mt-3 text-[13px] font-bold text-accent-700">Zur Modellseite</span>}
   {auf && (
     <details class="karte-daten">
       <summary>Alle Daten</summary>
