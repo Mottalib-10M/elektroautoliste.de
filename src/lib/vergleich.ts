@@ -90,13 +90,23 @@ const PROFIL: Record<Krit['id'], string> = {
   verbrauch: 'niedrige Stromkosten zählen',
   sitze: 'regelmäßig mehr als drei Mitfahrer dabei sind',
 };
-/** « Für wen welches Modell » : jedes Modell mit den Kriterien, bei denen es vorn liegt. */
+/** Mindestabstand zum Zweitbesten, damit aus einer Zahl ein Rat wird (19 km mehr machen kein Langstreckenauto). */
+const ABSTAND: Record<Krit['id'], number> = { preis: 0.03, reichweite: 0.15, laden: 0.1, platz: 0.1, verbrauch: 0.1, sitze: 0 };
+const LANGSTRECKE_WINTER_KM = 300;
+function rat(ms: Modell[], k: Krit, m: Modell): string | null {
+  const s = sieger(ms, k);
+  if (s?.m.id !== m.id) return null;
+  const [erster, zweiter] = [...s.werte].sort((a, b) => (k.besser === 'klein' ? a - b : b - a));
+  if (Math.abs(erster - zweiter) / Math.max(erster, zweiter) < ABSTAND[k.id]) return null;
+  return k.id === 'reichweite' && winterKm(m) < LANGSTRECKE_WINTER_KM ? 'Sie seltener laden möchten' : PROFIL[k.id];
+}
+/** « Für wen welches Modell » : jedes Modell mit den Kriterien, bei denen es deutlich vorn liegt. */
 export function fuerWen(ms: Modell[]): Array<[Modell, string]> {
   return ms.map((m) => {
-    const ids = KRIT.filter((k) => sieger(ms, k)?.m.id === m.id).map((k) => PROFIL[k.id]);
+    const ids = KRIT.map((k) => rat(ms, k, m)).filter((x): x is string => x !== null);
     return [m, ids.length
       ? `${kurz(m)} passt besser, wenn ${ids.length > 1 ? `${ids.slice(0, -1).join(', ')} und ${ids[ids.length - 1]}` : ids[0]}.`
-      : `${kurz(m)} liegt bei keiner dieser Kennzahlen vorn; den Ausschlag geben dann Ausstattung, Probefahrt und Lieferzeit.`];
+      : `${kurz(m)} liegt bei keiner dieser Kennzahlen deutlich vorn; den Ausschlag geben dann Ausstattung, Probefahrt und Lieferzeit.`];
   });
 }
 
