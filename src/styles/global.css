@@ -200,6 +200,9 @@ main td[data-long] { text-align: left; }
   .suche button { border: 0; background: var(--color-degold); color: var(--color-navy-900); font: inherit; font-weight: 800; font-size: 16px; padding: 0 24px; cursor: pointer; }
   .eckdaten { border: 1.5px solid var(--color-accent-500); border-radius: 18px; padding: 20px; background: linear-gradient(135deg, var(--color-accent-50), #fff); }
   .eckdaten-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px 16px; }
+  /* Kacheln eines Vergleichs : jede Reihe füllt die Breite, auch bei ungerader Anzahl. */
+  .eckdaten-mitte { display: flex; flex-wrap: wrap; text-align: center; }
+  .eckdaten-mitte > * { flex: 1 1 130px; }
   .eckdaten-wert { font-weight: 800; font-size: 22px; color: var(--color-accent-600); font-variant-numeric: tabular-nums; line-height: 1.2; }
   .eckdaten-lbl { font-size: 12px; color: var(--color-navy-600); font-weight: 600; }
   .duell { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: start; }

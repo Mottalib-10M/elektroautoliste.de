@@ -17,6 +17,7 @@ import { vergleicheMit, VERGLEICHE } from '../lib/vergleiche-index';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema } from '../lib/seo';
 import type { DeSeiteDef } from '../lib/guide-types';
 import { modellById, name, MODELLE, BEISPIEL_HAUSHALT } from '../lib/engine/ea';
+import { FUER_WEN } from '../content/fuer-wen';
 import { extra as zusatz } from '../lib/duo';
 import { displayDate } from '../lib/format';
 import { LANG_TAGS } from '../data/site-config';
@@ -66,7 +67,7 @@ const eigen = `${route('eigener-vergleich', lang)}?${ms.slice(0, 3).map((m, i) =
         <h2 class="mt-8 text-2xl font-bold text-navy-900">Was die Zahlen sagen</h2>
         <div class="mt-2"><Urteil ms={ms} /></div>
         <h2 class="mt-8 text-2xl font-bold text-navy-900">Für wen welches Modell</h2>
-        <div class="mt-2"><FuerWen ms={ms} /></div>
+        <div class="mt-2"><FuerWen ms={ms} texte={FUER_WEN[page.id](ms[0], ms[1])} /></div>
         <p class="mt-4 text-sm"><a href={eigen} class="font-medium text-accent-700 underline">Diesen Vergleich anpassen oder ein drittes Modell dazunehmen</a></p>
       </section>
     )}

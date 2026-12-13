@@ -24,8 +24,10 @@ export function Urteil({ ms }: { ms: Modell[] }) {
   return <ul data-urteil className="m-0 list-none space-y-1.5 p-0 text-sm text-navy-900">{urteil(ms).map((u) => { const [k, ...r] = u.split(': '); return <li key={u}><strong>{k}:</strong> {r.join(': ')}</li>; })}</ul>;
 }
 
-export function FuerWen({ ms }: { ms: Modell[] }) {
-  return <ul className="m-0 list-none space-y-2 p-0 text-sm text-navy-900">{fuerWen(ms).map(([m, t]) => <li key={m.id}><a href={modellHref(m)} className="font-semibold text-accent-700 underline">{name(m)}</a>: {t.replace(`${name(m)} `, '')}</li>)}</ul>;
+/** `texte` : von Hand geschriebene Sätze (geschriebene Vergleiche) ; ohne sie gilt die automatische Regel (« Eigener Vergleich »). */
+export function FuerWen({ ms, texte }: { ms: Modell[]; texte?: string[] }) {
+  const saetze: [Modell, string][] = texte ? ms.map((m, i) => [m, texte[i]]) : fuerWen(ms).map(([m, t]) => [m, t.replace(`${name(m)} `, '')]);
+  return <ul className="m-0 list-none space-y-2 p-0 text-sm text-navy-900">{saetze.map(([m, t]) => <li key={m.id}><a href={modellHref(m)} className="font-semibold text-accent-700 underline">{name(m)}</a>: {t}</li>)}</ul>;
 }
 
 /** Kopf eines Vergleichs : die Fotos einander gegenüber, Name, Preis, Winterreichweite, Schnellladen. */
@@ -52,7 +54,7 @@ export function Gewinner({ ms }: { ms: Modell[] }) {
   return (
     <div className="eckdaten">
       <h2 className="mb-3 text-xl font-bold text-navy-900">Kurzes Urteil aus den Zahlen</h2>
-      <div className="eckdaten-grid">{gewinner(ms).map((g) => <div key={g.titel}><div className="eckdaten-lbl">{g.titel}</div><div className="eckdaten-wert !text-lg">{g.m.name}</div><div className="text-xs text-navy-600">{g.detail}</div></div>)}</div>
+      <div className="eckdaten-grid eckdaten-mitte">{gewinner(ms).map((g) => <div key={g.titel}><div className="eckdaten-lbl">{g.titel}</div><div className="eckdaten-wert !text-lg">{g.m.name}</div><div className="text-xs text-navy-600">{g.detail}</div></div>)}</div>
     </div>
   );
 }
