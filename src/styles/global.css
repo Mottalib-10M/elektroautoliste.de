@@ -231,7 +231,7 @@ main td[data-long] { text-align: left; }
     .karte > .duo-fotos { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 2px; }
     .duo-fotos img { height: 100%; aspect-ratio: auto; }
     .karte-name { font-size: 18px; margin: 0 0 6px; }
-    .karte-werte { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px; }
+    .karte-werte { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px; }
     .karte-wert { font-size: 14px; }
     .suche { flex-direction: column; } .suche button { padding: 12px 24px; }
     .reihe-kopf { flex-wrap: wrap; gap: 2px 16px; }
